@@ -66,11 +66,31 @@ const enDisco = new Map();
 })(CARPETA);
 
 const malos = [];
-const falta = (c, q) => malos.push(`${c.ligando}: ${q}`);
-let comparados = 0, conMapa = 0;
+const falta = (c, q) => malos.push(`${c.archivo_corto || c.ligando}: ${q}`);
+let comparados = 0, conMapa = 0, saltados = 0;
+
+// Esquema 2: todo número del JSON viene como {v, expr, de}. Sacarlo con esta función y no
+// a mano es, además, la verificación de la compuerta 2 sobre el archivo exportado: si a un
+// valor le falta la expresión o el origen, el arnés RECHAZA en vez de comparar el número.
+const vv = (x, donde) => {
+  if (x === null) return null;
+  if (typeof x !== 'object' || x.v === undefined) {
+    malos.push(`${donde}: el valor no viene como {v, expr, de} (${JSON.stringify(x)})`); return NaN;
+  }
+  if (!x.expr) { malos.push(`${donde}: el valor ${x.v} viene sin expresión`); return NaN; }
+  if (!x.de) { malos.push(`${donde}: el valor ${x.v} viene sin origen`); return NaN; }
+  return x.v;
+};
+
+if (campana.esquema !== 'chetool-campana/2') {
+  console.error(`este arnés lee el esquema chetool-campana/2 y el archivo dice «${campana.esquema}»`);
+  process.exit(5);
+}
 
 for (const c of campana.corridas) {
-  const p = enDisco.get(c.ligando);
+  // (6) una corrida no leída no se compara: se cuenta y se nombra, nunca se rellena
+  if (c.leido === false) { saltados++; continue; }
+  const p = enDisco.get(c.archivo_corto ? c.archivo_corto.replace(/\.dlg$/i, '') : c.ligando);
   if (!p) continue;
   comparados++;
   // C9.3: el SHA-256 que anotó el JSON tiene que ser el del archivo que está en disco
@@ -85,13 +105,16 @@ for (const c of campana.corridas) {
     const y = c.clusters[i];
     if (x.rank !== y.rank) falta(c, `rank ${x.rank} vs ${y.rank}`);
     if (x.n !== y.n) falta(c, `cluster ${x.rank}: población ${x.n} vs ${y.n}`);
-    if (Math.abs(x.mejor - y.dg_mejor) > TOL_E) falta(c, `cluster ${x.rank}: ΔG mejor ${x.mejor} vs ${y.dg_mejor}`);
-    if (Math.abs(x.media - y.dg_medio) > TOL_E) falta(c, `cluster ${x.rank}: ΔG medio ${x.media} vs ${y.dg_medio}`);
+    const mej = vv(y.dg_mejor, `${c.archivo_corto} cluster ${y.rank} ΔG mejor`);
+    const med = vv(y.dg_medio, `${c.archivo_corto} cluster ${y.rank} ΔG medio`);
+    if (Math.abs(x.mejor - mej) > TOL_E) falta(c, `cluster ${x.rank}: ΔG mejor ${x.mejor} vs ${mej}`);
+    if (Math.abs(x.media - med) > TOL_E) falta(c, `cluster ${x.rank}: ΔG medio ${x.media} vs ${med}`);
     if (x.runs.join(' ') !== y.runs.join(' ')) falta(c, `cluster ${x.rank}: corridas distintas`);
   });
 
   // ── poses contra el número de corridas declarado (lo mismo que mira C9.1) ──
-  if (conj.poses.length !== c.n_poses) falta(c, `poses ${conj.poses.length} vs ${c.n_poses}`);
+  const nPosesJson = vv(c.n_poses, `${c.archivo_corto} n_poses`);
+  if (conj.poses.length !== nPosesJson) falta(c, `poses ${conj.poses.length} vs ${nPosesJson}`);
 
   // ── cluster elegido ──
   const el = clusterElegido(conj);
@@ -107,8 +130,9 @@ for (const c of campana.corridas) {
     const y = c.clusters[i]; if (!y) return;
     const miembros = x.idx.map((k) => conj.poses[k]);
     const esperado = conj.meta.xray && miembros[0] && miembros[0].rmsdRef !== undefined ? miembros[0].rmsdRef : null;
-    const dado = y.rmsd_cristal_mejor;
-    if ((esperado === null) !== (dado === null || dado === undefined)) falta(c, `cluster ${x.rank}: uno informa RMSD al cristal y el otro no`);
+    const dado = y.rmsd_cristal_mejor === null || y.rmsd_cristal_mejor === undefined
+      ? null : vv(y.rmsd_cristal_mejor, `${c.archivo_corto} cluster ${y.rank} RMSD al cristal`);
+    if ((esperado === null) !== (dado === null)) falta(c, `cluster ${x.rank}: uno informa RMSD al cristal y el otro no`);
     else if (esperado !== null && Math.abs(esperado - dado) > TOL_R) falta(c, `cluster ${x.rank}: RMSD ${esperado} vs ${dado}`);
   });
 
@@ -119,17 +143,24 @@ for (const c of campana.corridas) {
     const d = await calcularMapa(true);          // true = todo el cluster, como el mapa de C8
     const f = d.filas[0];
     if (f.nPoses !== c.contactos.n_poses) falta(c, `poses del mapa ${f.nPoses} vs ${c.contactos.n_poses}`);
+    if (c.contactos.residuos.length !== c.contactos.frac.length)
+      falta(c, `la huella trae ${c.contactos.residuos.length} residuos y ${c.contactos.frac.length} fracciones`);
     const aquí = [...f.cuenta.keys()].sort(), allá = [...c.contactos.residuos].sort();
     if (aquí.join('|') !== allá.join('|')) falta(c, `residuos distintos (${aquí.length} vs ${allá.length})`);
     else for (const r of aquí) {
       const fr = f.cuenta.get(r).n / f.nPoses;
-      const fr2 = c.contactos.frac[c.contactos.residuos.indexOf(r)];
+      const fr2 = vv(c.contactos.frac[c.contactos.residuos.indexOf(r)], `${c.archivo_corto} contacto ${r}`);
       if (Math.abs(fr - fr2) > TOL_F + 5e-4) falta(c, `${r}: fracción ${fr.toFixed(4)} vs ${fr2}`);
     }
   }
 }
 
-console.log(`comparados ${comparados} archivos (${conMapa} con huella de contactos) | tope de poses del mapa ${TOPE_POSES}`);
+// (5) el horizonte, siempre: contra qué denominador vale este veredicto
+const hz = campana.horizonte || {};
+console.log(`horizonte del JSON: ${hz.alcance || '(sin declarar)'} · exportado en el commit ${campana.exportador && campana.exportador.commit}`);
+console.log(`comparados ${comparados} archivos de los ${campana.corridas.length} del JSON `
+  + `(${conMapa} con huella de contactos, ${saltados} no leídos que no se comparan) | tope de poses del mapa ${TOPE_POSES}`);
+if (saltados) console.log(`   no leídos: ${campana.corridas.filter((c) => c.leido === false).map((c) => c.archivo_corto).join(', ')}`);
 console.log(malos.length ? `DIFERENCIAS: ${malos.length}` : 'sin diferencias → ACEPTA');
 for (const m of malos.slice(0, 20)) console.log('  ', m);
 process.exit(malos.length ? 1 : 0);

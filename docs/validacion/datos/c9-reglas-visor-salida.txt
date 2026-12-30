@@ -1,9 +1,3 @@
-# C9.4 — las reglas de pantalla del visor, con entradas sintéticas. 2026-12-30T12:58:58-03:00
-# commit f9db21e · node v24.11.1
-# Las entradas son sintéticas y están en el propio arnés: lo que se prueba es la regla,
-# no el dato. Ningún número de acá se publica como resultado.
-
-$ node docs/validacion/arnes/c9-reglas-visor.mjs beta/index.html
   ok   R1 el ranking no se dibuja sin control declarado
   ok   R1 el botón de descarga del ranking queda deshabilitado
   ok   R2 la caja «nula» que hace contactos se nombra «otro bolsillo»
@@ -21,5 +15,21 @@ $ node docs/validacion/arnes/c9-reglas-visor.mjs beta/index.html
   ok   R5 Spearman con empates sigue dando 1 · ρ = 1
   ok   R6 cada fila del ranking muestra su archivo de origen
   ok   R6 el SHA-256 del archivo viaja en la fila
+  ok   P2 un valor sin expresión impide que el panel se dibuje
+  ok   P2 el panel dice qué falta y no muestra la tabla
+  ok   P2 un valor sin origen tampoco se dibuja
+  ok   P2 un número pelado se rechaza nombrándolo
+  ok   P2 la huella tampoco se dibuja con un contacto sin expresión
+  ok   P2 con todas las expresiones presentes, los dos paneles se dibujan
+  ok   P2 cada número dibujado lleva su expresión al alcance del mouse
+  ok   P5 con 0 fallas, la procedencia igual dice N de M
+  ok   P5 el ranking también declara su alcance
+  ok   P6 el archivo no leído aparece en la tabla, marcado
+  ok   P6 se dice por qué no se leyó
+  ok   P6 no se le inventa ningún valor
+  ok   P6 cuenta en el denominador del alcance
+  ok   P6 la procedencia lo nombra uno por uno
+  ok   P6 el CSV también lo lleva, sin valores
+  ok   P6 el CSV no le pone 0 ni NaN
 
-17/17 reglas → ACEPTA
+33/33 reglas → ACEPTA
