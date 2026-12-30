@@ -1,0 +1,335 @@
+{
+ "esquema": "chetool-insumos/1",
+ "declarado": "2026-12-30",
+ "que_es": "Manifiesto de insumos de C9 (compuerta 1 de la P.D. 2). Declara, para cada número publicado en 09-visor-campana.md, de qué archivos sale. Los que están en el repositorio se regeneran desde un clon limpio con c9-insumos.mjs; los que dependen de archivos que no están en el repositorio se declaran como tales y no se dan por reproducibles.",
+ "en_repo": [
+  {
+   "archivo": "docs/validacion/datos/dlg/7LBR_PLpro_cat_receptor.pdbqt",
+   "sha256": "564e727a9bf46d5b35cb2952ca2d63d46183156d39b69f70471c1feb446e1e5f",
+   "bytes": 246348,
+   "por_que_esta": "el único receptor de 7LBR disponible; sin él no se calcula ninguna huella de contactos"
+  },
+  {
+   "archivo": "docs/validacion/datos/dlg/A5I_7QCH_cm5.dlg",
+   "sha256": "2705abc4c99df8c65e7f51aeae81ec465775fe467a433210fccb54e89c79a53e",
+   "bytes": 443650,
+   "por_que_esta": "ligando de otro cristal, rotulado señuelo"
+  },
+  {
+   "archivo": "docs/validacion/datos/dlg/XT7_7LBR_cm5.dlg",
+   "sha256": "3c9896fd68732693cbf0798f379f44b88eb16af684940eae1d960b9e9aaf1cb5",
+   "bytes": 644546,
+   "por_que_esta": "el ligando del cristal 7LBR, rotulado redocking; es la corrida que debería traer RMSD al cristal y NO lo trae (no se corrió con --xraylfile)"
+  },
+  {
+   "archivo": "docs/validacion/datos/dlg/comp02.dlg",
+   "sha256": "331978ff286b08e128715073efe5db832be21ae8da237a486297cfb089106e53",
+   "bytes": 347147,
+   "por_que_esta": "el ΔG más bajo de la campaña, y su cluster no llega al 10 %: es el caso que justifica el criterio de población"
+  },
+  {
+   "archivo": "docs/validacion/datos/dlg/comp04.dlg",
+   "sha256": "3c2552cf25851cd622d4344a1763dd9d8c7237e9f91413ef073fe919f658d068",
+   "bytes": 338233,
+   "por_que_esta": "segundo ΔG más bajo, también por debajo del umbral"
+  },
+  {
+   "archivo": "docs/validacion/datos/dlg/comp05.dlg",
+   "sha256": "d36c90a0e12d8c1ee266251122fb52fec9b474b13b22927fc70750a1dea05bb4",
+   "bytes": 347491,
+   "por_que_esta": "el criterio elige un cluster distinto del rank 1 de AutoDock Y ese cluster pasa el umbral: cubre las dos marcas a la vez"
+  },
+  {
+   "archivo": "docs/validacion/datos/dlg/comp10.dlg",
+   "sha256": "1a35c69f7553b6af45c4f2298e18df97246495f23a198ad6facd1d3a3e0b5a6a",
+   "bytes": 309220,
+   "por_que_esta": "pasa el umbral y el elegido coincide con el rank 1: el caso sin ninguna marca"
+  },
+  {
+   "archivo": "docs/validacion/datos/dlg/tsc35.dlg",
+   "sha256": "18de14fee47807aad635ec9a6029987416ba06ca1b8463a614709f42e127ca5d",
+   "bytes": 416628,
+   "por_que_esta": "tercer ΔG más bajo, con un solo cluster de 1 corrida de 100"
+  }
+ ],
+ "externos": [
+  {
+   "ruta": "G:/Mi unidad/Investigacion/QM-investigación/quimioteca/md_colab/ciega_7lbr_dlg",
+   "archivos": 100,
+   "formato": ".dlg",
+   "por_que_no_esta": "pesa 37 MB; el repositorio lleva el subconjunto de 7 que el documento nombra uno por uno (3,0 MB)"
+  },
+  {
+   "ruta": "G:/Mi unidad/Investigacion/QM-investigación/quimioteca/md_colab/ciega_7lbr_n1000_dlg",
+   "archivos": 95,
+   "formato": ".dlg.gz",
+   "por_que_no_esta": "pesa 69 MB comprimido; ningún número por archivo de ese conjunto se publica, sólo el agregado de lectura"
+  },
+  {
+   "ruta": "neocortex:quimioteca-gaussian (campaña PLpro 7LBR / Mpro 6W63)",
+   "archivos": 1553,
+   "formato": ".dlg",
+   "por_que_no_esta": "está en otra máquina, inaccesible desde esta sesión; NO se corrió"
+  }
+ ],
+ "afirmaciones": [
+  {
+   "id": "A1",
+   "enunciado": "comp02 es el ΔG más bajo de la campaña y su cluster no llega al umbral de población",
+   "insumos": [
+    "docs/validacion/datos/dlg/comp02.dlg"
+   ],
+   "comprobar": [
+    [
+     "comp02.dlg",
+     "elegido.dg.v",
+     -7.62
+    ],
+    [
+     "comp02.dlg",
+     "elegido.poblacion.v",
+     5
+    ],
+    [
+     "comp02.dlg",
+     "elegido.sin_poblacion",
+     true
+    ],
+    [
+     "comp02.dlg",
+     "nrun_declarado",
+     100
+    ]
+   ]
+  },
+  {
+   "id": "A2",
+   "enunciado": "comp04 es el segundo ΔG más bajo y tampoco llega al umbral",
+   "insumos": [
+    "docs/validacion/datos/dlg/comp04.dlg"
+   ],
+   "comprobar": [
+    [
+     "comp04.dlg",
+     "elegido.dg.v",
+     -7.27
+    ],
+    [
+     "comp04.dlg",
+     "elegido.poblacion.v",
+     3
+    ],
+    [
+     "comp04.dlg",
+     "elegido.sin_poblacion",
+     true
+    ]
+   ]
+  },
+  {
+   "id": "A3",
+   "enunciado": "tsc35 es el tercer ΔG más bajo, con un cluster de 1 corrida de 100",
+   "insumos": [
+    "docs/validacion/datos/dlg/tsc35.dlg"
+   ],
+   "comprobar": [
+    [
+     "tsc35.dlg",
+     "elegido.dg.v",
+     -7.22
+    ],
+    [
+     "tsc35.dlg",
+     "elegido.poblacion.v",
+     1
+    ],
+    [
+     "tsc35.dlg",
+     "elegido.sin_poblacion",
+     true
+    ]
+   ]
+  },
+  {
+   "id": "A4",
+   "enunciado": "en comp05 el criterio elige el cluster 11 (10 de 100 corridas, ΔG −5,15) y no el rank 1 de AutoDock (ΔG −6,68, por debajo del 10 %): es el caso que motiva el criterio",
+   "insumos": [
+    "docs/validacion/datos/dlg/comp05.dlg"
+   ],
+   "comprobar": [
+    [
+     "comp05.dlg",
+     "elegido.distinto_del_rank1",
+     true
+    ],
+    [
+     "comp05.dlg",
+     "elegido.sin_poblacion",
+     false
+    ],
+    [
+     "comp05.dlg",
+     "elegido.rank",
+     11
+    ],
+    [
+     "comp05.dlg",
+     "elegido.dg.v",
+     -5.15
+    ],
+    [
+     "comp05.dlg",
+     "elegido.poblacion.v",
+     10
+    ],
+    [
+     "comp05.dlg",
+     "clusters.0.dg_mejor.v",
+     -6.68
+    ]
+   ]
+  },
+  {
+   "id": "A5",
+   "enunciado": "comp10 pasa el umbral sin ninguna marca: el elegido es el rank 1",
+   "insumos": [
+    "docs/validacion/datos/dlg/comp10.dlg"
+   ],
+   "comprobar": [
+    [
+     "comp10.dlg",
+     "elegido.distinto_del_rank1",
+     false
+    ],
+    [
+     "comp10.dlg",
+     "elegido.sin_poblacion",
+     false
+    ],
+    [
+     "comp10.dlg",
+     "elegido.rank",
+     1
+    ],
+    [
+     "comp10.dlg",
+     "elegido.dg.v",
+     -7.16
+    ],
+    [
+     "comp10.dlg",
+     "elegido.poblacion.v",
+     13
+    ]
+   ]
+  },
+  {
+   "id": "A6",
+   "enunciado": "XT7_7LBR_cm5 está rotulado redocking y NO trae RMSD al cristal: no hay control positivo de caja",
+   "insumos": [
+    "docs/validacion/datos/dlg/XT7_7LBR_cm5.dlg",
+    "docs/validacion/datos/c9-etiquetas-ciega7lbr.json"
+   ],
+   "comprobar": [
+    [
+     "XT7_7LBR_cm5.dlg",
+     "control",
+     "redocking"
+    ],
+    [
+     "XT7_7LBR_cm5.dlg",
+     "clusters.0.rmsd_cristal_mejor",
+     null
+    ],
+    [
+     "XT7_7LBR_cm5.dlg",
+     "elegido.dg.v",
+     -6.42
+    ]
+   ]
+  },
+  {
+   "id": "A7",
+   "enunciado": "A5I_7QCH_cm5 está rotulado señuelo por su ligando declarado adentro, no por el nombre del archivo",
+   "insumos": [
+    "docs/validacion/datos/dlg/A5I_7QCH_cm5.dlg",
+    "docs/validacion/datos/c9-etiquetas-ciega7lbr.json"
+   ],
+   "comprobar": [
+    [
+     "A5I_7QCH_cm5.dlg",
+     "control",
+     "senuelo"
+    ],
+    [
+     "A5I_7QCH_cm5.dlg",
+     "identidad.ligando_declarado_adentro",
+     "A5I_7QCH_cm5"
+    ],
+    [
+     "A5I_7QCH_cm5.dlg",
+     "elegido.dg.v",
+     -4.7
+    ]
+   ]
+  },
+  {
+   "id": "A8",
+   "enunciado": "la huella de contactos se calcula contra un receptor que NO es el declarado adentro, y eso queda escrito en cada corrida",
+   "insumos": [
+    "docs/validacion/datos/dlg/comp02.dlg",
+    "docs/validacion/datos/dlg/7LBR_PLpro_cat_receptor.pdbqt"
+   ],
+   "comprobar": [
+    [
+     "comp02.dlg",
+     "contactos.receptor_coincide",
+     false
+    ],
+    [
+     "comp02.dlg",
+     "identidad.receptor_declarado_adentro",
+     "7LBR_PLpro_cat_blind_receptor"
+    ]
+   ]
+  }
+ ],
+ "no_regenerables": [
+  {
+   "numero": "195 de 195 archivos leídos, 106.800 poses, 0 fallas",
+   "por_que": "necesita los 100 .dlg y los 95 .dlg.gz, que no están en el repositorio",
+   "insumos_externos": [
+    "ciega_7lbr_dlg",
+    "ciega_7lbr_n1000_dlg"
+   ]
+  },
+  {
+   "numero": "ρ de Spearman ΔG × átomos pesados = −0,50 (n = 100)",
+   "por_que": "es un agregado sobre las 100 corridas",
+   "insumos_externos": [
+    "ciega_7lbr_dlg"
+   ]
+  },
+  {
+   "numero": "16 de 100 corridas tienen algún cluster que llega al 10 %",
+   "por_que": "es un agregado sobre las 100 corridas",
+   "insumos_externos": [
+    "ciega_7lbr_dlg"
+   ]
+  },
+  {
+   "numero": "en 7 de 100 el criterio elige un cluster distinto del rank 1",
+   "por_que": "es un agregado sobre las 100 corridas",
+   "insumos_externos": [
+    "ciega_7lbr_dlg"
+   ]
+  },
+  {
+   "numero": "C9.2: 100 de 100 archivos sin una sola diferencia",
+   "por_que": "la comparación corre sobre las 100; desde el repositorio limpio se rehace sobre las 7",
+   "insumos_externos": [
+    "ciega_7lbr_dlg"
+   ]
+  }
+ ]
+}

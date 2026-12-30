@@ -1,0 +1,56 @@
+── los insumos que el repositorio tiene que traer ──
+  ok   docs/validacion/datos/dlg/7LBR_PLpro_cat_receptor.pdbqt (241 KB) · el único receptor de 7LBR disponible; sin él no se calcula n…
+  ok   docs/validacion/datos/dlg/A5I_7QCH_cm5.dlg (433 KB) · ligando de otro cristal, rotulado señuelo…
+  ok   docs/validacion/datos/dlg/XT7_7LBR_cm5.dlg (629 KB) · el ligando del cristal 7LBR, rotulado redocking; es la corri…
+  ok   docs/validacion/datos/dlg/comp02.dlg (339 KB) · el ΔG más bajo de la campaña, y su cluster no llega al 10 %:…
+  ok   docs/validacion/datos/dlg/comp04.dlg (330 KB) · segundo ΔG más bajo, también por debajo del umbral…
+  ok   docs/validacion/datos/dlg/comp05.dlg (339 KB) · el criterio elige un cluster distinto del rank 1 de AutoDock…
+  ok   docs/validacion/datos/dlg/comp10.dlg (302 KB) · pasa el umbral y el elegido coincide con el rank 1: el caso …
+  ok   docs/validacion/datos/dlg/tsc35.dlg (407 KB) · tercer ΔG más bajo, con un solo cluster de 1 corrida de 100…
+
+── los insumos que cada afirmación nombra ──
+  ok   A6: docs/validacion/datos/c9-etiquetas-ciega7lbr.json está en el repositorio (declarado aparte)
+  ok   A7: docs/validacion/datos/c9-etiquetas-ciega7lbr.json está en el repositorio (declarado aparte)
+
+── regeneración desde el repositorio limpio ──
+  ok   el exportador regeneró 7 corridas de los 7 .dlg commiteados
+  ok   horizonte del archivo regenerado: 7 leídos de 7 abiertos, de 7 vistos en la carpeta
+
+── cada número publicado, regenerado ──
+  ok   A1 · comp02 es el ΔG más bajo de la campaña y su cluster no llega al umbral de población
+  ok   A2 · comp04 es el segundo ΔG más bajo y tampoco llega al umbral
+  ok   A3 · tsc35 es el tercer ΔG más bajo, con un cluster de 1 corrida de 100
+  ok   A4 · en comp05 el criterio elige el cluster 11 (10 de 100 corridas, ΔG −5,15) y no el rank 1 de AutoDock (ΔG −6,68, por debajo del 10 %): es el caso que motiva el criterio
+  ok   A5 · comp10 pasa el umbral sin ninguna marca: el elegido es el rank 1
+  ok   A6 · XT7_7LBR_cm5 está rotulado redocking y NO trae RMSD al cristal: no hay control positivo de caja
+  ok   A7 · A5I_7QCH_cm5 está rotulado señuelo por su ligando declarado adentro, no por el nombre del archivo
+  ok   A8 · la huella de contactos se calcula contra un receptor que NO es el declarado adentro, y eso queda escrito en cada corrida
+
+── no regresión sobre el archivo regenerado (C9.2 desde el repositorio limpio) ──
+  horizonte del JSON: 7 leídos de 7 abiertos, de 7 vistos en la carpeta · exportado en el commit d4389a1
+  comparados 7 archivos de los 7 del JSON (7 con huella de contactos, 0 no leídos que no se comparan) | tope de poses del mapa 30
+  sin diferencias → ACEPTA
+
+── los agregados que dependen de insumos que no están en el repositorio ──
+  ok   «195 de 195 archivos leídos, 106.800 poses, 0 fallas» → ciega_7lbr_dlg, ciega_7lbr_n1000_dlg
+  ok   «ρ de Spearman ΔG × átomos pesados = −0,50 (n = 100)» → ciega_7lbr_dlg
+  ok   «16 de 100 corridas tienen algún cluster que llega al 10 %» → ciega_7lbr_dlg
+  ok   «en 7 de 100 el criterio elige un cluster distinto del rank 1» → ciega_7lbr_dlg
+  ok   «C9.2: 100 de 100 archivos sin una sola diferencia» → ciega_7lbr_dlg
+
+ACEPTA: todo número declarado regenerable se regeneró desde el repositorio, y lo que no, está declarado
+exit=0
+
+─────────────────────────────────────────────────────────────────────────────
+Y las dos pruebas de que la compuerta falla sola (corridas a mano, a propósito):
+
+=== se saca docs/validacion/datos/dlg/comp05.dlg de su lugar ===
+ FALLA falta el insumo docs/validacion/datos/dlg/comp05.dlg; sin él no se regenera lo que depende de él
+ FALLA A4: el archivo regenerado no trae comp05.dlg   (×6, una por cada número de A4)
+RECHAZA: 7 problema(s)
+exit=1
+
+=== se le agrega un solo byte a docs/validacion/datos/dlg/comp10.dlg ===
+ FALLA el insumo docs/validacion/datos/dlg/comp10.dlg cambió: el manifiesto dice 1a35c69f7553… y el archivo da 42da12354bed…
+RECHAZA: 1 problema(s)
+exit=1
