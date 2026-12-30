@@ -4,3 +4,8 @@
 docs/validacion/datos/dlg/** -text
 docs/validacion/datos/*.json -text
 alfa/datos/*.json           -text
+
+# Los archivos que el sello describe por SHA-256 (compuerta 3) también se guardan byte a
+# byte: si Git los convirtiera a CRLF al clonar, el sello no daría en el clon de nadie.
+alfa/index.html   -text
+alfa/version.json -text

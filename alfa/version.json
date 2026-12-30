@@ -1,10 +1,10 @@
 {
  "esquema": "chetool-sello/1",
- "commit": "4eb6926",
- "commit_largo": "4eb6926e81568f2674457466edfd1504c655d739",
+ "commit": "a7c83c8",
+ "commit_largo": "a7c83c8cf38ac068892271ed3c0966f1a657fbd0",
  "rama": "claude/visor-campana",
- "fecha_del_commit": "2026-12-30T13:34:09-03:00",
- "sellado_en": "2026-12-30T16:37:21.469Z",
+ "fecha_del_commit": "2026-12-30T13:37:21-03:00",
+ "sellado_en": "2026-12-30T16:38:06.877Z",
  "arbol_sucio": false,
  "aviso": null,
  "archivos": [
