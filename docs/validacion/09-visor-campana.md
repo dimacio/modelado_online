@@ -1,7 +1,7 @@
 # C9 — Visor de campaña en ChEtool alfa
 
-> **Escrito sobre el commit `c14f3d0`.** Este documento describe el código de `alfa/` en
-> ese commit; si `alfa/` cambia, `c9-sello.mjs` falla hasta que se vuelva a medir o se
+> **Escrito sobre el commit `96bd89b`.** Este documento describe el código de `alfa/` en
+> ese commit; si `alfa/` cambia, [`c9-sello.mjs`](arnes/c9-sello.mjs) falla hasta que se vuelva a medir o se
 > actualice esta línea.
 >
 > **Archivo de modo «estado»** (punto 4 de la P.D. 2): se **reescribe** para que diga lo que
@@ -22,8 +22,9 @@ Esto vive en **ChEtool alfa** (`alfa/`), el canal de pruebas, no en ChEtool (`ap
 
 Este repositorio es **público**. Los `.dlg` de la campaña son corridas reales con sus ΔG,
 resultados todavía **sin publicar**. Hasta el 2026-12-30 este documento se apoyaba en siete
-`.dlg` commiteados en `docs/validacion/datos/dlg/` y en un `alfa/datos/campana-ciega7lbr.json`
-de 4,44 MB con las 100 corridas de la caja ciega enteras. **Los dos salieron, y salieron del
+`.dlg` commiteados en `docs/validacion/datos/dlg/` y en un JSON de campaña de 4,44 MB
+con las 100 corridas de la caja ciega enteras (`campana-ciega7lbr.json`, que vive hoy
+en el Drive del proyecto). **Los dos salieron, y salieron del
 historial**, no sólo del último commit (issue #5, acordado el 2026-12-30).
 
 Lo que queda acá es el **método**: los conversores, los arneses, el visor, los umbrales
@@ -60,6 +61,61 @@ compuerta existe, no que se haya corrido.
 Un sha256 sirve para saber que dos partes hablan del mismo archivo sin exponerlo. **No sirve
 para proteger un valor de pocas posibilidades**: el hash de un único ΔG se rompe probando los
 valores plausibles. Por eso el hash acompaña a la decisión de no publicar; no la reemplaza.
+
+## 0 bis. La página es la fusión de los dos linajes
+
+Hasta el 2026-12-30 hubo dos páginas distintas con pestaña Campaña, escritas en paralelo.
+La que se publica es **una sola**, y conviene saber de dónde viene cada parte porque los
+arneses también son dos familias.
+
+**La base es la página de `alfa/vistas-campana`**, que contiene entera a
+`deepseek/visor-campana`. De ahí vienen las cinco pestañas nuevas (Quimioteca, Cajas, Sitio,
+Poses, Candidatos), los filtros por blanco y condición, el CSV por ligando, el montaje
+perezoso de las vistas y la forma de valor `{nombre, numero, expresion, origen}`, que es la
+que gobierna: la otra (`{v, expr, de}`) quedó sólo donde ya vivía.
+
+**De `claude/visor-campana` se portó encima**: el sello del encabezado, el veredicto de la
+caja nula calculado sobre los contactos, y la suite de las diez compuertas.
+
+Qué arnés verifica cada compuerta después de la fusión:
+
+| Compuerta | Arnés que la verifica hoy | De qué linaje |
+|---|---|---|
+| 1 insumos | [`arnes/c9-insumos.mjs`](arnes/c9-insumos.mjs) `--insumos` (tres veredictos) | claude |
+| 1 (publicación) | [`arnes/09-publicable.mjs`](arnes/09-publicable.mjs) | deepseek, reescrito |
+| 2 expresión | [`arnes/c9-logica.mjs`](arnes/c9-logica.mjs) pruebas «P2» | deepseek, ampliado |
+| 3 sello | [`arnes/c9-sellar.mjs`](arnes/c9-sellar.mjs) + [`arnes/c9-sello.mjs`](arnes/c9-sello.mjs) | claude |
+| 3 (sello del JSON) | [`scripts/sellar.sh`](../../scripts/sellar.sh) | deepseek |
+| 4 tres modos | [`arnes/c9-compuertas.mjs`](arnes/c9-compuertas.mjs) G4 | claude |
+| 5 horizonte | [`arnes/c9-logica.mjs`](arnes/c9-logica.mjs) prueba «P5», también con N = M | deepseek, ampliado |
+| 6 huecos | [`arnes/c9-logica.mjs`](arnes/c9-logica.mjs) (sin `media_dg`, sin `n_pesados`, sin lista de corridas) + [`arnes/09-huecos.py`](arnes/09-huecos.py) | los dos |
+| 7 no generalizar | [`arnes/c9-compuertas.mjs`](arnes/c9-compuertas.mjs) G7, lint sobre este documento | claude |
+| 8 identidad | [`arnes/09-identidad.py`](arnes/09-identidad.py) + G8 de la suite | deepseek |
+| 9 umbrales | G9 de la suite + [`arnes/09-schema.py`](arnes/09-schema.py) | los dos |
+| 10 contenido | G10 de la suite + [`arnes/09-manifest.py`](arnes/09-manifest.py) `--registro --centroides` + [`arnes/09-test-registro.py`](arnes/09-test-registro.py) | deepseek |
+| condición por geometría | [`arnes/c9_geometria.py`](arnes/c9_geometria.py), compartida por el constructor y el conversor | deepseek, extraída |
+| átomos pesados | [`arnes/c9-pesados.py`](arnes/c9-pesados.py) `--insumos` | claude |
+| conversor de la tabla | [`arnes/c9-conversor-ranking.py`](arnes/c9-conversor-ranking.py) | claude |
+
+Un arnés dejó de correr contra la página publicada y **no se borró**:
+[`arnes/c9-reglas-visor.mjs`](arnes/c9-reglas-visor.mjs), 33 reglas escritas contra el bloque
+de campaña de `claude/visor-campana`. La fusión reemplazó ese bloque, así que ese arnés no
+encuentra qué probar y sale con código 3 —que no es lo mismo que rojo—. Queda como registro
+de esas 33 reglas y sigue sirviendo contra la página de su linaje. Las tres compuertas que
+cubría las verifica hoy `c9-logica.mjs` sobre el código que sí se publica.
+
+### Dos criterios de publicación que no se pueden cumplir a la vez
+
+«No dar por publicable un visor cuyo JSON sellado no está» y «de la campaña no va ni un ΔG al
+repositorio público» **se contradicen**: si el JSON no puede estar, exigir que esté es exigir
+que no se publique nunca. Los dos están implementados y el modo lo elige quien corre la
+compuerta, no el arnés:
+
+```bash
+node docs/validacion/arnes/09-publicable.mjs                  # publicable SIN datos, si la pantalla lo dice
+node docs/validacion/arnes/09-publicable.mjs "<ruta>/campana.json"   # verifica ESE json como producto
+node docs/validacion/arnes/09-publicable.mjs --exige-campana  # criterio estricto: sin json sellado, no se publica
+```
 
 ## 1. Qué se valida
 
@@ -149,7 +205,7 @@ cualquier número de la pantalla se puede reabrir en el lector crudo y recalcula
 
 Para que «el mismo número» sea verificable y no una promesa, el exportador **no reimplementa el
 lector**: extrae `leerDLG`/`leerConjunto`/`agrupar`/`clusterElegido` del propio `alfa/index.html`
-y los corre en Node, que es el mismo truco del arnés `c7-barrido-dlg.mjs`. Si alguien toca el
+y los corre en Node, que es el mismo truco del arnés [`c7-barrido-dlg.mjs`](arnes/c7-barrido-dlg.mjs). Si alguien toca el
 lector, el exportador cambia con él o el arnés de C9.2 falla.
 
 **El JSON no lleva coordenadas.** Las 1553 × 100 poses no entran en una página; lo que viaja son
@@ -208,7 +264,7 @@ Los puntos 1 a 3 se verifican con el material accesible. El punto 4 **no se pued
 desde esta máquina** (sección 3) y se informa como no respaldado.
 
 **C9.5 — Rendimiento.** Se mide y se deja escrito, como en
-[`verificacion-navegador.md`](../verificacion-navegador.md): tamaño del JSON (crudo y
+el documento de verificación en el navegador de C2: tamaño del JSON (crudo y
 comprimido), tiempo de carga del visor desde que se elige el archivo hasta que la tabla está
 dibujada, y heap de JavaScript después. **No tiene umbral de aprobación** —el número depende de
 la máquina— salvo uno, bloqueante: la página **no se tiene que colgar ni quedarse sin memoria**
@@ -248,7 +304,7 @@ que fallaron incluidas, está en
 `.dlg.gz` de `ciega_7lbr_n1000_dlg/` (95 000 poses, 1000 corridas cada uno). **106 800 poses,
 0 fallas de lectura y 0 archivos donde el total de poses no coincida con el `Number of runs:`
 que declara el propio `.dlg`.** Ninguno de los dos se versiona: el de los 95 comprimidos pesa 12,65 MB, y el de los 100
-—`campana-ciega7lbr.json`, 4 443 808 bytes, sha256 `25859e0aa1e70bf4…`— salió del repositorio
+—el JSON de campaña, 4 443 808 bytes, sha256 `25859e0aa1e70bf4…`— salió del repositorio
 el 2026-12-30 por lo que dice la sección 0. Vive en el Drive, en `quimioteca/md_colab/`.
 
 **La campaña completa de 1553 `.dlg` no se corrió.** Está en neocortex y desde esta máquina
@@ -284,7 +340,7 @@ cadena de C7.3 ya cubre esa pestaña.
 **C9.4.** Los puntos 1 a 3 se probaron con el arnés de reglas y en el navegador:
 
 - **Sin control declarado el ranking no se dibuja.** Verificado en el navegador con el JSON
-  de `datos/c9-campana-sin-etiquetas.json`, que no lleva etiquetas: el panel contesta
+  un JSON de campaña sin etiquetas, armado para esa prueba y que no se commitea: el panel contesta
   «No se dibuja el ranking: 10 de 10 corridas no declaran contra qué se comparan» y el botón
   de descarga queda deshabilitado. No hay números a la vista.
 - **La caja «nula» se nombra por lo que es.** El visor no usa la etiqueta: mira si las
@@ -357,14 +413,14 @@ FUERA="$HOME/chetool-campana"
 
 # C9.1 — exportar la campaña (una vez por campaña)
 node docs/validacion/arnes/c9-exportar-campana.mjs alfa/index.html \
-     "$PRIV/ciega_7lbr_dlg" "$FUERA/campana-ciega7lbr.json" \
+     "$PRIV/ciega_7lbr_dlg" "$FUERA/campana.json" \
      --receptor <receptor.pdbqt> \
      --etiquetas docs/validacion/datos/c9-etiquetas-ciega7lbr.json \
      --umbrales  docs/validacion/datos/c9-umbrales.json
 
 # C9.2 — no regresión: el JSON contra la rutina de la propia pestaña Complejo
 node docs/validacion/arnes/c9-regresion-visor.mjs alfa/index.html \
-     "$FUERA/campana-ciega7lbr.json" "$PRIV/ciega_7lbr_dlg" --receptor <receptor.pdbqt>
+     "$FUERA/campana.json" "$PRIV/ciega_7lbr_dlg" --receptor <receptor.pdbqt>
 
 # C9.4 — las reglas de pantalla, con entradas sintéticas
 node docs/validacion/arnes/c9-reglas-visor.mjs alfa/index.html
