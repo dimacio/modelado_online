@@ -1,0 +1,84 @@
+{
+  "_que_es": [
+    "Pre-declaración fechada de todo umbral que decide algo, como pide el punto 9.",
+    "El exportador LEE este archivo y aborta si el valor que tiene el lector no coincide:",
+    "un umbral no se puede cambiar tocando el código, hay que pasar por acá.",
+    "",
+    "Dos clases, que no se pueden tratar igual:",
+    "  - «elegido»: se fija antes de ver los datos (un corte de RMSD, un porcentaje de",
+    "    población). La pre-declaración es literal y la compuerta la verifica tal cual.",
+    "  - «medido»: se deriva de los propios datos (un piso de ruido estimado de las",
+    "    réplicas). No se puede pre-declarar sin mentir. Para esos, la compuerta exige",
+    "    medido_el, medido_sobre, y hace fallar el caso en que el valor cambie DESPUÉS de",
+    "    haberse visto un resultado, que es lo que lo volvería ilegítimo.",
+    "Hoy no hay ningún umbral medido en C9; la comprobación existe igual."
+  ],
+  "umbrales": [
+    {
+      "nombre": "RMSTOL",
+      "valor": 1.0,
+      "unidad": "Å",
+      "clase": "elegido",
+      "declarado_el": "2026-11-11",
+      "anotado_aca_el": "2026-12-30",
+      "origen": "criterio de agrupamiento del proyecto quimioteca-gaussian; fijado en C7 (07-dlg-clusters.md) para que la herramienta y el ranking hablen del mismo número. El .dlg trae 2,0 Å, que es el valor por omisión de AutoDock y es grueso.",
+      "donde_vive": "alfa/index.html, const RMSTOL",
+      "nunca_ajustado_desde": "2026-11-11"
+    },
+    {
+      "nombre": "FRAC_MIN",
+      "valor": 0.1,
+      "unidad": "fracción de las corridas",
+      "clase": "elegido",
+      "declarado_el": "2026-11-11",
+      "anotado_aca_el": "2026-12-30",
+      "origen": "criterio del proyecto: entre los clusters con población ≥ 10 % de las corridas, el de menor ΔG. Fijado en C7 a partir del caso A5I/7QCH, donde el mínimo de energía era un cluster de 1 corrida de 50.",
+      "donde_vive": "alfa/index.html, const FRAC_MIN",
+      "nunca_ajustado_desde": "2026-11-11"
+    },
+    {
+      "nombre": "TOPE_POSES",
+      "valor": 30,
+      "unidad": "poses por ligando",
+      "clase": "elegido",
+      "declarado_el": "2026-11-12",
+      "anotado_aca_el": "2026-12-30",
+      "origen": "techo del mapa de contactos, fijado en C8 (08-mapa-contactos.md) para que el cálculo no cuelgue la página. El exportador usa el mismo para que la huella coincida.",
+      "donde_vive": "alfa/index.html, const TOPE_POSES; y --tope-poses del exportador",
+      "nunca_ajustado_desde": "2026-11-12"
+    },
+    {
+      "nombre": "TOL_E",
+      "valor": 0.01,
+      "unidad": "kcal/mol",
+      "clase": "elegido",
+      "declarado_el": "2026-12-30",
+      "anotado_aca_el": "2026-12-30",
+      "origen": "tolerancia de C9.2 para comparar energías: es la precisión con la que el .dlg escribe los ΔG (dos decimales). Escrita en 09-visor-campana.md antes de la primera corrida.",
+      "donde_vive": "docs/validacion/arnes/c9-regresion-visor.mjs, const TOL_E",
+      "nunca_ajustado_desde": "2026-12-30"
+    },
+    {
+      "nombre": "TOL_F",
+      "valor": 0.001,
+      "unidad": "fracción de poses",
+      "clase": "elegido",
+      "declarado_el": "2026-12-30",
+      "anotado_aca_el": "2026-12-30",
+      "origen": "tolerancia de C9.2 para comparar fracciones de contacto; el JSON las guarda con tres decimales.",
+      "donde_vive": "docs/validacion/arnes/c9-regresion-visor.mjs, const TOL_F",
+      "nunca_ajustado_desde": "2026-12-30"
+    },
+    {
+      "nombre": "TOL_R",
+      "valor": 0.01,
+      "unidad": "Å",
+      "clase": "elegido",
+      "declarado_el": "2026-12-30",
+      "anotado_aca_el": "2026-12-30",
+      "origen": "tolerancia de C9.2 para comparar RMSD contra el cristal; el .dlg los escribe con dos decimales.",
+      "donde_vive": "docs/validacion/arnes/c9-regresion-visor.mjs, const TOL_R",
+      "nunca_ajustado_desde": "2026-12-30"
+    }
+  ]
+}

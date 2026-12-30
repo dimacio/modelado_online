@@ -1,0 +1,9 @@
+{
+  "poblacion_min": 0.10,
+  "cluster_rmsd": 1.0,
+  "fecha_predeclaracion": "2026-12-30",
+  "fuentes": {
+    "poblacion_min": "docs/validacion/07-dlg-clusters.md (C7) y proyecto quimioteca-gaussian",
+    "cluster_rmsd": "docs/validacion/07-dlg-clusters.md (C7) y proyecto quimioteca-gaussian"
+  }
+}

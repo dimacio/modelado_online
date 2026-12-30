@@ -1,0 +1,3 @@
+horizonte del JSON: 100 leídos de 100 abiertos, de 100 vistos en la carpeta · exportado en el commit a50fb17
+comparados 100 archivos de los 100 del JSON (100 con huella de contactos, 0 no leídos que no se comparan) | tope de poses del mapa 30
+sin diferencias → ACEPTA

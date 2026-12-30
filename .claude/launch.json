@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "chetool-alfa",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["alfa/servidor.py", "8781"],
+      "port": 8781
+    }
+  ]
+}

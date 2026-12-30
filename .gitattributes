@@ -1,0 +1,52 @@
+# ---------------------------------------------------------------------------
+# Fusión de los dos linajes (2026-12-30). De `alfa/vistas-campana` viene la
+# normalización de fin de línea, que hace falta para que los arneses corran
+# igual en Windows y en Linux (WSL/neocortex). De `claude/visor-campana`
+# vienen las excepciones `-text`, que hacen falta para que un SHA-256 de
+# archivo signifique lo mismo en el clon de cualquiera.
+#
+# Las dos reglas chocan y el orden es el que desempata: lo de abajo gana.
+# Primero la normalización, después las excepciones de los archivos que
+# alguna compuerta hashea.
+# ---------------------------------------------------------------------------
+
+# Normalización de fin de línea consistente entre Windows y Linux (WSL/neocortex)
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+
+# ---------------------------------------------------------------------------
+# Excepciones: los insumos de validación se guardan BYTE A BYTE.
+#
+# Con `core.autocrlf=true`, o con `* text=auto` de arriba, Git reescribiría
+# estos archivos al clonar y el hash no daría: la compuerta fallaría por el
+# clon, no por el dato. Dos reglas buenas que chocan; para estos archivos
+# gana la identidad.
+#
+# Regla permanente: **todo archivo que alguna compuerta hashee se declara acá.**
+# Todavía no hay una compuerta que lo verifique sola (queda declarado como
+# pendiente en la tarea 7 del plan); hoy se sostiene a mano.
+# ---------------------------------------------------------------------------
+
+# Manifiestos y umbrales: los hashean la compuerta 1 y la 9.
+docs/validacion/datos/*.json -text
+
+# Lo que el sello describe por SHA-256 (compuerta 3): si Git lo convirtiera a
+# CRLF al clonar, el sello no daría en el clon de nadie.
+alfa/index.html   -text
+alfa/version.json -text
+
+# El registro de verificación de la compuerta 1 es de modo «anotar»: sólo crece.
+docs/validacion/datos/c9-verificacion-insumos.txt -text
+
+# Los `.dlg` de la campaña y el `ranking.csv` **ya no están en este repositorio**:
+# son resultados sin publicar y el repositorio es público (issue #5, 2026-12-30).
+# Sus reglas `-text` se fueron con ellos, y los patrones están en `.gitignore`
+# para que no vuelvan por accidente. La compuerta 1 los hashea del lado privado,
+# con `--insumos`.

@@ -1,14 +1,17 @@
-# BetaTools — canal de pruebas
+# ChEtool alfa — canal de pruebas
 
-Esta carpeta es **BetaTools**: la misma aplicación que BetaTools (`app/`), pero donde se
-estrena cada funcionalidad antes de que pase a la versión estable. Lo que está acá puede
+Esta carpeta es **ChEtool alfa**: la misma aplicación que ChEtool (`app/`), pero donde se
+estrena cada funcionalidad antes de que pase a la versión estable. **Alfa y no beta porque
+todavía no lo probó nadie**: beta querría decir que ya pasó por manos de usuarios, y este
+canal no. Cuando la cátedra lo use, pasará a beta. Lo que está acá puede
 cambiar o romperse; lo que la cátedra usa es `app/`.
 
-Queda publicada aparte, en <https://dimacio.github.io/modelado_online/beta/>.
+Queda publicada aparte, en <https://dimacio.github.io/modelado_online/alfa/>.
 
-**Lo que hoy tiene BetaTools y BetaTools no:** la pestaña Complejo lee los `.dlg` de
+**Lo que hoy tiene ChEtool alfa y ChEtool no:** la pestaña Complejo lee los `.dlg` de
 AutoDock 4 / AutoDock-GPU con sus clusters, dibuja la caja de docking y permite cargar
-varios ligandos a la vez. Está documentado abajo, en «Complejo».
+varios ligandos a la vez, y hay una pestaña **Campaña** que mira una campaña entera en vez
+de archivos sueltos. Está documentado abajo, en «Complejo» y en «Campaña».
 
 Una sola página, sin instalación. Las librerías se bajan de jsDelivr, así que alcanza con
 servir `index.html` desde cualquier servidor estático.
@@ -172,6 +175,41 @@ donde los service workers estén bloqueados (ventana privada de Firefox, políti
 corporativas), abrila localmente con `servir.bat` o `python servidor.py 8000`. Completá
 las tres pestañas y guardá el CSV de descriptores, los PDBQT de poses y el CSV de
 interacciones. Para retomar en otra máquina o sesión se vuelven a cargar esos archivos.
+
+## Campaña: muchos ligandos, muchas cajas, muchos blancos
+
+La pestaña Complejo mira archivos sueltos. La pestaña **Campaña** mira una campaña entera,
+exportada antes a un JSON con `docs/validacion/arnes/c9-exportar-campana.mjs`. El JSON **no
+trae coordenadas**: trae, por corrida, los clusters con su población, la caja, la huella de
+contactos y **la ruta y el SHA-256 del `.dlg` del que salió**. Para ver una pose en 3D se
+abre ese `.dlg` en la pestaña Complejo, que es lo que hace que cada número de la pantalla se
+pueda recalcular.
+
+Lo que distingue a esta pestaña de un visor de archivos son tres reglas, que están en el
+código y no sólo en la documentación:
+
+- **La población va pegada al ΔG, siempre.** El ΔG que se muestra es el del cluster que
+  elige el criterio del proyecto —población de al menos el 10 % de las corridas y, entre los
+  que lo cumplen, el de menor energía—, y un cluster por debajo del umbral sale marcado en
+  rojo. Un ΔG bajo que apareció una vez no es un resultado.
+- **El ranking no se dibuja sin su control.** Mientras el conjunto no declare contra qué se
+  compara —caja nula, señuelo, redocking, o la declaración explícita de que no hay ninguno—
+  el panel no muestra ningún número. Una caja rotulada «nula» en la que las poses igual
+  tocan la proteína se nombra **«otro bolsillo»**, con el centro de su caja al lado.
+- **Al lado del ranking va la correlación entre ΔG y átomos pesados** del mismo conjunto
+  rankeado, con su n, porque el score de AutoDock sigue al tamaño de la molécula y conviene
+  ver cuánto del orden es eso.
+
+La **huella de contactos** —la matriz ligando × residuo— está arriba y no al final: es el
+único observable del conjunto que es geometría y no sigue al tamaño.
+
+Hay una campaña de ejemplo —la caja ciega de PL^PRO (7LBR) de la quimioteca, 100 `.dlg` de
+AutoDock-GPU— pero **no viene con el repositorio**: son resultados todavía sin publicar y
+este repositorio es público. El botón «Cargar la campaña de ejemplo» dice dónde vive y con
+qué sha256 verificarla; quien la tenga la carga con «Elegir archivo». El porqué, y cómo se
+cumple la compuerta 1 sin esos archivos, están en la sección 0 de
+[`docs/validacion/09-visor-campana.md`](../docs/validacion/09-visor-campana.md), donde también
+están los criterios de aceptación y lo que quedó sin respaldo.
 
 La validación completa de la herramienta contra el TP (protocolo pre-registrado, pasos
 C1–C6, datos crudos y bitácoras) está en

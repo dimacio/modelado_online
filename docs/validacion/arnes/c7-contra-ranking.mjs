@@ -1,5 +1,5 @@
 // C7.5 — Que el agrupamiento de la pestaña sea EL MISMO que el del ranking del proyecto.
-// Uso: node c7-contra-ranking.mjs <ruta/beta/index.html> <results/> <ranking.csv>
+// Uso: node c7-contra-ranking.mjs <ruta/alfa/index.html> <results/> <ranking.csv>
 // Compara, archivo por archivo, el numero de clusters, la poblacion del cluster elegido y
 // su dG contra lo que escribio collect_scores.py (quimioteca-gaussian), que reagrupa a
 // 1,0 A sobre atomos pesados. Si esto pasa, los dos lados hablan del mismo numero.

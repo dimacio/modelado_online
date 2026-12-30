@@ -1,0 +1,93 @@
+{
+ "que_es": "la serie del trabajo practico de HIV: las poses de Vina de cada ligando contra la transcriptasa reversa 2B6A, con su CSV de interacciones. Son los datos del TP, publicos en este repositorio desde antes del visor de campania. NO es la campania de PLpro, de la que no se publica ningun deltaG.",
+ "receptor": "datos/2B6A_receptor.pdbqt",
+ "referencia_cristal": "../docs/validacion/datos/T50_cristal.pdb",
+ "n_ligandos": 11,
+ "nota_rutas": "las rutas salen de alfa/ y apuntan a docs/validacion/datos/, donde los archivos ya viven: no se duplican. Servido solo alfa/, no se encuentran, y la pagina lo dice en vez de mostrar la serie incompleta.",
+ "ligandos": [
+  {
+   "ligando": "EFZ-Br",
+   "pose": "../docs/validacion/datos/EFZ-Br_webina.pdbqt",
+   "csv": "../docs/validacion/datos/EFZ-Br_interacciones.csv",
+   "bytes": 23022,
+   "sha256": "3c9adfc55f4537416cc568752bd9e5600c94a3f3b1ee14b1af59485c242551a8"
+  },
+  {
+   "ligando": "EFZ",
+   "pose": "../docs/validacion/datos/EFZ_webina.pdbqt",
+   "csv": "../docs/validacion/datos/EFZ_interacciones.csv",
+   "bytes": 7665,
+   "sha256": "4f0ebca2e70764a9db1c2f238fdf0d957f7cd44cc88746a34543db3d01611faf"
+  },
+  {
+   "ligando": "GFA",
+   "pose": "../docs/validacion/datos/GFA_webina.pdbqt",
+   "csv": "../docs/validacion/datos/GFA_interacciones.csv",
+   "bytes": 12840,
+   "sha256": "11fe290fb052e3e5cdbaf9064e01d6548e18a5b7eebc4557c290983ec419d50e"
+  },
+  {
+   "ligando": "HBQ",
+   "pose": "../docs/validacion/datos/HBQ_webina.pdbqt",
+   "csv": "../docs/validacion/datos/HBQ_interacciones.csv",
+   "bytes": 23589,
+   "sha256": "5d8406225b5505cba4dd759c5466fa9188010f7aa468c6422115ba109d6217bc"
+  },
+  {
+   "ligando": "NVP",
+   "pose": "../docs/validacion/datos/NVP_webina.pdbqt",
+   "csv": "../docs/validacion/datos/NVP_interacciones.csv",
+   "bytes": 21150,
+   "sha256": "2d3784ee4ff95537e367280df7c2bdad7cf4fa8e8a5d864ef856520b12c667db"
+  },
+  {
+   "ligando": "QNO47b",
+   "pose": "../docs/validacion/datos/QNO47b_webina.pdbqt",
+   "csv": "../docs/validacion/datos/QNO47b_interacciones.csv",
+   "bytes": 29322,
+   "sha256": "52ba223c1dd3d94d785e70fc9b91677f847cb2706e7af40adcc3529cec02bc52"
+  },
+  {
+   "ligando": "QNO47c",
+   "pose": "../docs/validacion/datos/QNO47c_webina.pdbqt",
+   "csv": "../docs/validacion/datos/QNO47c_interacciones.csv",
+   "bytes": 12376,
+   "sha256": "2327c1685125ef329ef96f754009eebe3f2e0c6ee2818c39f6c4393634d601b1"
+  },
+  {
+   "ligando": "T50",
+   "pose": "../docs/validacion/datos/T50_webina.pdbqt",
+   "csv": "../docs/validacion/datos/T50_interacciones.csv",
+   "bytes": 18042,
+   "sha256": "60460b369534a063d26a6c5c088d21b8eadf05c1e02a724a82074e6af6d65354"
+  },
+  {
+   "ligando": "TBO",
+   "pose": "../docs/validacion/datos/TBO_webina.pdbqt",
+   "csv": "../docs/validacion/datos/TBO_interacciones.csv",
+   "bytes": 23562,
+   "sha256": "091dd14a3a41ea41c81210bd2f0d8dba451cf378d759122d73a32d387aaea7af"
+  },
+  {
+   "ligando": "TNK",
+   "pose": "../docs/validacion/datos/TNK_webina.pdbqt",
+   "csv": "../docs/validacion/datos/TNK_interacciones.csv",
+   "bytes": 27824,
+   "sha256": "62679fdb22219f9e490a586b2f8d4b081b98b982ac7687dbc1457d8be0fd7e90"
+  },
+  {
+   "ligando": "U05",
+   "pose": "../docs/validacion/datos/U05_webina.pdbqt",
+   "csv": "../docs/validacion/datos/U05_interacciones.csv",
+   "bytes": 23112,
+   "sha256": "5f679db89052fa0e5776f20e78df5b53d603a2bb5c194cd3a0be79732e8d912d"
+  },
+  {
+   "ligando": "ZZE",
+   "pose": "../docs/validacion/datos/ZZE_webina.pdbqt",
+   "csv": "../docs/validacion/datos/ZZE_interacciones.csv",
+   "bytes": 29853,
+   "sha256": "27e93dced205532e39e8563d81680765812e0bad3a7ba4be76581efcf13d68e2"
+  }
+ ]
+}

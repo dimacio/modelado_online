@@ -34,14 +34,25 @@ Aplicación en uso, verificada de punta a punta dentro de un navegador real. Tie
 
 | | Qué es | Dónde |
 |---|---|---|
-| **QuEtool** | la versión estable, la que usa la cátedra | [`app/`](https://dimacio.github.io/modelado_online/app/) |
-| **BetaTools** | el canal de pruebas: estrena cada funcionalidad antes de que pase a QuEtool | [`beta/`](https://dimacio.github.io/modelado_online/beta/) |
+| **ChEtool** | la versión estable, la que usa la cátedra | [`app/`](https://dimacio.github.io/modelado_online/app/) |
+| **ChEtool alfa** | el canal de pruebas: estrena cada funcionalidad antes de que pase a ChEtool | [`alfa/`](https://dimacio.github.io/modelado_online/alfa/) |
+
+> **Nombre.** Hasta diciembre de 2026 la herramienta se llamaba *QuEtool* y el canal de
+> pruebas *BetaTools*. Pasaron a ser **ChEtool** y **ChEtool alfa**: *ChEm + tool* deja las dos
+> mitades en el mismo idioma, mientras que «quemistry» no existe en ninguno. Y **alfa, no beta,
+> porque todavía no lo probó nadie**: beta implica que ya pasó por manos de usuarios, y este
+> canal no. El día que la cátedra lo use, pasa a beta y el cambio queda fundado. Los documentos de
+> `docs/validacion/` conservan el nombre viejo donde así se llamaba cuando se corrió la
+> validación, con una nota de renombre al principio; los nombres de archivos de datos ya
+> validados tampoco se tocaron.
 
 Las dos salen del mismo repositorio y se publican en el mismo sitio, en carpetas distintas;
 el landing de la raíz lleva a cualquiera de las dos. Una funcionalidad nueva se escribe en
-`beta/`, se usa, y recién después se copia a `app/`.
+`alfa/`, se usa, y recién después se copia a `app/`.
 
-**Lo que hoy tiene BetaTools y QuEtool no:** la pestaña Complejo lee los `.dlg` de AutoDock 4 /
+**Lo que hoy tiene ChEtool alfa y ChEtool no:** una pestaña **Campaña**, que mira una campaña
+entera de docking —muchos ligandos, muchas cajas, muchos blancos— en vez de archivos sueltos; y la
+pestaña Complejo, que lee los `.dlg` de AutoDock 4 /
 AutoDock-GPU **con sus clusters** —reagrupados a 1,0 Å, no con los 2,0 Å por omisión que trae el archivo—
 (tabla de población, cluster superpuesto, representantes de cada cluster), dibuja la caja de
 docking leída del propio `.dlg`, muestra el **RMSD contra el
@@ -52,6 +63,16 @@ Además tiene un **mapa de contactos** que pone un ligando por fila y un residuo
 en cada celda cuenta en cuántas poses del cluster aparece el contacto —lo que distingue un
 contacto sostenido de uno que salió una sola vez—, con CSV para bajar. Validado en
 [`docs/validacion/08-mapa-contactos.md`](docs/validacion/08-mapa-contactos.md).
+
+**En la rama `deepseek/visor-campana` (en desarrollo, sin validar todavía contra la
+campaña real):** una pestaña **Campaña** que visualiza una campaña entera de docking desde
+un JSON compacto exportado de los `.dlg` (arquitectura b, con trazabilidad completa:
+cada número lleva su expresión y su archivo de origen). Muestra la pose elegida por
+población (≥ 10 %) y menor ΔG, el **control nulo/señuelo siempre al lado** —ningún panel
+de energía se muestra sin su control—, el RMSD de redocking como control positivo, la
+correlación ΔG × átomos pesados, y el mapa de contactos de C8 por ligando. Criterios
+pre-registrados en [`docs/validacion/09-visor-campana.md`](docs/validacion/09-visor-campana.md);
+datos de desarrollo (fixture) en `alfa/datos-campana/`, marcados como tales.
 
 Las mediciones están en `docs/verificacion-navegador.md`; la validación completa contra el
 TP, paso a paso y con sus datos crudos, está en [`docs/validacion/`](docs/validacion/00-protocolo.md).
@@ -71,8 +92,9 @@ datos crudos y su código en `docs/validacion/datos/` y `docs/validacion/arnes/`
 | C4 | Serie de docking: los once ligandos contra 2B6A, con Webina (Vina 1.2.3 en WebAssembly) | once corridas sin fallas y pose de cada uno dentro del bolsillo NNRTI (centroide a ≤ 10 Å del de T50) | 0,19–1,65 Å → **ACEPTA** | `04-docking-serie.md` |
 | C5 | Interacciones de la pestaña Complejo | tabla ligando × residuo; los residuos detectados incluyen los del sitio NNRTI de la bibliografía | 86–100 % de contactos en el sitio; Tyr181/Tyr188 en todos → **ACEPTA** | `05-interacciones.md` |
 | C6 | pIC50 = f(ΔGdock) | sin criterio de aprobación (el TP pregunta *si* la relación es significativa) | no robusta entre corridas (R² de 0,02 a 0,44) → **reportado** | `06-regresion-dG.md` |
-| C7 | Lectura de `.dlg` de AutoDock y sus clusters en la pestaña Complejo (BetaTools) | leer una campaña entera sin fallas, agrupar igual que el pipeline de docking, no alterar el mapa de interacciones de C5, y andar en un navegador real | 1553/1553 `.dlg`; 1550/1550 iguales al ranking; 12/12 CSV idénticos; 32/32 en Firefox → **ACEPTA** | `07-dlg-clusters.md` |
-| C8 | Mapa de contactos ligando × residuo (BetaTools) | que los residuos que salen sean los del sitio donde el proyecto de docking ya ubicó esas poses, y que coincida con un cálculo de distancias independiente | 8/11 residuos en el surco BL2; coincide con el cálculo aparte → **ACEPTA** | `08-mapa-contactos.md` |
+| C7 | Lectura de `.dlg` de AutoDock y sus clusters en la pestaña Complejo (ChEtool alfa) | leer una campaña entera sin fallas, agrupar igual que el pipeline de docking, no alterar el mapa de interacciones de C5, y andar en un navegador real | 1553/1553 `.dlg`; 1550/1550 iguales al ranking; 12/12 CSV idénticos; 32/32 en Firefox → **ACEPTA** | `07-dlg-clusters.md` |
+| C8 | Mapa de contactos ligando × residuo (ChEtool alfa) | que los residuos que salen sean los del sitio donde el proyecto de docking ya ubicó esas poses, y que coincida con un cálculo de distancias independiente | 8/11 residuos en el surco BL2; coincide con el cálculo aparte → **ACEPTA** | `08-mapa-contactos.md` |
+| C9 | Visor de campaña: muchos ligandos, muchas cajas, muchos blancos (ChEtool alfa) | leer la campaña sin fallas con poses = corridas declaradas, dar lo mismo que la pestaña Complejo, rastrear cada número hasta su `.dlg`, y no mostrar ningún ranking sin su control | 195/195 archivos y 106 800 poses, 0 fallas; 100/100 sin una diferencia; 33/33 reglas de pantalla; 22/22 compuertas de trazabilidad → **ACEPTA**, con el control de caja nula y el de redocking **sin respaldo** (no hay material accesible) | `09-visor-campana.md` (estado), `09-visor-campana-registro.md` (corridas), `09-visor-campana-bitacora.md` (lo que salió mal) |
 
 **Cómo se corrió.** El docking usó el mismo motor que la app (Webina 1.0.5, AutoDock Vina
 1.2.3 compilado a WebAssembly) ejecutado desde Node.js con un arnés que replica la
@@ -102,14 +124,14 @@ visita recarga sola una vez: es esperable y está documentado en el propio scrip
 ## Contenido
 
 ```
-index.html                        el landing: lleva a QuEtool o a la Beta
-app/                              QuEtool, la versión estable: un solo index.html, sin compilación
+index.html                        el landing: lleva a ChEtool o a la Alfa
+app/                              ChEtool, la versión estable: un solo index.html, sin compilación
   servidor.py, servir.bat         servidor local con las cabeceras que el docking necesita
   coi-serviceworker.js            las mismas cabeceras cuando el hosting no deja ponerlas
   _headers                        las mismas cabeceras en Cloudflare Pages o Netlify
   lib/                            Webina (Vina) y OpenBabel compilados a WebAssembly
   datos/                          receptor de ejemplo en PDBQT
-beta/                             BetaTools, el canal de pruebas: la misma estructura que app/
+alfa/                             ChEtool alfa, el canal de pruebas: la misma estructura que app/
                                   con lo que todavía no pasó a la estable
 docs/
   paleta-opciones.html            las cinco paletas que se evaluaron para la interfaz

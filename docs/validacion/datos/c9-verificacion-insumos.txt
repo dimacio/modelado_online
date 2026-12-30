@@ -1,0 +1,23 @@
+2026-12-30T19:48:26.999Z · ebb06a5 · ACEPTA · 7 corridas regeneradas · 8 afirmaciones · insumos en G:/Mi unidad/Investigacion/QM-investigación/quimioteca/md_colab
+2026-12-30T19:50:18.905Z · ebb06a5 · ACEPTA · 7 corridas regeneradas · 8 afirmaciones · insumos en G:/Mi unidad/Investigacion/QM-investigación/quimioteca/md_colab
+2026-12-30T19:52:01.301Z · ebb06a5 · ACEPTA · 7 corridas regeneradas · 8 afirmaciones · insumos en G:/Mi unidad/Investigacion/QM-investigación/quimioteca/md_colab
+2026-12-30T19:52:44.536Z · c14f3d0 · ACEPTA · 7 corridas regeneradas · 8 afirmaciones · insumos en G:/Mi unidad/Investigacion/QM-investigación/quimioteca/md_colab
+2026-12-30T19:57:04.472Z · ef1a662 · ACEPTA · 7 corridas regeneradas · 8 afirmaciones · insumos en G:/Mi unidad/Investigacion/QM-investigación/quimioteca/md_colab
+2026-12-30T19:57:54.223Z · e29fa3d · ACEPTA · 7 corridas regeneradas · 8 afirmaciones · insumos en G:/Mi unidad/Investigacion/QM-investigación/quimioteca/md_colab
+# ANOTACION 2026-12-30 · el commit `ef1a662` de la quinta linea ya no existe en la rama.
+# La corrida fue real, el commit no sobrevivio: al arreglar lo que marco G4 se reescribieron
+# los dos commits de arriba, y `ef1a662` quedo fuera de la rama (`git merge-base --is-ancestor`
+# da NO). En un clon nuevo ese nombre no resuelve. Su sucesor es `e29fa3d`, que trae el mismo
+# arbol salvo los tres archivos que toco el arreglo (bitacora, registro y este archivo).
+# Esta linea se AGREGA: el archivo es de modo anotar y la linea vieja no se edita.
+2026-12-30T21:57:42.037Z · c01200b · ACEPTA · 7 corridas regeneradas · 8 afirmaciones · insumos en G:/Mi unidad/Investigacion/QM-investigación/quimioteca/md_colab
+2026-12-30T21:57:43.658Z · c01200b · ACEPTA · 7 corridas regeneradas · 8 afirmaciones · insumos en G:/Mi unidad/Investigacion/QM-investigación/quimioteca/md_colab
+2026-12-30T21:57:54.751Z · c01200b · ACEPTA · 7 corridas regeneradas · 8 afirmaciones · insumos en G:/Mi unidad/Investigacion/QM-investigación/quimioteca/md_colab
+2026-12-30T21:59:28.567Z · c01200b · ACEPTA · 7 corridas regeneradas · 8 afirmaciones · insumos en G:/Mi unidad/Investigacion/QM-investigación/quimioteca/md_colab
+2026-12-30T22:02:56.380Z · 96bd89b · ACEPTA · 7 corridas regeneradas · 8 afirmaciones · insumos en G:/Mi unidad/Investigacion/QM-investigación/quimioteca/md_colab
+2026-12-30T22:03:43.319Z · 1301920 · ACEPTA · 7 corridas regeneradas · 8 afirmaciones · insumos en G:/Mi unidad/Investigacion/QM-investigación/quimioteca/md_colab
+2026-12-30T22:03:45.134Z · 1301920 · ACEPTA · 7 corridas regeneradas · 8 afirmaciones · insumos en G:/Mi unidad/Investigacion/QM-investigación/quimioteca/md_colab
+2026-12-30T22:04:55.485Z · f0cf1c0 · ACEPTA · 7 corridas regeneradas · 8 afirmaciones · insumos en G:/Mi unidad/Investigacion/QM-investigación/quimioteca/md_colab
+2026-12-30T22:16:57.844Z · b00677b · ACEPTA · 7 corridas regeneradas · 8 afirmaciones · insumos en G:/Mi unidad/Investigacion/QM-investigación/quimioteca/md_colab
+2026-12-30T22:16:59.436Z · b00677b · ACEPTA · 7 corridas regeneradas · 8 afirmaciones · insumos en G:/Mi unidad/Investigacion/QM-investigación/quimioteca/md_colab
+2026-12-30T22:17:29.084Z · a8bb4e5 · ACEPTA · 7 corridas regeneradas · 8 afirmaciones · insumos en G:/Mi unidad/Investigacion/QM-investigación/quimioteca/md_colab

@@ -1,0 +1,18 @@
+NO VERIFICABLE ACÁ: esta compuerta se cumple contra el repositorio privado y no se le pasó la carpeta de insumos.
+
+  Qué falta:      el argumento --insumos (o la variable C9_INSUMOS)
+  Dónde viven:    G:/Mi unidad/Investigacion/QM-investigacion/quimioteca/md_colab
+  Cómo se corre:  node docs/validacion/arnes/c9-insumos.mjs --insumos "<ruta>"  (o la variable C9_INSUMOS)
+  Por qué no están acá: son corridas reales de la campana PLpro 7LBR, resultados todavia sin publicar, y este repositorio es publico. Estuvieron commiteadas hasta el 2026-12-30 y se sacaron del historial ese dia.
+
+  Los 8 insumos que haría falta verificar, con el sha256 que el manifiesto declara:
+    564e727a9bf46d5b…   246348 B  7LBR_PLpro_cat_receptor.pdbqt
+    2705abc4c99df8c6…   443650 B  ciega_7lbr_dlg/A5I_7QCH_cm5.dlg
+    3c9896fd68732693…   644546 B  ciega_7lbr_dlg/XT7_7LBR_cm5.dlg
+    331978ff286b08e1…   347147 B  ciega_7lbr_dlg/comp02.dlg
+    3c2552cf25851cd6…   338233 B  ciega_7lbr_dlg/comp04.dlg
+    d36c90a0e12d8c1e…   347491 B  ciega_7lbr_dlg/comp05.dlg
+    1a35c69f7553b6af…   309220 B  ciega_7lbr_dlg/comp10.dlg
+    18de14fee47807aa…   416628 B  ciega_7lbr_dlg/tsc35.dlg
+
+  No se verificó ningún número. Esto NO es un ACEPTA.
