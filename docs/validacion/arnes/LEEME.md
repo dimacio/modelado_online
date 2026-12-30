@@ -69,3 +69,5 @@ tipo de excepción en consola (diagnóstico). Los archivos del repo no se modifi
 - `c9-logica.mjs` — test funcional headless del código real de la pestaña Campaña
   (10/10 en verde): carga, horizonte, C9.4 en los dos sentidos, C9.3 trazabilidad,
   ρ y mapa.
+- `09-publicable.mjs` — compuerta de publicación: sin campaña.json real sellada (y no
+  el fixture camuflado), el producto no se da por publicado.

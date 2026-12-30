@@ -89,3 +89,9 @@
   `schema-c9.md` se había perdido en un renombre fallido de la ronda 2 (se borró
   el .json y el move falló en silencio). Recreado (con la estructura del JSON
   ampliada: receptores, pose_elegida, rmsd_elegida). Auditoría ahora en verde.
+
+- **2026-12-30 (17:00)** — Compuerta de publicación `arnes/09-publicable.mjs`: falla si
+  `beta/datos-campana/campana.json` no existe, no está sellado, es el fixture camuflado
+  o su horizonte no es 1553/1553. Verificada en su estado esperado HOY (FALLA con
+  mensaje claro: la corrida real no está publicada). Va como paso final de la receta de
+  neocortex: recién con PUBLICABLE OK el visor se considera producto terminado.
