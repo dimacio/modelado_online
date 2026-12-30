@@ -489,6 +489,15 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
         <label for="receptorArchivoC" style="margin-top:4px">Receptor</label>
         <input type="file" id="receptorArchivoC" accept=".pdbqt">
         <p class="nota" style="margin:6px 0 10px" id="receptorEstadoC">Si las poses son de otro receptor, cargalo acá: el de la pestaña Docking no tiene por qué ser el mismo. Las interacciones se miden contra este archivo.</p>
+        <label style="margin-top:4px">La serie del trabajo práctico</label>
+        <p class="nota" style="margin:6px 0 8px">Los once ligandos del TP de HIV contra la
+          transcriptasa reversa <b>2B6A</b>, con sus poses de Vina y sus CSV de interacciones.
+          Son datos <b>públicos de este repositorio</b>, no de la campaña de PLpro. Se cargan
+          desde acá para no tener que buscar los archivos.</p>
+        <div class="vistas" style="margin:0 0 10px">
+          <button id="cargarSerieTP" class="primario">Cargar los once ligandos del TP</button>
+          <span class="pie3d" id="serieTPEstado"></span>
+        </div>
         <label for="poseArchivo" style="margin-top:4px">Cargar poses de otro lado</label>
         <input type="file" id="poseArchivo" accept=".pdbqt,.dlg" multiple>
         <p class="nota" style="margin:6px 0 0">Acepta el <code>.pdbqt</code> de poses de Vina y el <code>.dlg</code> de AutoDock&nbsp;4 / AutoDock-GPU, con sus clusters. Podés elegir varios archivos a la vez —el mismo ligando en distintas cajas o cargas, por ejemplo— y pasar de uno a otro con el selector de arriba. Todo se lee en tu computadora.</p>
@@ -2420,6 +2429,62 @@ $('receptorArchivoC').addEventListener('change', async (e) => {
   invalidarMapa('Cambió el receptor.');
   if (posesC.length) repintar();
 });
+// ── la serie del TP de HIV, que SI se publica ──
+// Es lo único con números que esta página sirve sola. No son resultados de la campaña:
+// son los datos del trabajo práctico, públicos en este repositorio desde antes del
+// visor. El manifiesto declara cuántos ligandos son y el sha256 de cada pose.
+//
+// Si alguno no baja, se dice **cuántos de cuántos** entraron y cuáles faltaron: una
+// serie incompleta mostrada como completa es el hueco rellenado de la compuerta 6.
+async function cargarSerieTP() {
+  const est = (t, mal) => { $('serieTPEstado').textContent = t;
+                            $('serieTPEstado').style.fontWeight = mal ? '600' : '';
+                            $('serieTPEstado').style.color = mal ? 'var(--alerta)' : ''; };
+  est('Bajando el manifiesto…');
+  let man;
+  try {
+    const r = await fetch('datos/serie-tp.json');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    man = await r.json();
+  } catch (e) {
+    est('No está datos/serie-tp.json: ' + e.message, true); return;
+  }
+  const total = (man.ligandos || []).length;
+  const leidos = [], faltan = [];
+  for (const l of man.ligandos || []) {
+    try {
+      const r = await fetch(l.pose);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const txt = await r.text();
+      const c = leerConjunto(txt, l.ligando);
+      if (!c.poses.length) throw new Error('sin poses legibles');
+      leidos.push(c);
+    } catch (e) { faltan.push(l.ligando + ' (' + e.message + ')'); }
+  }
+  if (!leidos.length) {
+    est('Ninguna pose de la serie se pudo bajar. ' + (man.nota_rutas || ''), true); return;
+  }
+  // el receptor del TP, para que las interacciones se midan contra algo
+  try {
+    const rr = await fetch(man.receptor);
+    if (rr.ok) {
+      receptorTxt = await rr.text(); receptorNombre = man.receptor;
+      $('receptorEstadoC').textContent = 'Receptor del TP (2B6A) cargado: '
+        + leerPDBQT(receptorTxt).length + ' átomos.';
+      claveRender = ''; invalidarMapa('Cambió el receptor.');
+    }
+  } catch (e) { /* se dice abajo, con el resto */ }
+  conjuntos = leidos; conjActual = 0;
+  invalidarMapa('Cambiaron los ligandos cargados.');
+  pintarSelLigandos(); pintarSelPoses(); pintarTablaClusters();
+  claveRender = ''; poseRenderizada = -1; repintar();
+  est(leidos.length + ' de ' + total + ' entradas de la serie cargadas, contra 2B6A'
+      + (faltan.length ? ' · NO entraron ' + faltan.length + ': ' + faltan.join(', ')
+         + ' · lo que se ve es de las que entraron y de ninguna otra' : ''),
+      faltan.length > 0);
+}
+$('cargarSerieTP').addEventListener('click', cargarSerieTP);
+
 $('bajarClusters').addEventListener('click', () => {
   const c = conjuntos[conjActual];
   if (!c || !c.clusters.length) { cEstado('Este archivo no trae clusters.', true); return; }
