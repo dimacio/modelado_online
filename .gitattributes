@@ -1,4 +1,4 @@
-# Normalización de fin de línea consistente entre Windows y Linux (WSL/neocortex)
+﻿# NormalizaciÃ³n de fin de lÃ­nea consistente entre Windows y Linux (WSL/neocortex)
 * text=auto
 *.sh text eol=lf
 *.py text eol=lf
@@ -8,3 +8,7 @@
 *.md text eol=lf
 *.json text eol=lf
 *.csv text eol=lf
+
+# Insumos de validación: la identidad manda sobre la normalización (aviso del issue #5)
+*.dlg -text
+*.pdbqt -text
