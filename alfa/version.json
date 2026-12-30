@@ -1,17 +1,17 @@
 {
  "esquema": "chetool-sello/1",
- "commit": "9391aeb",
- "commit_largo": "9391aeb97e4a244333ceff8332c4b6a8e8065cfc",
+ "commit": "c01200b",
+ "commit_largo": "c01200be0b6a213f0013651e23ff708f107f3a94",
  "rama": "claude/campana-completa",
- "fecha_del_commit": "2026-12-30T18:44:03-03:00",
- "sellado_en": "2026-12-30T21:44:12.070Z",
- "arbol_sucio": false,
- "aviso": null,
+ "fecha_del_commit": "2026-12-30T18:57:16-03:00",
+ "sellado_en": "2026-12-30T22:00:33.099Z",
+ "arbol_sucio": true,
+ "aviso": "había cambios sin commitear en alfa/ cuando se selló: lo que se ve en pantalla NO es lo que hay en este commit",
  "archivos": [
   {
    "archivo": "alfa/index.html",
-   "sha256": "c5f376951fadae869ad083d646c02921ffc7acfcb4205bf181fa347d4d73b4e7",
-   "bytes": 156726
+   "sha256": "199131c8209f5b314997593c9ac709944c3111d8c03481bd4d309c699f5614b3",
+   "bytes": 163945
   }
  ]
 }

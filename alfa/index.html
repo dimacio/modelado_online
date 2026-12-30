@@ -2652,7 +2652,10 @@ function campPintarCrudo() {
       origen: dgReal.origen } : null;
     html = `<p>Condición actual: <b>${lig.condicion || '—'}</b> · control: <b>${nulo.condicion}</b> (${nulo.archivo})</p>
       <p>ΔG control (nulo/señuelo): ${campNum(dgNulo)}</p>
-      <p>Margen real − nulo: ${campNum(margen)}</p>`;
+      <p>Margen real − nulo: ${campNum(margen)}</p>
+      <p id="campVeredictoNulo" class="campExpr">midiendo si la caja «${nulo.condicion}» toca la proteína…</p>`;
+    // El veredicto se calcula aparte, sobre los CONTACTOS, y pisa esta línea.
+    campVeredictoCajaNula(nulo);
   } else {
     html = '<p class="campAviso">Sin control nulo/señuelo para este ligando en el JSON: '
          + 'el panel de energía no se muestra (C9.4).</p>';
@@ -2729,6 +2732,54 @@ function campPintarCrudo() {
   $('campTamano').innerHTML = '<h4>¿Cuánto del orden es tamaño?</h4>' + html;
   campPintarMapa(lig);
 }
+// ── (compuerta 10) el veredicto de la caja nula sale del dato, no de la etiqueta ──
+// Una caja rotulada «nula» en la que las poses igual tocan la proteína no es «ningún
+// sitio»: es OTRO BOLSILLO, y un ΔG comparado contra ella no dice lo que parece decir.
+// En esta campaña ya pasó. El panel de `alfa/vistas-campana` mostraba `nulo.condicion`,
+// o sea la etiqueta del JSON, sin verificarla nunca: eso es confiar en el metadato, que
+// es justo lo que la compuerta 10 prohíbe. Esto lo porta de `claude/visor-campana`.
+async function campVeredictoCajaNula(nulo) {
+  const e = $('campVeredictoNulo');
+  if (!e) return;
+  const rotulo = String(nulo.condicion || '').toLowerCase();
+  if (!(rotulo.includes('nul') || rotulo.includes('senu') || rotulo.includes('señu'))) {
+    e.textContent = 'El control de este ligando no está rotulado como caja nula ni como '
+      + 'señuelo (dice «' + nulo.condicion + '»): no hay veredicto de bolsillo que dar.';
+    return;
+  }
+  if (!nulo.pose_elegida) {
+    e.className = 'campAviso';
+    e.textContent = 'La corrida rotulada «' + nulo.condicion + '» no trae su pose elegida en '
+      + 'este archivo, así que NO se puede verificar si toca la proteína. El rótulo queda '
+      + 'sin respaldo: no se da por bueno.';
+    return;
+  }
+  const recTxt = await campReceptor(nulo.receptor);
+  if (!recTxt) {
+    e.className = 'campAviso';
+    e.textContent = 'El receptor de la corrida «' + nulo.condicion + '» no está en este '
+      + 'archivo: el rótulo no se puede verificar y queda sin respaldo.';
+    return;
+  }
+  const inter = analizar(leerPDBQT(recTxt), leerPDBQT(nulo.pose_elegida));
+  const residuos = new Set(inter.map((i) => i.residuo));
+  const centro = (nulo.caja && nulo.caja.centro)
+    ? nulo.caja.centro.map((v) => (+v).toFixed(2)).join(', ') : 'centro no declarado';
+  if (residuos.size) {
+    e.className = 'campAviso';
+    e.innerHTML = '<b>OTRO BOLSILLO.</b> La caja rotulada «' + nulo.condicion + '» hace '
+      + inter.length + ' contactos con ' + residuos.size + ' residuo(s) de la proteína '
+      + '(' + [...residuos].slice(0, 6).join(', ') + (residuos.size > 6 ? ', …' : '') + '). '
+      + 'No es «ningún sitio»: es otro sitio. El margen de arriba compara contra ese otro '
+      + 'sitio, no contra el vacío. Centro de la caja: ' + centro + '.';
+  } else {
+    e.className = 'campExpr';
+    e.textContent = 'Verificado sobre los contactos, no sobre el rótulo: la pose elegida de '
+      + 'la caja «' + nulo.condicion + '» no toca ningún residuo del receptor. Centro de la '
+      + 'caja: ' + centro + '. Medido con el motor de C8, los mismos criterios geométricos.';
+  }
+}
+
 async function campPintarMapa(lig) {
   const mapa = $('campMapa');
   if (!lig.pose_elegida) { mapa.innerHTML = '<p class="campAviso">Sin pose elegida: no hay mapa de contactos.</p>'; return; }

@@ -7,6 +7,15 @@
 // regla, no el dato. Las entradas de acá son SINTÉTICAS y no salen de ninguna corrida;
 // ningún número suyo se publica en 09-visor-campana.md, sólo el veredicto de cada regla.
 //
+// ── ATENCION (2026-12-30): este arnes ya no corre contra la pagina publicada ──
+// Sus 33 reglas se escribieron contra el bloque de campania de `claude/visor-campana`.
+// La fusion de los dos linajes reemplazo ese bloque por el del otro linaje, con otro
+// modelo de datos, asi que acá no hay sujeto que probar: sale con codigo 3 ("no encontre
+// el bloque"), que no es lo mismo que rojo. No se borra, porque es el registro de esas 33
+// reglas y sigue sirviendo contra la pagina de su linaje:
+//     node c9-reglas-visor.mjs <ruta a un index.html de claude/visor-campana>
+// Quien verifica G2, G5 y G6 sobre la pagina que SI se publica es `c9-logica.mjs`.
+//
 // El bloque del visor se saca del propio alfa/index.html y se corre contra un DOM de
 // juguete que guarda lo que cada panel escribió, para poder leerlo después.
 import { readFileSync } from 'fs';

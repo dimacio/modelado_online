@@ -88,8 +88,15 @@ ok('el fixture se declara fixture, en el estado',
    /FIXTURE DE DESARROLLO/.test(avisoFix) && /NO son resultados/.test(avisoFix),
    avisoFix.slice(0, 160));
 const m = camp.datos.meta;
+// ── P5 · el horizonte se declara SIEMPRE, tambien con N = M ──
+// El fixture es 4 de 4 a proposito: el caso facil de omitir es justo ese. Un informe
+// que calla el horizonte cuando leyo todo entrena a leer los otros sin preguntarlo.
 ok('horizonte N de M', elems.get('campHorizonte').textContent.includes(`${m.n_leidos} de ${m.m_esperados}`),
    elems.get('campHorizonte').textContent);
+ok('P5 · el horizonte se muestra aunque N sea igual a M',
+   m.n_leidos === m.m_esperados
+   && /\b4 de 4\b/.test(String(elems.get('campHorizonte').textContent || '')),
+   `${m.n_leidos}/${m.m_esperados} · ` + elems.get('campHorizonte').textContent);
 camp.actual = 0; campPintar();
 ok('con control: energía visible', elems.get('campElegida').innerHTML.includes('ΔG elegido'),
    elems.get('campElegida').innerHTML.slice(0, 90));
@@ -97,9 +104,9 @@ ok('con control: control visible', elems.get('campControl').innerHTML.includes('
    elems.get('campControl').innerHTML.slice(0, 90));
 // C9.3/P.D. 2: todo número lleva su expresión y su archivo de origen
 const htmlElegida = elems.get('campElegida').innerHTML;
-ok('números con origen (title con archivo)', htmlElegida.includes('title="') &&
+ok('P2 · números con origen (title con archivo)', htmlElegida.includes('title="') &&
    htmlElegida.includes(camp.datos.ligandos[0].archivo), htmlElegida.slice(0, 140));
-ok('expresión a la vista', htmlElegida.includes('min(dG) entre clusters'),
+ok('P2 · expresión a la vista', htmlElegida.includes('min(dG) entre clusters'),
    htmlElegida.slice(0, 140));
 const rho = campRho();
 ok('rho calculado (n>=2)', rho && rho.n >= 2 && Number.isFinite(rho.rho),

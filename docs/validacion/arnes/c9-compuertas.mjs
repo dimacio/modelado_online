@@ -57,7 +57,18 @@ function arnes(g, script, args, titulo) {
 
 arnes('G1', 'c9-insumos.mjs', INSUMOS ? ['--insumos', INSUMOS] : [],
   'cada número publicado, regenerado desde los insumos privados');
-arnes('G2+G5+G6', 'c9-reglas-visor.mjs', ['alfa/index.html'], 'expresión obligatoria, horizonte siempre, huecos informados');
+// G2, G5 y G6 se verifican sobre el codigo REAL de la pagina publicada. Hasta la fusion
+// del 2026-12-30 eso era `c9-reglas-visor.mjs`, 33 reglas contra el bloque de campania de
+// `claude/visor-campana`. La fusion reemplazo ese bloque por el del otro linaje, asi que
+// ese arnes dejo de encontrar que probar (salia con codigo 3, no en rojo: sin sujeto).
+// Quien verifica las tres compuertas sobre la pagina fusionada es `c9-logica.mjs`, que
+// extrae el bloque de campania de `alfa/index.html` y lo corre de verdad:
+//   P2 expresion  -> «P2 · numeros con origen», «P2 · expresion a la vista»
+//   P5 horizonte  -> «horizonte N de M» y «P5 · se muestra aunque N sea igual a M»
+//   P6 huecos     -> el bloque sin media_dg / sin n_pesados / sin lista de corridas
+// `c9-reglas-visor.mjs` queda en el repositorio: es el registro de esas 33 reglas y
+// sigue corriendo contra la pagina de su linaje, que ya no es la que se publica.
+arnes('G2+G5+G6', 'c9-logica.mjs', [], 'expresión obligatoria, horizonte siempre (también con N = M), huecos informados');
 arnes('G3', 'c9-sello.mjs', [], 'el commit, inyectado y verificado');
 
 // ── G4 · tres modos, tres archivos: los de modo «agregar» sólo crecen ──
@@ -194,8 +205,16 @@ console.log('\n═══ G9 · umbrales pre-declarados ═══');
   // ya se verifica en G1 (regenera con --umbrales y los compara); acá se verifica que el
   // visor muestre de dónde salieron.
   const html = readFileSync('alfa/index.html', 'utf8');
-  if (!/umbrales_predeclarados/.test(html)) mal('G9', 'la pantalla no muestra de dónde salieron los umbrales');
-  else bien('G9', 'la pantalla muestra el archivo de umbrales pre-declarados');
+  // La pantalla tiene que nombrar el archivo de donde salieron los umbrales. Los dos
+  // linajes lo hacen con nombres distintos (`umbrales_predeclarados` el mio,
+  // `umbrales-c9.json` el de la pagina fusionada): se acepta cualquiera de los dos
+  // nombres de archivo, pero NO que no haya ninguno. Si alguien saca la mencion, falla.
+  const nombraUmbrales = /umbrales-c9\.json/.test(html) || /c9-umbrales\.json/.test(html)
+                      || /umbrales_predeclarados/.test(html);
+  const diceQueEsPredeclarado = /pre-declarad/i.test(html);
+  if (!nombraUmbrales) mal('G9', 'la pantalla no nombra el archivo de umbrales pre-declarados');
+  else if (!diceQueEsPredeclarado) mal('G9', 'la pantalla nombra el archivo de umbrales pero no dice que el umbral esta pre-declarado');
+  else bien('G9', 'la pantalla nombra el archivo de umbrales y dice que estan pre-declarados');
 }
 
 // ── G10 · se valida el contenido, no el metadato ──
@@ -212,8 +231,20 @@ console.log('\n═══ G10 · contenido, no metadato ═══');
   else bien('G10', 'cada regla exige además el receptor que el .dlg declara adentro');
   // G8 ya probó que el nombre del archivo no alcanza. Acá, que la etiqueta tampoco:
   const html = readFileSync('alfa/index.html', 'utf8');
-  if (!/control === 'nula'/.test(html)) mal('G10', 'el veredicto de caja nula no se calcula sobre las corridas rotuladas nula');
-  else bien('G10', 'el veredicto «otro bolsillo» se calcula sobre los contactos, no sobre la etiqueta');
+  // El veredicto de la caja nula tiene que salir de los CONTACTOS, no del rotulo. En la
+  // pagina fusionada eso vive en campVeredictoCajaNula, que mide con el motor de C8 y
+  // dice «OTRO BOLSILLO» cuando la caja rotulada nula igual toca la proteina. Tres cosas
+  // que tienen que estar las tres: que exista la funcion, que mida contactos de verdad, y
+  // que no de por bueno el rotulo cuando no puede medir.
+  if (!/function campVeredictoCajaNula/.test(html))
+    mal('G10', 'no hay veredicto de caja nula calculado aparte del rotulo del JSON');
+  else if (!/campVeredictoCajaNula[\s\S]{0,3000}?analizar\(leerPDBQT/.test(html))
+    mal('G10', 'el veredicto de caja nula no mide contactos: no llama al motor de C8');
+  else if (!/OTRO BOLSILLO/.test(html))
+    mal('G10', 'el veredicto no nombra «otro bolsillo»: una caja nula que toca la proteina no es ningun sitio, es otro sitio');
+  else if (!/queda sin respaldo/.test(html))
+    mal('G10', 'cuando no se puede medir, el rotulo tiene que quedar SIN RESPALDO y decirlo; no darse por bueno');
+  else bien('G10', 'el veredicto «otro bolsillo» se calcula sobre los contactos, no sobre la etiqueta, y sin poder medir deja el rotulo sin respaldo');
 }
 
 console.log('\n' + '═'.repeat(78));
