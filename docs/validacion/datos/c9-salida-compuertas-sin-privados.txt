@@ -18,16 +18,7 @@
   ok   G2+G5+G6: c9-reglas-visor.mjs → 33/33 reglas → ACEPTA
 
 ═══ G3 · el commit, inyectado y verificado ═══
-   ── el commit que la pantalla muestra ──
-    FALLA alfa/index.html cambió después de sellarse: el sello dice 3d35d78b3865… y el archivo da fde4251ffcdb…. El commit en pantalla quedó viejo; volvé a correr c9-sellar.mjs.
-    FALLA el sello describe alfa/datos/campana-ciega7lbr.json, que ya no está
-     ok   alfa/index.html lee version.json y lo muestra
-   
-   ── el commit en que se escribió cada documento de estado ──
-    FALLA docs/validacion/09-visor-campana.md habla del código del commit dc778db, pero alfa/ cambió desde entonces: alfa/datos/campana-ciega7lbr.json. Volvé a medir o actualizá el commit.
-   
-   RECHAZA: 3 problema(s)
- FALLA G3: c9-sello.mjs salió con código 1
+  ok   G3: c9-sello.mjs → ACEPTA: la pantalla y los documentos declaran el commit del código que describen
 
 ═══ G4 · tres modos, tres archivos ═══
   ok   G4: docs/validacion/09-visor-campana.md declara su modo («estado»)
@@ -60,7 +51,6 @@
   ok   G10: el veredicto «otro bolsillo» se calcula sobre los contactos, no sobre la etiqueta
 
 ══════════════════════════════════════════════════════════════════════════════
- FALLA G3: c9-sello.mjs salió con código 1
   n/v  G1: c9-insumos.mjs no pudo verificar: faltan los insumos privados (--insumos)
   n/v  G8: hace falta un .dlg real para renombrarlo y ver abortar al exportador; vive del lado privado (--insumos)
-18 de 21 verificaciones pasaron → RECHAZA (1)
+19 de 21 verificaciones pasaron → ACEPTA LO VERIFICABLE — 2 compuerta(s) no se pudieron verificar acá (faltan los insumos privados: --insumos)

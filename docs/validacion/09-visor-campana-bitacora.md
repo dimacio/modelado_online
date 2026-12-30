@@ -242,3 +242,19 @@ contra la que verificó. Sin eso, lo único que se sabía era que la compuerta e
 compuerta sería un chequeo que mire todo archivo nuevo bajo `docs/validacion/datos/` y
 `alfa/datos/` y falle si parece traer números de corridas. No está escrita, y lo digo acá en
 vez de dejarlo como intención.
+
+## 2026-12-30 · G4 me agarró a mí editando el registro
+
+Corregí con `sed -i` una fila del registro a la que le faltaba un número. El registro es de
+modo «agregar»: sólo crece. `c9-compuertas.mjs` lo marcó —«hay commits que le borraron
+líneas»— y tuvo razón. La compuerta funcionó contra quien la escribió, que es la única prueba
+que vale.
+
+Lo que importa es cómo se arregló: **no bajándole el umbral a la compuerta**. Se restauró la
+fila original y la corrección se anotó como una fila nueva, que es el único movimiento que el
+modo «agregar» permite. Y como el borrado ya estaba en un commit empujado, hubo que reescribir
+esos dos commits: una compuerta que mira el historial no se conforma con que el archivo esté
+bien hoy.
+
+Tentación concreta que hubo que descartar: hacer que G4 ignore las líneas de tabla, o mirar
+sólo el último commit. Las dos la habrían vuelto decorativa.

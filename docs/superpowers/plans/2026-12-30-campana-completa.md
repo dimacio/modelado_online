@@ -10,12 +10,46 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-30-campana-completa-design.md`
 
+## Enmienda del 2026-12-30 — los datos salieron del repositorio
+
+Posterior al issue #5. Este repositorio es público y los resultados de la campaña no se
+publican todavía: salieron del historial los 7 `.dlg`, el `campana-ciega7lbr.json`, y de la
+otra rama el `ranking.csv`. **Al repositorio va el código y el hash; el contenido, no.**
+
+Qué cambia, tarea por tarea:
+
+- **Todo arnés que necesite insumos toma `--insumos <carpeta privada>`** y tiene tres
+  veredictos: 0 ACEPTA, 1 RECHAZA, 2 NO VERIFICABLE ACÁ. El 2 **no cuenta como verde**. Ya
+  está hecho para `c9-insumos.mjs` y `c9-compuertas.mjs` (19 de 21 sin insumos, código 2;
+  22 de 22 con insumos, código 0).
+- **Tarea 2:** `ranking.csv` y los `_gridbox.txt`/`centroides.json` no están en el
+  repositorio. La prueba de regeneración corre contra la carpeta privada, no contra un
+  `git archive`. **El bug no cambia:** el conversor deriva la caja nula leyendo
+  `<base>_receptor.pdbqt` en vez del `centroides.json`, y 569 de 1725 filas salen sin caja.
+- **Tarea 4:** el `quimioteca95_pdbqt_cm5.tar.gz` **no se commitea**. Va su sha256 al
+  manifiesto y el conteo se verifica contra la copia privada. El cotejo contra los `.dlg`
+  también pasa a ser con `--insumos`.
+- **Tarea 6:** el código que parte y el **formato** del índice se commitean; las tajadas, no:
+  son resultados. El índice de ejemplo que sí puede viajar es uno con el horizonte y los
+  hashes, sin corridas adentro.
+- **Tareas 1 y 8 — lo que el plan no contemplaba.** `alfa/datos-campana/campana.json` son
+  **1725 ΔG**: con el criterio nuevo tampoco va al repositorio público. O sea que la página
+  publicada en Pages queda **sin datos**, como herramienta a la que cada uno le carga su
+  archivo. Eso cumple «que la página ande servida desde un hosting estático», pero no
+  «presentar la campaña» a quien abra la URL. **Pregunta abierta al jefe de trabajos
+  prácticos, planteada en el issue #5**: o se libera un subconjunto chico y explícito, o la
+  página se publica sin datos. Las dos sirven para el particionado; cambia qué se commitea.
+  Hasta que haya respuesta, las tareas 1 a 7 se hacen igual y la 8 publica sin datos.
+
+---
+
 ## Global Constraints
 
 - Todo valor en pantalla es `{número, expresión, origen}`; sin expresión u origen el panel no se dibuja y la prueba falla.
 - Ningún hueco se rellena: un dato ausente se cuenta, se nombra y se muestra como ausente. Nunca cero, NaN ni el vecino.
 - Todo archivo que alguna compuerta hashee se declara `-text` en `.gitattributes`.
-- Ningún número en un documento sin su archivo crudo commiteado.
+- Ningún número en un documento sin su archivo crudo **declarado por sha256 en el manifiesto**; el archivo vive del lado privado (issue #5, 2026-12-30).
+- Ningún archivo que traiga números de corridas entra al repositorio público: ni `.dlg`, ni JSON derivado, ni CSV de ranking.
 - El canal es **ChEtool alfa**; el directorio servido es `alfa/`; `beta/index.html` redirige.
 - COOP/COEP: `alfa/servidor.py` en local, `alfa/coi-serviceworker.js` en estático. Sin `SharedArrayBuffer` Webina no arranca y el síntoma no es un 404.
 - Umbrales: población mínima `0.10`, `RMSTOL 1.0 Å`, pre-declarados en `docs/validacion/datos/c9-umbrales.json`. Un umbral nuevo se pre-declara con fecha y origen antes de ver los datos.
@@ -108,7 +142,7 @@ Escribir el mensaje en un temporal del scratchpad y commitear con `-F`. El mensa
 
 ---
 
-### Task 2: La regeneración desde un clon limpio
+### Task 2: La regeneración contra los insumos privados
 
 El `campana.json` commiteado no se reproduce: 569 de 1725 filas difieren en `caja`, porque el conversor deriva la caja nula leyendo `<base>_receptor.pdbqt`, que no está en el repositorio, y nadie lee el `centroides.json` que se commiteó para eso.
 
@@ -123,7 +157,7 @@ El `campana.json` commiteado no se reproduce: 569 de 1725 filas difieren en `caj
 
 - [ ] **Step 1: Escribir la prueba de regeneración**
 
-`docs/validacion/arnes/c9-regenera-campana.py`: `git archive HEAD` a un temporal, corre el conversor sobre los insumos del archive y compara contra el `campana.json` commiteado. Falla imprimiendo cuántas filas difieren y en qué claves.
+`docs/validacion/arnes/c9-regenera-campana.py --insumos <carpeta privada>`: corre el conversor sobre los insumos privados y compara contra el `campana.json` de referencia, cuyo sha256 declara el manifiesto. Sin `--insumos`, imprime NO VERIFICABLE ACÁ y termina con 2. Falla imprimiendo cuántas filas difieren y en qué claves.
 
 ```python
 def test_regenera_identico():

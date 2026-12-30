@@ -1,22 +1,17 @@
 {
  "esquema": "chetool-sello/1",
- "commit": "a7c83c8",
- "commit_largo": "a7c83c8cf38ac068892271ed3c0966f1a657fbd0",
- "rama": "claude/visor-campana",
- "fecha_del_commit": "2026-12-30T13:37:21-03:00",
- "sellado_en": "2026-12-30T16:38:06.877Z",
+ "commit": "c14f3d0",
+ "commit_largo": "c14f3d0f60c8dae50e8a841e7962c64947ca5843",
+ "rama": "claude/campana-completa",
+ "fecha_del_commit": "2026-12-30T16:52:18-03:00",
+ "sellado_en": "2026-12-30T19:52:32.098Z",
  "arbol_sucio": false,
  "aviso": null,
  "archivos": [
   {
    "archivo": "alfa/index.html",
-   "sha256": "3d35d78b386542bbbf12e6712cd24cd019f42db885d9abf2cea0f13a6be11a09",
-   "bytes": 155433
-  },
-  {
-   "archivo": "alfa/datos/campana-ciega7lbr.json",
-   "sha256": "25859e0aa1e70bf47a76c6a570b6af458296eaeab12b13021f1880afbc1f9541",
-   "bytes": 4443808
+   "sha256": "fde4251ffcdb126fa5aba5e3fb1703e34531b1fd51f734d59009948644bd20bc",
+   "bytes": 156568
   }
  ]
 }
