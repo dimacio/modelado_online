@@ -67,3 +67,9 @@
   iguales (varianza cero); ahora el panel dice "sin varianza de tamaño" en vez de NaN, y
   el fixture dev pasó a darle a X77 un átomo más para ejercitar el camino real. Todo
   re-verificado: lógica 8/8, diferencial OK, estático OK.
+
+- **2026-12-30 (ronda 6)** — `09-manifest.py`: constructor de manifest para la corrida
+  real (receptor/centro/n_corridas del contenido, sha256 calculado, etiquetas CSV a mano);
+  probado sobre el corpus dev (exportación limpia 4/4). Smoke HTTP de los assets
+  publicados (página, JSON dev y receptor, todos 200, JSON válido). `c9-logica.mjs`
+  ampliado con C9.3 (todo número con title/origen y expresión a la vista): **10/10 OK**.

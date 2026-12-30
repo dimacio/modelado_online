@@ -59,6 +59,12 @@ ok('con control: energía visible', elems.get('campElegida').innerHTML.includes(
    elems.get('campElegida').innerHTML.slice(0, 90));
 ok('con control: control visible', elems.get('campControl').innerHTML.includes('control:'),
    elems.get('campControl').innerHTML.slice(0, 90));
+// C9.3/P.D. 2: todo número lleva su expresión y su archivo de origen
+const htmlElegida = elems.get('campElegida').innerHTML;
+ok('números con origen (title con archivo)', htmlElegida.includes('title="') &&
+   htmlElegida.includes(camp.datos.ligandos[0].archivo), htmlElegida.slice(0, 140));
+ok('expresión a la vista', htmlElegida.includes('min(dG) entre clusters'),
+   htmlElegida.slice(0, 140));
 const rho = campRho();
 ok('rho calculado (n>=2)', rho && rho.n >= 2 && Number.isFinite(rho.rho),
    JSON.stringify(rho && { rho: rho.rho, n: rho.n }));

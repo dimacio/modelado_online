@@ -62,3 +62,10 @@ tipo de excepción en consola (diagnóstico). Los archivos del repo no se modifi
 - `c9-visor-navegador.py` — prueba funcional de la pestaña Campaña
   (requiere geckodriver en 4455 y la app en 8766, como C7).
 - `../scripts/sellar.sh` — sella el commit en el JSON (P.D. 3).
+- `09-manifest.py` — arma el manifest real para neocortex: receptor/centro/n_corridas
+  leídos del contenido de cada .dlg, sha256 calculado; lo único manual es la tabla de
+  etiquetas CSV (archivo, ligando, condición, receptor_archivo). Aborta si un .dlg no
+  declara receptor o corridas.
+- `c9-logica.mjs` — test funcional headless del código real de la pestaña Campaña
+  (10/10 en verde): carga, horizonte, C9.4 en los dos sentidos, C9.3 trazabilidad,
+  ρ y mapa.
