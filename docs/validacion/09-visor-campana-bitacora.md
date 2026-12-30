@@ -140,3 +140,47 @@ verdad el repositorio en otra carpeta y corriendo la compuerta ahí: ACEPTA.
 el `commit` se quedó esperando stdin hasta el timeout. Ninguna consecuencia más allá de dos
 minutos perdidos, pero va acá porque el síntoma («el commit no termina») no se parece a la
 causa.
+
+## 2026-12-30 · Contaminación: qué, cuándo y qué estaba decidido (las tres preguntas)
+
+Se me pidió precisar la contaminación de la entrada de más arriba en tres ejes, para que la
+auditoría cambie de pregunta en vez de caerse. Van los tres, con lo que puedo establecer y
+lo que no.
+
+**1. Qué vi exactamente.** No la rama entera ni su implementación, que en ese momento no
+existía. Vi: el `git log` y el `git status` de `deepseek/visor-campana`; el mensaje del
+commit `45a23b3`; el diff del renombre QuEtool → ChEtool en `README.md` y `app/index.html`;
+la nota de renombre que agregó al principio de `08-mapa-contactos.md`; y **las primeras ~60
+líneas de su `docs/validacion/09-visor-campana.md`** — el encabezado de pre-registro, las
+secciones «Qué se valida», «Qué no se valida» y «Materiales», y el comienzo de su C9.1.
+No vi: ningún archivo de `beta/` suyo, ningún arnés, ningún resultado, ninguna medición,
+ni el resto de sus criterios C9.2–C9.5.
+
+**2. Cuándo.** **Antes de escribir una sola línea de lo mío.** La secuencia de mi rama lo
+fecha: mi primer commit es `e32b1d0` (el renombre) y mi pre-registro es `2abd90f`, los dos
+posteriores a esa lectura. O sea: lo peor del caso. No fue «ya lo tenía escrito y después
+miré», fue al revés.
+
+**3. Qué estaba decidido en ese momento.** Separo lo que vino del encargo de lo que puse yo:
+
+- **Venía del encargo del usuario, no de ellos ni de mí:** los cinco paneles y su
+  justificación (elección de pose por población, caja nula/señuelo, huella de contactos como
+  vista de primera clase, correlación con el tamaño, redocking), el formato C9.1–C9.5, la
+  regla de fijar los criterios antes de correr, y la regla de que todo número deje su archivo
+  crudo. Nada de eso es mérito ni contaminación de nadie.
+- **Estaba decidido por mí antes de esa lectura:** nada que pueda demostrar. No había
+  escrito ni un borrador.
+- **Se decidió después de esa lectura:** la arquitectura (JSON compacto vs. `.dlg` crudos, que
+  terminó en «mixto» por elección del usuario), la estructura en secciones de mi documento, la
+  redacción de mis cinco criterios, el esquema del JSON, y todo el código.
+
+**Lo que esto le hace a la comparación.** Lo que se perdió es el dato limpio de desempeño:
+no se puede afirmar «cuál resolvió mejor por su cuenta», porque el segundo vio el principio
+del primero. Lo que sigue en pie es «qué hizo cada uno, sabiendo que el segundo vio al
+primero», y ahí la pregunta útil es dónde **divergen** a pesar de eso: la estructura de
+secciones es el lugar donde más esperaría parecido y el código es donde menos, porque de su
+código no vi nada.
+
+**Lo que NO voy a afirmar después como si lo tuviéramos:** que los dos diseños se parezcan
+es evidencia de convergencia independiente, y que se diferencien es evidencia de capacidad
+independiente. Ninguna de las dos cosas se sostiene con este sesgo encima.
