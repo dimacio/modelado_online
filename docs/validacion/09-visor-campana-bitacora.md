@@ -196,3 +196,13 @@ una forma prohibida no cuenta como usarla. Es un agujero, y queda dicho que lo e
 quiera evadir el lint tiene que escribir su generalización entre backticks, que se ve al
 leer el diff. La alternativa —una marca de excepción por línea— era peor, porque se puede
 poner sin que nadie la note.
+
+## 2026-12-30 · El mismo error de CRLF, en otro archivo
+
+Correr las diez compuertas en un clon nuevo —no en mi copia— volvió a encontrar el problema
+de `core.autocrlf`, esta vez en `alfa/index.html`, que el sello describe por SHA-256 y que yo
+no había puesto en `.gitattributes`. En mi copia daba bien; en el clon, no. Dos veces el
+mismo error con dos archivos distintos, lo que dice que la regla real es: **todo archivo que
+alguna compuerta hashee tiene que estar declarado `-text`**, y eso no está automatizado.
+Una compuerta más sería un chequeo de que todo archivo hasheado esté en `.gitattributes`;
+no está escrita.
