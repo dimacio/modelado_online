@@ -1,0 +1,10 @@
+# Normalización de fin de línea consistente entre Windows y Linux (WSL/neocortex)
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
