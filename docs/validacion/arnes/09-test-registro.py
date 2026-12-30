@@ -12,7 +12,27 @@ import tempfile
 
 RUTA = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(RUTA, '..', '..', '..'))
-CARP = '/mnt/c/Users/dimas/repos/_ciega7lbr'   # copia local de los 100 .dlg reales
+
+# Los .dlg reales no estan en el repositorio (issue #5, 2026-12-30): son corridas sin
+# publicar y el repositorio es publico. La ruta estaba cableada a una copia local, asi
+# que este test daba verde o rojo segun la maquina. Ahora toma --insumos y tiene TRES
+# veredictos, como el resto de los arnes con insumos:
+#   0  ACEPTA          -- se corrio el constructor contra los .dlg de verdad
+#   1  RECHAZA         -- corrio y algo no da
+#   2  NO VERIFICABLE  -- no se paso la carpeta: no se verifico nada, y NO es un verde
+def _insumos():
+    i = sys.argv.index('--insumos') if '--insumos' in sys.argv else -1
+    base = sys.argv[i + 1] if i > -1 and i + 1 < len(sys.argv) else os.environ.get('C9_INSUMOS')
+    if not base:
+        return None
+    for sub in ('ciega_7lbr_dlg', ''):
+        cand = os.path.join(base, sub) if sub else base
+        if os.path.isdir(cand) and any(f.endswith('.dlg') for f in os.listdir(cand)):
+            return cand
+    return None
+
+
+CARP = _insumos()
 
 fallos = 0
 
@@ -38,6 +58,13 @@ def leer_meta(txt):
 
 
 def main():
+    if CARP is None:
+        print('NO VERIFICABLE ACA: este test corre el constructor contra los .dlg reales,')
+        print('  que viven del lado privado (quimioteca/md_colab/ciega_7lbr_dlg).')
+        print('  Pasale --insumos <carpeta> o pone C9_INSUMOS.')
+        print('  No se verifico nada. Esto NO es un ACEPTA.')
+        sys.exit(2)
+    print('insumos en ' + CARP)
     tmp = tempfile.mkdtemp(prefix='c9-registro-')
     carp = os.path.join(tmp, 'corpus')
     os.makedirs(carp)
