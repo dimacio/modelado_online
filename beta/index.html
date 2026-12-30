@@ -6,7 +6,7 @@
 <!-- Da COOP/COEP desde un service worker: es lo que habilita SharedArrayBuffer (y por lo tanto Vina)
      en hostings estáticos que no dejan tocar las cabeceras, como GitHub Pages. MIT, gzuidhof/coi-serviceworker. -->
 <script src="coi-serviceworker.js"></script>
-<title>BetaTools</title>
+<title>ChEtool alfa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -229,7 +229,7 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
 </head>
 <body>
 <div class="envoltorio">
-  <h1>BetaTools</h1>
+  <h1>ChEtool alfa</h1>
   <p class="subtitulo"><b>Canal de pruebas de ChEtool.</b> Acá se estrena cada funcionalidad nueva antes de que pase a la versión estable, así que algo puede andar distinto o directamente romperse. La estable está en <a href="../app/">ChEtool</a>. · Modelado molecular en el navegador: dibujo, geometría 3D, minimización GFN2-xTB, descriptores y docking. Todo corre en esta pestaña: no hay servidor de cálculo ni nada que instalar.</p>
 
   <nav class="pestanas" id="pestanas">
@@ -250,7 +250,7 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
         <div class="portada" id="portada">
           <div class="portada-caja">
             <h3>Modelado molecular, entero en el navegador</h3>
-            <p class="lead">BetaTools reemplaza la cadena HyperChem + MGLTools de los trabajos prácticos de QSAR y
+            <p class="lead">ChEtool alfa reemplaza la cadena HyperChem + MGLTools de los trabajos prácticos de QSAR y
             docking: geometría, descriptores y docking de AutoDock Vina, todo en esta pestaña. No hay nada que
             instalar, no hace falta licencia y lo que calculás no se sube a ningún lado. Pensada para completar el
             TP de la serie NNRTI de punta a punta, y para retomarlo donde lo dejaste: cada etapa se descarga como
@@ -467,7 +467,7 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
         <div class="tarjeta">
           <h2>Qué es esto</h2>
           <div class="ayuda">
-            <p>BetaTools reemplaza la cadena de software propietario de los trabajos prácticos de QSAR y docking por
+            <p>ChEtool alfa reemplaza la cadena de software propietario de los trabajos prácticos de QSAR y docking por
             piezas libres que corren dentro del navegador. No hay servidor de cálculo: la molécula que dibujás,
             la geometría y las poses se calculan en tu computadora y no salen de ahí.</p>
             <p>Eso tiene una consecuencia práctica: la velocidad depende de tu máquina, no de la red. Una notebook
@@ -578,7 +578,7 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
         <div class="tarjeta">
           <h2>Compartir</h2>
           <div class="ayuda compartir">
-            <div class="qr"><svg viewBox="0 0 39 39" shape-rendering="crispEdges" role="img" aria-label="Código QR al enlace de BetaTools" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39"><path fill="#fff" d="M0 0h39v39h-39z"/><path stroke="#15130f" d="M3 3.5h7m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m2 0h2m3 0h7m-33 1h1m5 0h1m2 0h1m1 0h4m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h5m1 0h2m2 0h2m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m5 0h9m1 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m1 0h2m1 0h1m1 0h2m2 0h1m3 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h1m2 0h1m1 0h1m7 0h1m1 0h1m-25 1h1m1 0h1m3 0h2m1 0h3m3 0h2m1 0h2m3 0h2m2 0h1m2 0h1m1 0h1m-33 1h2m1 0h2m2 0h1m1 0h4m2 0h2m2 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-31 1h3m1 0h1m1 0h1m1 0h1m2 0h3m1 0h7m1 0h1m3 0h2m1 0h1m-33 1h1m1 0h2m1 0h1m2 0h1m1 0h1m3 0h3m1 0h1m3 0h1m2 0h1m1 0h3m-30 1h1m1 0h1m3 0h1m1 0h1m2 0h4m1 0h3m1 0h1m1 0h3m1 0h2m4 0h1m-33 1h2m1 0h1m4 0h1m1 0h2m1 0h2m1 0h3m1 0h2m1 0h2m1 0h2m1 0h4m-33 1h1m1 0h2m2 0h5m3 0h1m1 0h1m3 0h1m2 0h2m2 0h2m3 0h1m-32 1h2m2 0h1m1 0h1m5 0h1m1 0h2m2 0h2m1 0h2m1 0h5m-26 1h4m1 0h1m1 0h3m2 0h1m3 0h1m1 0h3m1 0h2m2 0h2m-32 1h6m1 0h1m2 0h1m3 0h4m1 0h3m1 0h2m1 0h1m2 0h1m2 0h1m-31 1h2m2 0h1m1 0h2m1 0h3m1 0h1m3 0h2m2 0h1m3 0h1m1 0h2m1 0h1m-33 1h1m2 0h3m6 0h1m3 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-32 1h1m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m3 0h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h2m-29 1h2m1 0h3m7 0h1m3 0h1m1 0h2m1 0h2m1 0h2m1 0h1m-33 1h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h3m3 0h1m2 0h2m4 0h1m-28 1h1m1 0h3m3 0h1m4 0h1m4 0h2m2 0h3m1 0h2m-33 1h2m2 0h1m1 0h4m1 0h2m1 0h3m2 0h1m4 0h6m-22 1h3m1 0h5m2 0h2m3 0h1m3 0h1m3 0h1m-33 1h7m1 0h1m1 0h3m1 0h2m1 0h3m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m3 0h2m1 0h1m1 0h2m1 0h1m4 0h2m3 0h2m-30 1h1m1 0h3m1 0h1m2 0h1m1 0h3m2 0h3m1 0h9m-29 1h1m1 0h3m1 0h1m2 0h1m3 0h1m2 0h3m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h1m3 0h1m2 0h1m1 0h1m1 0h2m2 0h2m-33 1h1m5 0h1m3 0h2m2 0h3m1 0h3m1 0h1m1 0h2m1 0h3m-30 1h7m1 0h2m6 0h1m1 0h1m1 0h1m2 0h2m1 0h4m2 0h1"/></svg></div>
+            <div class="qr"><svg viewBox="0 0 39 39" shape-rendering="crispEdges" role="img" aria-label="Código QR al enlace de ChEtool alfa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39"><path fill="#fff" d="M0 0h39v39h-39z"/><path stroke="#15130f" d="M3 3.5h7m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m2 0h2m3 0h7m-33 1h1m5 0h1m2 0h1m1 0h4m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h5m1 0h2m2 0h2m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m5 0h9m1 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m1 0h2m1 0h1m1 0h2m2 0h1m3 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h1m2 0h1m1 0h1m7 0h1m1 0h1m-25 1h1m1 0h1m3 0h2m1 0h3m3 0h2m1 0h2m3 0h2m2 0h1m2 0h1m1 0h1m-33 1h2m1 0h2m2 0h1m1 0h4m2 0h2m2 0h2m2 0h2m1 0h1m2 0h1m2 0h1m-31 1h3m1 0h1m1 0h1m1 0h1m2 0h3m1 0h7m1 0h1m3 0h2m1 0h1m-33 1h1m1 0h2m1 0h1m2 0h1m1 0h1m3 0h3m1 0h1m3 0h1m2 0h1m1 0h3m-30 1h1m1 0h1m3 0h1m1 0h1m2 0h4m1 0h3m1 0h1m1 0h3m1 0h2m4 0h1m-33 1h2m1 0h1m4 0h1m1 0h2m1 0h2m1 0h3m1 0h2m1 0h2m1 0h2m1 0h4m-33 1h1m1 0h2m2 0h5m3 0h1m1 0h1m3 0h1m2 0h2m2 0h2m3 0h1m-32 1h2m2 0h1m1 0h1m5 0h1m1 0h2m2 0h2m1 0h2m1 0h5m-26 1h4m1 0h1m1 0h3m2 0h1m3 0h1m1 0h3m1 0h2m2 0h2m-32 1h6m1 0h1m2 0h1m3 0h4m1 0h3m1 0h2m1 0h1m2 0h1m2 0h1m-31 1h2m2 0h1m1 0h2m1 0h3m1 0h1m3 0h2m2 0h1m3 0h1m1 0h2m1 0h1m-33 1h1m2 0h3m6 0h1m3 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-32 1h1m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m3 0h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h2m-29 1h2m1 0h3m7 0h1m3 0h1m1 0h2m1 0h2m1 0h2m1 0h1m-33 1h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h3m3 0h1m2 0h2m4 0h1m-28 1h1m1 0h3m3 0h1m4 0h1m4 0h2m2 0h3m1 0h2m-33 1h2m2 0h1m1 0h4m1 0h2m1 0h3m2 0h1m4 0h6m-22 1h3m1 0h5m2 0h2m3 0h1m3 0h1m3 0h1m-33 1h7m1 0h1m1 0h3m1 0h2m1 0h3m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m3 0h2m1 0h1m1 0h2m1 0h1m4 0h2m3 0h2m-30 1h1m1 0h3m1 0h1m2 0h1m1 0h3m2 0h3m1 0h9m-29 1h1m1 0h3m1 0h1m2 0h1m3 0h1m2 0h3m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h1m3 0h1m2 0h1m1 0h1m1 0h2m2 0h2m-33 1h1m5 0h1m3 0h2m2 0h3m1 0h3m1 0h1m1 0h2m1 0h3m-30 1h7m1 0h2m6 0h1m1 0h1m1 0h1m2 0h2m1 0h4m2 0h1"/></svg></div>
             <div class="compartir-txt">
               <p>Escaneá el código o pasá el enlace. No hace falta instalar nada ni crear una cuenta:
               se abre y funciona.</p>
