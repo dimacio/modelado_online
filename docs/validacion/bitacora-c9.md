@@ -38,3 +38,23 @@
     IDs, motor de contactos de C8 y ganchos de C7 intactos.
   * Escritos y PENDIENTES de corrida (requieren geckodriver + datos reales en neocortex):
     `c9-visor-navegador.py` (C9.4 en navegador), `c9-rendimiento.py` (C9.5).
+
+- **2026-12-30 (cierre)** — Rama publicada en `origin/deepseek/visor-campana`. Producto
+  listo salvo las corridas que viven en neocortex. Receta de corrida allí (todo desde el
+  repo, rama `deepseek/visor-campana`):
+
+  1. `python3 docs/validacion/arnes/09-exportador.py --carpeta <autodock/gpu/results> \
+     --manifest <manifest-c9-real.json> --estado beta/datos-campana/campana.json \
+     --registro <registro.jsonl> --umbrales docs/validacion/datos/umbrales-c9.json`
+     El manifest real se arma por archivo (receptor, ligando, centro, n_corridas,
+     condición, receptor_archivo, sha256) — la compuerta 8 aborta ante cualquier
+     inconsistencia, como está diseñado.
+  2. `bash scripts/sellar.sh beta/datos-campana/campana.json <registro.jsonl>` (árbol limpio).
+  3. `python3 docs/validacion/arnes/09-schema.py beta/datos-campana/campana.json \
+     docs/validacion/datos/umbrales-c9.json` — tiene que decir SCHEMA OK.
+  4. Copiar los pdbqt de receptores a `beta/datos-campana/` (mismo nombre que el manifest)
+     y commitear el JSON sellado + receptores (reemplaza el dev, actualizar este LEEME).
+  5. C9.2: `python3 docs/validacion/arnes/09-diferencial.py` con el estado real + el lado
+     JS; y la comparación contra la pestaña Complejo con `c7-contra-ranking.mjs` como en C7.
+  6. C9.4 y C9.5: servir `beta/` con `servidor.py` (8766) + geckodriver (4455) y correr
+     `c9-visor-navegador.py` y `c9-rendimiento.py`.
