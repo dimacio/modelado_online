@@ -1,17 +1,17 @@
 {
  "esquema": "chetool-sello/1",
- "commit": "2295116",
- "commit_largo": "2295116190e708acd485a51961537707f29e5425",
+ "commit": "6548a25",
+ "commit_largo": "6548a25b80614d9f3d2dd13bf88f5e823646aa71",
  "rama": "claude/visor-campana",
- "fecha_del_commit": "2026-12-30T13:22:11-03:00",
- "sellado_en": "2026-12-30T16:23:04.912Z",
+ "fecha_del_commit": "2026-12-30T13:28:15-03:00",
+ "sellado_en": "2026-12-30T16:31:39.303Z",
  "arbol_sucio": true,
  "aviso": "había cambios sin commitear en alfa/ cuando se selló: lo que se ve en pantalla NO es lo que hay en este commit",
  "archivos": [
   {
    "archivo": "alfa/index.html",
-   "sha256": "ccf5762e8e70aff5f44e5fb61099b59ae149d9f701c27585a9224babb70c4c74",
-   "bytes": 156566
+   "sha256": "3d35d78b386542bbbf12e6712cd24cd019f42db885d9abf2cea0f13a6be11a09",
+   "bytes": 155433
   },
   {
    "archivo": "alfa/datos/campana-ciega7lbr.json",

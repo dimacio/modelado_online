@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Se mudó a ChEtool alfa</title>
+<link rel="canonical" href="../alfa/">
+<meta http-equiv="refresh" content="0; url=../alfa/">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:34rem;margin:18vh auto;
+  padding:0 1.2rem;line-height:1.6;color:#1a1a1a}
+a{color:#0b5fa5}
+code{background:#f0f0f0;padding:.1em .35em;border-radius:4px}
+</style>
+</head>
+<body>
+<h1>Esto se mudó</h1>
+<p>El canal de pruebas se llama <strong>ChEtool alfa</strong> y ahora vive en
+<a href="../alfa/">../alfa/</a> — «alfa» porque todavía no lo probó nadie.</p>
+<p>Si no te llevó solo, hacé clic ahí arriba.</p>
+<p><small>Esta página existe para que sigan andando los enlaces y los códigos QR que se
+repartieron apuntando a <code>/beta/</code>. No tiene nada adentro: sólo redirige.
+Ojo: la aplicación necesita las cabeceras COOP/COEP, así que serví el repositorio con
+<code>servidor.py</code> y no con un servidor estático cualquiera.</small></p>
+<script>
+// Si alguien guardó un enlace con hash o query (por ejemplo /beta/#docking), se los lleva.
+location.replace('../alfa/' + location.search + location.hash);
+</script>
+</body>
+</html>
