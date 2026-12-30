@@ -83,3 +83,9 @@
   (búsqueda filtra a X77 y el panel lo sigue) y exportación CSV del ligando
   actual, además de los chequeos previos. Los stubs del arnés ahora emulan el
   comportamiento real de selects y listeners.
+
+- **2026-12-30 (ronda 9)** — `09-auditoria.mjs`: auditoría de que toda ruta citada
+  en `09-visor-campana.md` existe en el repo. Encontró un defecto REAL: el
+  `schema-c9.md` se había perdido en un renombre fallido de la ronda 2 (se borró
+  el .json y el move falló en silencio). Recreado (con la estructura del JSON
+  ampliada: receptores, pose_elegida, rmsd_elegida). Auditoría ahora en verde.
