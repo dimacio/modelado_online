@@ -58,3 +58,7 @@ docs/validacion/datos/c9-verificacion-insumos.txt -text
 # 2026-12-30 se sostenía a mano: se sostuvo mal.
 docs/validacion/datos/*.pdbqt -text
 docs/validacion/datos/*.pdb   -text
+
+# Los hooks no tienen extensión, así que `*.sh text eol=lf` no los alcanza. Con CRLF
+# el `#!/bin/sh` no arranca en Linux ni en macOS: el intérprete busca «/bin/sh\r».
+.githooks/* text eol=lf

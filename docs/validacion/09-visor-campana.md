@@ -175,6 +175,30 @@ declara así en `blanco_origen`; con `--blancos` se declara a mano. Un receptor 
 nombre no empieza con un código PDB no recibe un blanco inventado: cae en una tajada
 `SIN_BLANCO`.
 
+## 0 quater. Los dos hooks, y por qué no cuentan como compuertas
+
+El repositorio trae dos hooks en [`.githooks/`](../../.githooks). **No se activan
+solos.** Para encenderlos, una vez por clon:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+| hook | qué frena | cuándo |
+|---|---|---|
+| `pre-commit` | que un insumo privado de la campaña entre al índice | en cada commit |
+| `pre-push` | publicar `main` con el sello viejo, o con la compuerta de publicación en rojo | sólo al empujar a `main` |
+
+**No son compuertas y no hay que contarlos como tales.** Un hook vive en
+`core.hooksPath`, no viaja con el clon, y `--no-verify` lo saltea sin preguntar. No
+cumple lo que acá se le pide a una compuerta: fallar sola, en cualquier clon, sin que
+nadie se acuerde de encenderla. Las compuertas de esas dos cosas son
+[`arnes/c9-sello.mjs`](arnes/c9-sello.mjs) y
+[`arnes/09-publicable.mjs`](arnes/09-publicable.mjs), y ésas corren en cualquier lado.
+
+Lo que el hook agrega es el **momento**. Entre sacar un archivo del índice y reescribir
+la historia de tres ramas publicadas hay exactamente ese hook de distancia.
+
 ## 1. Qué se valida
 
 Que la pestaña Complejo puede mostrar **una campaña entera** —muchos ligandos, varias cajas,
