@@ -2395,6 +2395,7 @@ $('copiarEnlace').addEventListener('click', async (e) => {
 // Reglas en pantalla: horizonte siempre visible (P.D. 5); ningún panel de energía sin
 // su control (C9.4); todo número con expresión y origen (P.D. 2, C9.3).
 const camp = { datos: null, receptores: {}, abierto: false, actual: -1 };
+window.camp = camp;           // para inspección y pruebas (C9.4 inverso)
 const campEstado = (t, err) => { const e = $('campEstado'); e.textContent = t; e.classList.toggle('error', !!err); };
 const campNum = (v) => {
   if (v === null || v === undefined) return '<span class="campExpr">—</span>';
@@ -2563,6 +2564,15 @@ $('campArchivo').addEventListener('change', async (e) => {
     campPintarHorizonte(); campLlenarSelector();
     campEstado('JSON cargado: ' + f.name);
   } catch (err) { campEstado('JSON inválido: ' + err, true); }
+});
+window.__campana = () => ({   // para inspección y pruebas (como window.__complejo)
+  horizonte: $('campHorizonte').textContent,
+  nLigandos: (camp.datos && camp.datos.ligandos) ? camp.datos.ligandos.length : 0,
+  actual: camp.actual,
+  energiaVisible: $('campElegida').textContent.includes('ΔG elegido'),
+  controlVisible: $('campControl').textContent.includes('control:'),
+  sinControlAviso: $('campControl').textContent.includes('C9.4'),
+  mapa: $('campMapa').innerText.slice(0, 200),
 });
 
 pintarSerie();

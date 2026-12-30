@@ -48,3 +48,17 @@ Para correr fuera del navegador, la copia de trabajo parchea `vina.1.0.5.js` en 
 puntos (ver `04-docking-serie.md`, sección "Cómo corrió"): el `can_block` del hilo
 principal pasa a `false` (el valor que tiene en el navegador) y `___cxa_throw` registra el
 tipo de excepción en consola (diagnóstico). Los archivos del repo no se modifican.
+
+## C9 — visor de campaña (rama deepseek/visor-campana)
+
+- `09-exportador.py` — `.dlg` → `campaña.json` (arquitectura b); compuertas
+  P.D. 2 dentro (identidad por contenido+hash, huecos, umbrales, tres archivos).
+- `09-fixture.py` — corpus `.dlg` de desarrollo + receptor dev + manifest con
+  sha256. Números de fixture, no resultados.
+- `09-schema.py` — esquema de `campaña.json` (expresión/origen, sellado,
+  umbrales, horizonte, no-relleno).
+- `09-huecos.py`, `09-identidad.py` — compuertas 6, 8 y 10.
+- `09-regenera.sh` — regeneración desde repo limpio (P.D. 1).
+- `c9-visor-navegador.py` — prueba funcional de la pestaña Campaña
+  (requiere geckodriver en 4455 y la app en 8766, como C7).
+- `../scripts/sellar.sh` — sella el commit en el JSON (P.D. 3).
