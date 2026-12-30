@@ -1,3 +1,7 @@
+
+> **Nota de renombre (2026-12-30):** la herramienta se llama ahora **ChEtool**. Este
+> documento la llama QuEtool porque así se llamaba cuando se corrió la validación; los
+> datos, números y archivos quedan sin cambios.
 # Paso 6 — pIC50 = f(ΔGdock) (C6, cierre formal)
 
 **Fecha:** 2026-11-10. El protocolo 00 fija que C6 **no tiene criterio de aprobación**:

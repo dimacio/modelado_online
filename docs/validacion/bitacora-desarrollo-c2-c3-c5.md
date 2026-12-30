@@ -1,3 +1,7 @@
+
+> **Nota de renombre (2026-12-30):** la herramienta se llama ahora **ChEtool**. Este
+> documento la llama QuEtool porque así se llamaba cuando se corrió la validación; los
+> datos, números y archivos quedan sin cambios.
 # Bitácora de desarrollo — Pasos C2, C3, C5 y C6
 
 **Cuaderno de laboratorio** de la segunda etapa de la validación (descriptores, QSAR,

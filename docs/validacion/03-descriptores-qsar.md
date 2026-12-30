@@ -1,3 +1,7 @@
+
+> **Nota de renombre (2026-12-30):** la herramienta se llama ahora **ChEtool**. Este
+> documento la llama QuEtool porque así se llamaba cuando se corrió la validación; los
+> datos, números y archivos quedan sin cambios.
 # Paso 3 — Descriptores (C2) y QSAR del TP 1 (C3)
 
 **Fecha:** 2026-11-10. **QuEtool:** commit `ff964ce`, corrida real de la app publicada

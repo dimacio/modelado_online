@@ -34,14 +34,14 @@ Aplicación en uso, verificada de punta a punta dentro de un navegador real. Tie
 
 | | Qué es | Dónde |
 |---|---|---|
-| **QuEtool** | la versión estable, la que usa la cátedra | [`app/`](https://dimacio.github.io/modelado_online/app/) |
-| **BetaTools** | el canal de pruebas: estrena cada funcionalidad antes de que pase a QuEtool | [`beta/`](https://dimacio.github.io/modelado_online/beta/) |
+| **ChEtool** | la versión estable, la que usa la cátedra | [`app/`](https://dimacio.github.io/modelado_online/app/) |
+| **BetaTools** | el canal de pruebas: estrena cada funcionalidad antes de que pase a ChEtool | [`beta/`](https://dimacio.github.io/modelado_online/beta/) |
 
 Las dos salen del mismo repositorio y se publican en el mismo sitio, en carpetas distintas;
 el landing de la raíz lleva a cualquiera de las dos. Una funcionalidad nueva se escribe en
 `beta/`, se usa, y recién después se copia a `app/`.
 
-**Lo que hoy tiene BetaTools y QuEtool no:** la pestaña Complejo lee los `.dlg` de AutoDock 4 /
+**Lo que hoy tiene BetaTools y ChEtool no:** la pestaña Complejo lee los `.dlg` de AutoDock 4 /
 AutoDock-GPU **con sus clusters** —reagrupados a 1,0 Å, no con los 2,0 Å por omisión que trae el archivo—
 (tabla de población, cluster superpuesto, representantes de cada cluster), dibuja la caja de
 docking leída del propio `.dlg`, muestra el **RMSD contra el
@@ -102,8 +102,8 @@ visita recarga sola una vez: es esperable y está documentado en el propio scrip
 ## Contenido
 
 ```
-index.html                        el landing: lleva a QuEtool o a la Beta
-app/                              QuEtool, la versión estable: un solo index.html, sin compilación
+index.html                        el landing: lleva a ChEtool o a la Beta
+app/                              ChEtool, la versión estable: un solo index.html, sin compilación
   servidor.py, servir.bat         servidor local con las cabeceras que el docking necesita
   coi-serviceworker.js            las mismas cabeceras cuando el hosting no deja ponerlas
   _headers                        las mismas cabeceras en Cloudflare Pages o Netlify

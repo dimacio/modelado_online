@@ -1,3 +1,7 @@
+
+> **Nota de renombre (2026-12-30):** la herramienta se llama ahora **ChEtool**. Este
+> documento la llama QuEtool porque así se llamaba cuando se corrió la validación; los
+> datos, números y archivos quedan sin cambios.
 # Paso 1 — Redocking de control (C1, bloqueante)
 
 **Fecha:** 2026-11-10. **QuEtool:** commit `3d4b21c`, servido en local desde el mismo
