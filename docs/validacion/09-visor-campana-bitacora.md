@@ -258,3 +258,62 @@ bien hoy.
 
 Tentación concreta que hubo que descartar: hacer que G4 ignore las líneas de tabla, o mirar
 sólo el último commit. Las dos la habrían vuelto decorativa.
+
+## 2026-12-30 · Los dos paneles no estaban vacíos por falta de dato
+
+Durante dos semanas el diagnóstico fue «el `ranking.csv` no trae el detalle de corridas por
+cluster ni los átomos pesados, así que esos dos paneles no se pueden llenar». Es verdad a
+medias y la mitad falsa costó tiempo.
+
+La página de `alfa/vistas-campana` ya dibujaba los dos paneles, completos. Lo que pasaba es
+que el `campana.json` que sale de `scripts/ranking_a_campana.py` escribe `mejor_dg` por
+cluster pero **no** `media_dg`, y el panel hacía `c.media_dg.toFixed(2)`. Eso lanza
+`TypeError`. El `catch` de `campPintar()` escribía el motivo en lugar del panel —y eso es la
+compuerta 2 funcionando, por eso no se tocó— pero el precio era que **los cinco paneles
+quedaban sin dibujar por un campo que le faltaba a uno**.
+
+Lo confirmé con `node -e` reproduciendo la expresión sola, antes de tocar la página. La
+lección: *un panel vacío no dice si falta el dato o si falla el código, y confundirlos manda
+a buscar el problema donde no está.* Un hueco informado tiene que decir cuál hueco es.
+
+## 2026-12-30 · Una compuerta puede pedir justo lo que otra regla prohíbe
+
+`09-publicable.mjs` exigía que `alfa/datos-campana/campana.json` estuviera para dar el
+producto por publicable. Con el criterio nuevo —de la campaña no va ni un ΔG al repositorio
+público— ese archivo no vuelve nunca. O sea que la compuerta pedía exactamente lo que el
+criterio prohíbe, y el resultado era «no se puede publicar nunca».
+
+La salida fácil era borrarla. No se hizo: lo que la compuerta quería impedir sigue estando
+mal —publicar una pantalla de desarrollo como si fuera el producto—. Lo que cambió es cómo
+se verifica, y **los dos criterios quedaron los dos**, con el modo en manos de quien la
+corre. No me correspondía elegir por el jefe de trabajos prácticos entre dos cosas que él
+pidió y que no se pueden cumplir a la vez: lo que correspondía era dejarlo escrito.
+
+## 2026-12-30 · El veredicto de la caja nula se había perdido en la fusión
+
+La página fusionada mostraba el control así: `control: <b>${nulo.condicion}</b>`. Eso es la
+etiqueta del JSON, mostrada sin verificar. En esta campaña la caja rotulada «nula» resultó
+ser **otro bolsillo**, y ese fue uno de los hallazgos que motivaron la compuerta 10.
+
+Lo encontró G10 al correr la suite sobre la página fusionada. Buscaba una cadena de mi
+página (`control === 'nula'`) y no estaba; la tentación era cambiar la afirmación por otra
+que pasara. Pero la afirmación tenía razón: el veredicto no estaba. Se portó la función que
+lo calcula sobre los contactos, y la compuerta ahora verifica tres cosas en vez de una
+cadena: que exista, que llame al motor de C8, y que **sin poder medir deje el rótulo sin
+respaldo** en vez de darlo por bueno.
+
+## 2026-12-30 · La rama del jefe partió de un commit anterior al que hacía falta
+
+`alfa/vistas-campana` está construida sobre `7bb132c`, el **anteúltimo** commit de
+`deepseek/visor-campana`. El último, `0ecaac0`, es justamente el que agregó el modo
+`--registro --centroides` a `09-manifest.py` —la atribución de la condición por geometría— y
+el que hizo que la compuerta de publicación apunte al lado privado.
+
+Por eso `09-manifest.py` había quedado en la versión de 79 líneas sin geometría y
+`09-test-registro.py` no estaba. No se borraron: nunca entraron. Lo noté recién cuando el
+jefe pidió usar ese constructor y lo que había en la rama no era el que él describía.
+
+La lección: *cuando una rama parece haber perdido algo, antes de reponerlo a mano conviene
+mirar de qué commit parte.* Reponer el contenido con `git show` deja el archivo bien y la
+historia mal; `0ecaac0` no era ancestro y `git log` sobre el archivo no mostraba de dónde
+salía. Se arregló con un merge de verdad.

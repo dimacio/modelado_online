@@ -1,0 +1,26 @@
+# Las dos suites juntas, despues de la fusion de los dos linajes.
+# commit 1301920 · 2026-12-30T22:03:36Z
+# Con --insumos apuntando al Drive del proyecto (quimioteca/md_colab).
+
+=== SUITE 09-* (linaje deepseek) ===
+09-estatico.mjs            ESTATICO OK
+09-identidad.py            OK 3: hash roto aborta nombrando el archivo.
+09-huecos.py               OK B: vacio.dlg aborta ruidoso, sin salteo silencioso ni relleno.
+09-auditoria.mjs           AUDITORIA OK: toda ruta citada en 09-visor-campana.md existe en el repo.
+09-publicable.mjs          PUBLICABLE OK: el visor se publica SIN datos de campaña, y la pantalla lo dice. (Para el criterio estricto, correr con --exige-campana.)
+09-publicable --exige      PUBLICABLE FALLA (1): revisar arriba. El producto no se publica así.
+09-test-registro.py        REGISTRO_OK
+
+=== SUITE c9-* (linaje claude) ===
+c9-logica.mjs              LOGICA OK
+c9-conversor-ranking       CONVERSOR_OK
+c9-pesados.py              PESADOS ACEPTA: 95 de 95 ligandos cotejados contra su .dlg, sin un solo desacuerdo.
+c9-insumos.mjs             ACEPTA: todo número declarado regenerable se regeneró desde los insumos privados, y lo que no, está declarado
+c9-sello.mjs               ACEPTA: la pantalla y los documentos declaran el commit del código que describen
+c9-compuertas.mjs          22 de 22 verificaciones pasaron → ACEPTA
+
+=== y sin los insumos privados, desde el repositorio publico ===
+c9-compuertas.mjs          19 de 21 verificaciones pasaron → ACEPTA LO VERIFICABLE — 2 compuerta(s) no se pudieron verificar acá (faltan los insumos privados: --insumos)
+c9-insumos.mjs               No se verificó ningún número. Esto NO es un ACEPTA.
+09-test-registro.py          No se verifico nada. Esto NO es un ACEPTA.
+c9-pesados.py                No se cotejó ningún conteo. Esto NO es un ACEPTA.
