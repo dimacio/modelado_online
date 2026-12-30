@@ -1,10 +1,10 @@
 {
  "esquema": "chetool-sello/1",
- "commit": "8617ef0",
- "commit_largo": "8617ef0f274584e2d84f9e5f3f6a1fb8a3946d54",
+ "commit": "2cb9d9d",
+ "commit_largo": "2cb9d9d10f298fa671d7fa490836682f44989731",
  "rama": "claude/campana-completa",
- "fecha_del_commit": "2026-12-30T19:17:22-03:00",
- "sellado_en": "2026-12-30T22:17:22.560Z",
+ "fecha_del_commit": "2026-12-30T19:28:48-03:00",
+ "sellado_en": "2026-12-30T22:28:48.812Z",
  "arbol_sucio": false,
  "aviso": null,
  "archivos": [

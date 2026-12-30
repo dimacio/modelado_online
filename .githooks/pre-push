@@ -1,0 +1,43 @@
+#!/bin/sh
+# pre-push — impide publicar `main` sin sellar.
+#
+# Empujar a `main` publica: GitHub Pages sirve esa rama. Y el sello (compuerta 3) es
+# lo que pone a la vista, en la pantalla, el commit del código que la generó. Un push
+# con el sello viejo publica una página que declara un commit que no es el suyo, que
+# es exactamente la clase de número sin respaldo que este proyecto existe para evitar.
+#
+# Igual que el pre-commit: esto NO es una compuerta, es un aviso temprano. Sólo corre
+# donde alguien hizo `git config core.hooksPath .githooks`, y `--no-verify` lo saltea.
+# Las compuertas que no se saltean son c9-sello.mjs y 09-publicable.mjs, y corren en
+# cualquier clon.
+
+while read -r _local_ref local_sha remote_ref _remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main) ;;
+    *) continue ;;
+  esac
+  # una rama que se borra llega con el sha en ceros: no hay nada que sellar
+  case "$local_sha" in
+    0000000000000000000000000000000000000000) continue ;;
+  esac
+
+  if ! command -v node >/dev/null 2>&1; then
+    echo "pre-push: no hay node acá, no se puede verificar el sello antes de publicar."
+    echo "Corré a mano, desde un clon con node:  node docs/validacion/arnes/c9-sello.mjs"
+    exit 1
+  fi
+
+  if ! node docs/validacion/arnes/c9-sello.mjs; then
+    echo
+    echo "pre-push ABORTA: se iba a publicar main con el sello viejo."
+    echo "Arreglalo con:  node docs/validacion/arnes/c9-sellar.mjs  y commiteá alfa/version.json"
+    exit 1
+  fi
+
+  if ! node docs/validacion/arnes/09-publicable.mjs; then
+    echo
+    echo "pre-push ABORTA: la compuerta de publicación dice que esto no se publica así."
+    exit 1
+  fi
+done
+exit 0

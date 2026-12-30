@@ -1,0 +1,28 @@
+#!/bin/sh
+# pre-commit — impide commitear un insumo privado de la campaña.
+#
+# Lo que esto NO es: una compuerta. Un hook sólo corre en la máquina que lo activó
+# (`git config core.hooksPath .githooks`) y cualquiera lo saltea con `--no-verify`.
+# La compuerta de verdad es docs/validacion/arnes/09-publicable.mjs, que falla si
+# `git ls-files` llega a listar uno de estos patrones, y ésa corre en cualquier clon.
+# Este hook sirve para lo otro: avisar ANTES, cuando todavía se arregla sacando el
+# archivo del índice en vez de reescribiendo la historia de una rama publicada.
+#
+# Por qué existe: el 2026-12-30 siete .dlg y un JSON de 4,44 MB con cien corridas
+# llegaron a un repositorio público (issue #5). El arreglo fue reescribir tres ramas,
+# y aun así los objetos quedaron sueltos y alcanzables por su SHA.
+
+patrones='\.dlg$|\.dlg\.gz$|campana-ciega.*\.json$|(^|/)campana\.json$|(^|/)ranking\.csv$|7LBR_PLpro_cat_receptor\.pdbqt$'
+colados=$(git diff --cached --name-only --diff-filter=ACMR | grep -iE "$patrones")
+
+if [ -n "$colados" ]; then
+  echo "pre-commit ABORTA: hay insumos privados de la campaña en el índice."
+  echo "$colados" | sed 's/^/    /'
+  echo
+  echo "Este repositorio es público y esos archivos son resultados sin publicar."
+  echo "Sacalos del índice con:   git restore --staged <archivo>"
+  echo "Si de verdad tienen que ir, el commit pasa con --no-verify, y entonces lo"
+  echo "frena 09-publicable.mjs, que no se saltea."
+  exit 1
+fi
+exit 0

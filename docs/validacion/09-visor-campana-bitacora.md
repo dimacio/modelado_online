@@ -317,3 +317,112 @@ La lección: *cuando una rama parece haber perdido algo, antes de reponerlo a ma
 mirar de qué commit parte.* Reponer el contenido con `git show` deja el archivo bien y la
 historia mal; `0ecaac0` no era ancestro y `git log` sobre el archivo no mostraba de dónde
 salía. Se arregló con un merge de verdad.
+
+## 2026-12-30 · La fusión a `main` fue un avance rápido, y eso casi esconde el trabajo
+
+`main` era ancestro de la rama, así que git podía resolver la fusión sin commit: un
+*fast-forward* y listo. Habría sido más limpio en el grafo y peor para lo que este
+proyecto necesita, porque el pedido era **«un commit que diga qué se tomó de cada
+rama»**, y un avance rápido no deja ningún commit donde escribirlo.
+
+Se forzó `--no-ff`. El commit de fusión es ahora el único lugar del repositorio donde
+está escrito, junto, que la base de la página vino de un linaje y el sello, el veredicto
+de la caja nula y las compuertas del otro. Sin él, reconstruirlo exigiría leer la
+historia entera de dos ramas.
+
+La lección general: *la forma más limpia del grafo y la más informativa para quien
+venga después no son la misma, y acá gana la segunda.*
+
+## 2026-12-30 · Las compuertas se corrieron sobre la rama, no sobre lo que se publica
+
+Antes de empujar a `main` las suites estaban en verde, pero **sobre
+`claude/campana-completa`**. Lo que se publica es el árbol fusionado, que no es el mismo
+objeto: una fusión puede resolver un conflicto de una manera que ninguna de las dos
+ramas tenía.
+
+Acá no había conflictos —`main` era ancestro— así que el árbol fusionado y la punta de
+la rama coinciden. Pero eso hubo que **verificarlo**, no suponerlo: las compuertas se
+volvieron a correr dentro de un worktree parado en el commit de fusión, y recién después
+se empujó. Dio 22 de 22 otra vez.
+
+Si alguna vez hay conflictos de verdad, esto deja de ser una formalidad: *el verde que
+vale es el del árbol que se publica.*
+
+## 2026-12-30 · La regla que se sostenía a mano se sostuvo mal, y lo probó la compuerta
+
+El `.gitattributes` traía escrita, desde la fusión, esta regla: **«todo archivo que
+alguna compuerta hashee se declara acá»**, con la aclaración de que no había compuerta
+que lo verificara y que por ahora se sostenía a mano.
+
+Se sostuvo mal, y en el peor momento: horas después, escribiendo el manifiesto de la
+serie del TP, declaré el sha256 de doce `.pdbqt` y no declaré ninguno `-text`. El
+defecto no lo encontré leyendo: lo encontró `c9-text.mjs` la primera vez que corrió,
+nombrando los doce.
+
+Y era peor de lo que parecía. Los doce estaban **con CRLF en el árbol y con LF en git**,
+así que los hashes que yo había calculado eran de una copia que no tiene nadie más: ni
+quien clone, ni Pages, que sirve los bytes de git. La compuerta habría fallado en la
+máquina de cualquier otro, por el clon y no por el dato, que es exactamente la forma de
+falla que enseña a ignorar una compuerta.
+
+La corrección no tocó un solo archivo de contenido: se restauró el árbol a los bytes de
+`HEAD` y se rehicieron los hashes sobre ésos.
+
+Dos lecciones, y la segunda es la que importa:
+
+1. *Una regla escrita en un comentario no es una regla.* Mientras «se sostiene a mano»
+   quiere decir «no se verifica», y acá duró menos de un día.
+2. *El hash de un archivo de texto no identifica el archivo: identifica el archivo más
+   una convención de fin de línea.* Un sha256 que no dice sobre qué bytes se calculó es
+   una cifra con la misma forma que una verificación y ninguna de sus propiedades.
+
+## 2026-12-30 · No se pide la recolección, y por qué eso se escribe
+
+Después de verificar que dos commits huérfanos y once blobs seguían bajándose por su
+SHA, el jefe de trabajos prácticos decidió **no pedirle la recolección a GitHub**: los
+resultados de esa campaña dieron negativos y el trámite no se justifica. El repositorio
+queda público.
+
+Queda anotado por tres razones, y la tercera es la que importa.
+
+La primera, porque **es una decisión y no un olvido**. Dentro de seis meses, alguien que
+encuentre esos objetos sueltos va a querer saber si nadie se dio cuenta o si alguien
+miró y resolvió. Un pendiente que desaparece de una lista sin explicación se lee como lo
+primero.
+
+La segunda, porque **cambia qué hay que suponer**. Esos datos se tratan como expuestos
+desde ahora, sin matices: no hay un trámite en curso que vaya a cambiarlo.
+
+La tercera: la decisión **vale para estos datos, no para el método**. Lo que la vuelve
+razonable es un hecho de esta campaña —dieron negativos—, no una regla sobre qué puede
+vivir en un repositorio público. La próxima campaña puede no dar negativa, y para
+entonces la única diferencia entre que esto vuelva a pasar o no son el `.gitignore` y la
+compuerta que falla si `git ls-files` lista uno de esos patrones. Un juicio sobre el
+valor del dato no es un control; el control es lo que falla solo.
+
+## 2026-12-30 · Un hook no es una compuerta, y conviene no confundirlos
+
+Quedaba declarado como pendiente «un hook `pre-commit` que impida publicar sin sellar».
+Está escrito, y en el camino cambió de forma dos veces.
+
+**Pasó a ser `pre-push`, no `pre-commit`.** Lo que publica no es commitear: es empujar a
+`main`, que es la rama que sirve Pages. Un `pre-commit` que mirara el sello se quejaría
+en cada commit de trabajo, que es justo el modo en que un aviso deja de leerse. El
+`pre-commit` quedó, pero para lo otro: que no se cuele un insumo privado al índice.
+
+**Y hay que decir lo que no es.** Un hook vive en `.git/hooks` o en `core.hooksPath`:
+**no viaja con el clon** —hay que activarlo a mano— y `--no-verify` lo saltea sin
+preguntar. O sea que no cumple la condición que este proyecto le pide a una compuerta:
+fallar sola, en cualquier clon, sin que nadie se acuerde de encenderla. Las compuertas
+siguen siendo `c9-sello.mjs` y `09-publicable.mjs`.
+
+Entonces, ¿para qué sirve? Para el momento. La compuerta avisa cuando alguien la corre;
+el hook avisa **antes de que el daño sea caro**. Entre sacar un archivo del índice y
+reescribir la historia de tres ramas publicadas hay exactamente ese hook de distancia,
+y el 2026-12-30 ya sabemos cuánto cuesta el segundo camino.
+
+Se estrenó encontrando algo real: el primer push simulado a `main` abortó porque el
+documento de estado declaraba `b00677b` y `alfa/datos/serie-tp.json` había cambiado
+después. Nadie lo había notado. Es el tercer defecto del día que encuentra una
+verificación recién escrita en su primera corrida, y empieza a parecer un patrón más
+que una casualidad: *lo que no se verifica no está mal a veces, está mal casi siempre.*
