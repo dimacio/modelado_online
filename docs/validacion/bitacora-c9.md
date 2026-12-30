@@ -24,3 +24,17 @@
   el test de navegador `c9-visor-navegador.py` (geckodriver), y C9.5
   (tiempo/memoria, máquina de referencia). Nada de eso se hizo todavía;
   nada de lo medido acá se da por terminado hasta esas corridas.
+
+- **2026-12-30 (tarde)** — Verificaciones previas, corridas de verdad:
+  * **Test diferencial** (`09-diferencial.py` + `c9-clusters.mjs`/`c9-clusters-runner.mjs`):
+    clusters, cluster elegido y RMSD de referencia del port Python y del algoritmo JS
+    de la app son IDÉNTICOS sobre el corpus fixture (4/4 archivos). Es la pre-validación
+    de C9.2; no reemplaza a C9.2 real (1553 .dlg + navegador).
+  * **Stress del exportador** con un corpus SINTÉTICO de 1553 `.dlg` (conteo igual al de
+    la campaña, contenidos de fixture, NO datos reales): 1553/1553 leídos, **9,23 s** de
+    reloj y **28,4 MB** de RSS máximo (WSL, python3). Medición del exportador; C9.5
+    (navegador) sigue pendiente.
+  * **Chequeo estático** (`09-estatico.mjs`) de beta/index.html: 19/19 OK — pestaña,
+    IDs, motor de contactos de C8 y ganchos de C7 intactos.
+  * Escritos y PENDIENTES de corrida (requieren geckodriver + datos reales en neocortex):
+    `c9-visor-navegador.py` (C9.4 en navegador), `c9-rendimiento.py` (C9.5).
