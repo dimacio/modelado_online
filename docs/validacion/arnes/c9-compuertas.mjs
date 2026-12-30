@@ -73,7 +73,10 @@ for (const f of [REGISTRO, BITACORA]) {
 // ── G7 · no generalizar de lo que viste a lo que no viste ──
 console.log('\n═══ G7 · no generalizar ═══');
 {
-  const t = readFileSync(ESTADO, 'utf8');
+  // Se lint-ea el documento SIN lo que está entre backticks: citar una forma prohibida para
+  // documentar que está prohibida no es usarla. Es un agujero a propósito y angosto —quien
+  // quiera evadir el lint tiene que poner su generalización entre backticks, que se ve.
+  const t = readFileSync(ESTADO, 'utf8').replace(/`[^`\n]*`/g, '`…`');
   // Toda proporción tiene que venir con su denominador explícito. Se buscan las formas que
   // generalizan sin decir sobre cuántos: «la mayoría», «todos los ligandos», «en general»,
   // «siempre que», «suele». No es un detector de verdad: es un detector de forma.

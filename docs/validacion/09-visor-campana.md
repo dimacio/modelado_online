@@ -183,17 +183,23 @@ con la campaña más grande que se le dé. Se informa la máquina y el navegador
 
 ## 7. Resultados
 
-Corrido el 30 de diciembre de 2026, commit `f9db21e`, Node v24.11.1, sobre el material de
-la sección 3. Datos crudos en `datos/c9-salida-exportador.txt`,
-`datos/c9-salida-regresion.txt` y `datos/c9-reglas-visor-salida.txt`.
+Corrido el 30 de diciembre de 2026, Node v24.11.1, sobre el material de la sección 3. Los
+números de esta tabla son los de la **última** corrida de cada paso, ya con el esquema 2
+del JSON (todo valor con su expresión y su origen); el historial completo de corridas, las
+que fallaron incluidas, está en
+[`09-visor-campana-registro.md`](09-visor-campana-registro.md). Datos crudos en
+`datos/c9-salida-exportador.txt`, `datos/c9-salida-regresion.txt`,
+`datos/c9-reglas-visor-salida.txt`, `datos/c9-salida-insumos-acepta.txt` y
+`datos/c9-salida-compuertas.txt`.
 
 | Paso | Criterio | Resultado |
 |---|---|---|
 | C9.1 | 100 % de los `.dlg` leídos, poses = `Number of runs` | **195/195 archivos, 0 fallas, 0 descuadres → ACEPTA** (sobre lo accesible) |
 | C9.2 | igualdad con la pestaña Complejo en clusters, contactos y RMSD | **100/100 archivos, sin una sola diferencia → ACEPTA** |
 | C9.3 | ruta + SHA-256 por fila, visibles en pantalla | **ACEPTA**, con una salvedad (abajo) |
-| C9.4 | controles presentes y nombrados por lo que son | **17/17 reglas → ACEPTA** los puntos 1 a 3; el punto 4 **no respaldado** |
+| C9.4 | controles presentes y nombrados por lo que son | **33/33 reglas → ACEPTA** los puntos 1 a 3; el punto 4 **no respaldado** |
 | C9.5 | tamaño, tiempo de carga y heap, sin colgarse | **medido**, sin umbral de aprobación salvo no colgarse: no se colgó |
+| P.D. 2 | las diez compuertas, una por una | **22 de 22 verificaciones → ACEPTA** (sección 9) |
 
 **C9.1.** 195 archivos en total: los 100 `.dlg` de `ciega_7lbr_dlg/` (11 800 poses) y los 95
 `.dlg.gz` de `ciega_7lbr_n1000_dlg/` (95 000 poses, 1000 corridas cada uno). **106 800 poses,
@@ -255,16 +261,24 @@ Chromium 156 (el panel del escritorio), página servida en local con `alfa/servi
 
 | | |
 |---|---|
-| JSON de la campaña de ejemplo (100 `.dlg`) | 1,48 MB crudo · **100 KB comprimido** |
-| Exportación de esos 100 `.dlg`, con huella de contactos | 11,4 s |
+| JSON de la campaña de ejemplo (100 `.dlg`), esquema 1 | 1,48 MB crudo · 100 KB comprimido |
+| El mismo JSON, **esquema 2** (cada valor con su expresión y su origen) | **4,44 MB crudo · 354 KB comprimido** |
+| Exportación de esos 100 `.dlg`, con huella de contactos | 11,4 s (esquema 1) · 4,4 a 12,8 s (esquema 2) |
 | Exportación de los 95 `.dlg.gz` de 1000 corridas, sin huella | 19,7 s |
-| Del clic a la tabla dibujada: bajar, parsear y dibujar | **46 y 61 ms** en dos corridas |
-| Heap de JavaScript antes / después | 20 MB / 26 MB (33 MB en la segunda corrida, antes de que el recolector pase) |
-| Lo dibujado | 100 filas de ranking · 57 residuos de huella |
+| Del clic a la tabla dibujada: bajar, parsear y dibujar | esquema 1: 46 y 61 ms · **esquema 2: 53, 95 y 111 ms** en tres corridas |
+| Heap de JavaScript | esquema 1: 20 MB antes, 26 a 33 MB después · esquema 2: **31 a 57 MB** según cuándo pase el recolector |
+| Lo dibujado | 100 filas de ranking · 57 residuos de huella · **501 valores con su expresión y su archivo al alcance del mouse** |
 
-Extrapolando el tamaño a los 1553 `.dlg` de la campaña entera dan unos **23 MB crudos y
-1,5 MB comprimidos**, que es publicable. Es una extrapolación lineal, no una medición: la
-campaña entera no se exportó.
+El esquema 2 costó **tres veces el tamaño crudo** y algo más del doble del tiempo de
+dibujado. Lo que compró es la compuerta 2: ningún número llega a la pantalla sin su
+expresión y su origen, y el panel no se dibuja si falta cualquiera de los dos. La decisión
+de pagarlo está anotada en la bitácora.
+
+Extrapolando el tamaño a los 1553 `.dlg` de la campaña entera dan unos **69 MB crudos y
+5,5 MB comprimidos**. Con el esquema 1 eran 23 MB y 1,5 MB. Es una extrapolación lineal, no
+una medición: la campaña entera no se exportó. **5,5 MB comprimidos ya no es un archivo
+solo**: a esa escala hay que partir la campaña por blanco o por caja, y eso **no está hecho
+ni probado** — queda declarado como no respaldado, no como resuelto.
 
 ## 7 bis. Lo que aparecería y lo que encontró el arnés
 
@@ -295,7 +309,8 @@ corridas normales. Corregido, y la prueba que lo detectó quedó en el arnés.
 node docs/validacion/arnes/c9-exportar-campana.mjs alfa/index.html \
      <carpeta con los .dlg> alfa/datos/campana-ciega7lbr.json \
      --receptor <receptor.pdbqt> \
-     --etiquetas docs/validacion/datos/c9-etiquetas-ciega7lbr.json
+     --etiquetas docs/validacion/datos/c9-etiquetas-ciega7lbr.json \
+     --umbrales  docs/validacion/datos/c9-umbrales.json
 
 # C9.2 — no regresión: el JSON contra la rutina de la propia pestaña Complejo
 node docs/validacion/arnes/c9-regresion-visor.mjs alfa/index.html \
@@ -307,8 +322,62 @@ node docs/validacion/arnes/c9-reglas-visor.mjs alfa/index.html
 # C9.5 — el visor en un navegador real
 python3 alfa/servidor.py 8766     # y abrir http://localhost:8766/index.html
 #   pestaña «Campaña» → «Cargar la campaña de ejemplo»; el estado informa el tiempo y el heap
+
+# Las diez compuertas de la P.D. 2, de una vez (sale con código ≠ 0 si alguna RECHAZA)
+node docs/validacion/arnes/c9-compuertas.mjs
+
+# Antes de publicar: sellar la pantalla con el commit del código
+node docs/validacion/arnes/c9-sellar.mjs
 ```
+
+La salida de `c9-compuertas.mjs` que vale es la del repositorio limpio, porque la compuerta 1
+se apoya en eso. Verificado clonando de verdad el repositorio en otra carpeta:
+[`datos/c9-salida-insumos-clon.txt`](datos/c9-salida-insumos-clon.txt).
 
 El exportador y los dos arneses **no tienen copia del lector**: lo extraen de
 `alfa/index.html` en el momento de correr. Si alguien toca el lector y el JSON deja de
 coincidir, C9.2 falla; si alguien toca las reglas de pantalla, falla el arnés de reglas.
+
+## 9. Las diez compuertas de la P.D. 2, una por una
+
+La consigna fue: cada punto de trazabilidad se implementa como algo que **falla solo** —un
+test en rojo, una verificación que aborta, un campo que la interfaz no puede dejar vacío—, y
+el punto que no se pueda escribir así tiene que decir por qué. Las diez corren de una vez con
+`node docs/validacion/arnes/c9-compuertas.mjs`: **22 de 22 verificaciones → ACEPTA**, salida
+cruda en [`datos/c9-salida-compuertas.txt`](datos/c9-salida-compuertas.txt).
+
+Cada fila dice cuál es la compuerta, dónde está, y **cómo se comprobó que falla sola** —
+porque una compuerta que nunca se vio fallar es un comentario.
+
+| # | El punto | La compuerta | Dónde está | Probado que falla |
+|---|---|---|---|---|
+| **1** | Los insumos se commitean junto al análisis | Parte del repositorio limpio, verifica el SHA-256 de cada insumo, **vuelve a exportar** los 7 `.dlg` y **regenera los 32 números** de las 8 afirmaciones publicadas, y encima les corre la no regresión | [`arnes/c9-insumos.mjs`](arnes/c9-insumos.mjs) + manifiesto [`datos/c9-insumos.json`](datos/c9-insumos.json) + los insumos en [`datos/dlg/`](datos/dlg/) (3,0 MB) | **Sí.** Sacando `comp05.dlg`: RECHAZA, 7 problemas, «falta el insumo …». Con un byte de más en `comp10.dlg`: RECHAZA diciendo qué hash esperaba. Log en [`datos/c9-salida-insumos-acepta.txt`](datos/c9-salida-insumos-acepta.txt) |
+| **2** | Cada número lleva su expresión, no sólo su archivo | `num()` **sólo acepta** `{v, expr, de}`; si falta cualquiera de los tres tira `ValorSinRespaldo`, `panel()` lo agarra y **el panel no se dibuja**, con el aviso de qué falta. Del otro lado, `val()` en el exportador **aborta** antes de escribir un valor sin expresión | `alfa/index.html` (`num`, `propio`, `panel`, `ValorSinRespaldo`) y [`arnes/c9-exportar-campana.mjs`](arnes/c9-exportar-campana.mjs) (`val`) | **Sí.** Cuatro pruebas P2 en [`arnes/c9-reglas-visor.mjs`](arnes/c9-reglas-visor.mjs): sin expresión, sin origen, número pelado y contacto sin expresión → el panel queda sin dibujar y nombra qué falta. Y `vv()` en [`arnes/c9-regresion-visor.mjs`](arnes/c9-regresion-visor.mjs) RECHAZA el JSON entero si un valor no viene completo |
+| **3** | El documento lleva su commit; la pantalla, el del código que la generó | `c9-sellar.mjs` escribe `alfa/version.json` con el commit y el SHA-256 de cada archivo que describe; el encabezado lo muestra. `c9-sello.mjs` falla si el sello quedó viejo, si alguien lo editó a mano, si se selló con el árbol sucio, o si el documento de estado habla de un commit en el que `alfa/` era otro | [`arnes/c9-sellar.mjs`](arnes/c9-sellar.mjs) + [`arnes/c9-sello.mjs`](arnes/c9-sello.mjs) + la línea «Escrito sobre el commit» del encabezado de este documento | **Sí, en parte.** Falló mientras se construía, cuando el documento todavía no declaraba su commit, y lo dijo nombrándolo. Verificado en el navegador: el encabezado muestra `60facae`. **Lo que NO está:** nadie impide publicar sin sellar; lo único que pasa es que la pantalla dice «sin sello» en rojo. Un `pre-commit` lo cerraría y no está puesto |
+| **4** | Tres modos, tres archivos: anotar, reescribir, agregar con fecha | Los tres existen y cada uno declara cuál es. La compuerta recorre **el diff de cada commit** de los dos de modo «agregar» y falla nombrando al culpable si alguno les borró una línea | [`09-visor-campana-registro.md`](09-visor-campana-registro.md) (anotar), este documento (estado), [`09-visor-campana-bitacora.md`](09-visor-campana-bitacora.md) (agregar con fecha); el chequeo, en `c9-compuertas.mjs` G4 | **No directamente.** Nunca se vio fallar porque nunca se borró una línea. Está probado que **lee** la historia (nombra las dos historias completas), no que detecte un borrado |
+| **5** | Todo informe declara su horizonte: desde qué commit y cuántos archivos vio | El JSON trae `horizonte` y el exportador **aborta** si no lo puede armar; el visor exige `d.horizonte` y muestra «N de M archivos leídos» en el estado y en la cabecera del ranking; el arnés de regresión lo imprime antes de cualquier veredicto | `alfa/index.html` (`usarCampana`, `pintarProcedencia`, `pintarRankingCampana`) y los tres arneses | **Sí.** Dos pruebas P5 verifican que el «N de M» aparece **con 0 fallas**, que es el caso en el que es tentador callarlo |
+| **6** | Un hueco informado vale; uno rellenado invalida la corrida | El `.dlg` ilegible se guarda con `leido:false` y su motivo, **sin un solo número**; `val()` aborta si se intenta escribir un valor vacío o no finito; la fila sale marcada `NO LEÍDO` con `colspan`, cuenta en el denominador, y el arnés de regresión no la compara: la nombra | `alfa/index.html` (`pintarRankingCampana`, `csvRankingCampana`) y los tres arneses | **Sí.** Siete pruebas P6: la fila aparece marcada, dice por qué, dice «no se le asigna ningún valor», cuenta en el denominador, la procedencia la nombra una por una, y el CSV la lleva sin ceros ni NaN |
+| **7** | No generalizar de lo que viste a lo que no viste | Lint sobre este documento: prohíbe `en general`, `la mayoría`, `suele`, `por lo general`, `cualquier campaña`, `todas las campañas`, y exige que toda proporción «N de M» traiga su M **en números**, descontando fechas y referencias estructurales | `c9-compuertas.mjs` G7 | **Sí.** Agregando a propósito la frase `En general, la mayoría de los ligandos se ordenan por tamaño, y en 7 de las corridas el criterio elige otro cluster`: RECHAZA nombrando la línea, las dos formas y la proporción sin denominador |
+| **8** | Fallar ruidoso, y verificar identidad en vez de existencia | El exportador lee `Ligand file:` y `Receptor name:` **de adentro** y aborta si no coinciden con el nombre del archivo o con lo que la regla de etiquetas exige; si el receptor del `--receptor` no es el declarado, aborta salvo que se le pase `--receptor-distinto "<motivo>"`, que queda escrito en el JSON **y se muestra en pantalla**. Al abortar no escribe archivo | [`arnes/c9-exportar-campana.mjs`](arnes/c9-exportar-campana.mjs) (`abortar`) | **Sí.** G8 toma un `.dlg` real y le cambia **sólo el nombre**: el exportador aborta con «comp99.dlg dice adentro que es el ligando comp02» y no deja archivo. Verificar existencia no habría visto nada: el archivo existe y se lee perfecto. Y pasó de verdad: abortó con el receptor de la caja ciega (ver bitácora) |
+| **9** | Todo umbral con pre-declaración fechada: número, fecha y de dónde salió | [`datos/c9-umbrales.json`](datos/c9-umbrales.json) declara los seis con valor, clase, fecha, origen y dónde viven. El exportador **aborta** si el valor que tiene el lector no coincide. G9 va más lejos: lee el valor que hoy tiene el código y falla si difiere del pre-declarado | `datos/c9-umbrales.json`, el exportador, y `c9-compuertas.mjs` G9 | **Sí, del lado del exportador** (abortó en pruebas de construcción). **No se probó a mano** el caso de cambiar `RMSTOL` en el código para ver fallar a G9; la comparación está escrita y los seis coinciden |
+| **9 bis** | Umbral *elegido* vs. umbral *medido* (apunte sobre el punto 9) | Un umbral medido no se puede pre-declarar sin mentir, así que la compuerta le exige otra cosa: `medido_el`, `medido_sobre` y `nunca_ajustado_desde`, y falla si un umbral de clase `medido` no los trae | `c9-compuertas.mjs` G9 | **No.** Hoy **los seis umbrales de C9 son elegidos** y ninguno es medido, así que esa rama del chequeo **nunca se ejecutó sobre un caso real**. Está escrita y declarada como no ejercitada |
+| **10** | Se valida el contenido, no el metadato | Las reglas de etiquetas matchean por el **ligando declarado adentro** (regex sobre `Ligand file:`), no por nombre de archivo ni carpeta, y además exigen el receptor declarado adentro. G10 falla si aparece una regla que matchee por archivo o que no exija receptor. Y el veredicto «otro bolsillo» se calcula **sobre los contactos**, no sobre la etiqueta `nula` | [`datos/c9-etiquetas-ciega7lbr.json`](datos/c9-etiquetas-ciega7lbr.json), `alfa/index.html` (`pintarCajasCampana`) y `c9-compuertas.mjs` G10 | **Sí, y encontró un bug real.** La prueba R2b del arnés de reglas detectó que el veredicto miraba los contactos de todo el grupo de caja y no los de las corridas rotuladas `nula`: habría declarado el control cumplido con la evidencia del experimento. Corregido; la prueba quedó |
+
+### Lo que ninguna de estas compuertas puede ver
+
+Hay que decirlo porque si no la tabla se lee como si cubriera todo:
+
+- **El lint del punto 7 es de forma, no de verdad.** Puede dejar pasar una afirmación
+  verdadera sobre 100 corridas escrita de modo que se lea como si valiera para la campaña de
+  1553. Eso lo tiene que leer una persona. El propio arnés lo imprime cada vez que corre.
+- **La compuerta 3 avisa pero no impide.** Se puede publicar sin sellar; la pantalla dirá
+  «sin sello» en rojo, y nada más. Un hook de `pre-commit` lo cerraría.
+- **La compuerta 1 cubre lo que el documento afirma archivo por archivo, no los agregados.**
+  195/195, las 106 800 poses, ρ = −0,50, 16 de 100 y 7 de 100 **no se regeneran** desde el
+  repositorio: dependen de los 195 archivos del Drive. Están declarados como no regenerables
+  en el manifiesto, con el insumo externo de cada uno, y el arnés falla si alguno se publica
+  sin nombrarlo. Pero declarados no es lo mismo que verificados por un tercero.
+- **La rama «medido» del punto 9 nunca se ejecutó**, porque en C9 no hay ningún umbral
+  medido. Está escrita y sin estrenar.
+- **Nada de esto verifica el dato de origen.** Si un `.dlg` de AutoDock está mal, todas las
+  compuertas lo propagan intacto y con trazabilidad perfecta hasta la pantalla.

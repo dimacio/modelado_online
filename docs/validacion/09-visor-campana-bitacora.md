@@ -184,3 +184,15 @@ código no vi nada.
 **Lo que NO voy a afirmar después como si lo tuviéramos:** que los dos diseños se parezcan
 es evidencia de convergencia independiente, y que se diferencien es evidencia de capacidad
 independiente. Ninguna de las dos cosas se sostiene con este sesgo encima.
+
+## 2026-12-30 · El lint del punto 7 se marcó a sí mismo
+
+Al escribir la tabla de las diez compuertas, el lint del punto 7 RECHAZÓ el documento: la
+fila que documenta qué formas están prohibidas **usa** esas formas para nombrarlas. Es el
+falso positivo clásico del lint que se mira al espejo.
+
+La salida fue angosta a propósito: el lint ignora lo que está entre backticks, así que citar
+una forma prohibida no cuenta como usarla. Es un agujero, y queda dicho que lo es: quien
+quiera evadir el lint tiene que escribir su generalización entre backticks, que se ve al
+leer el diff. La alternativa —una marca de excepción por línea— era peor, porque se puede
+poner sin que nadie la note.
