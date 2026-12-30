@@ -124,9 +124,58 @@ ok('sin control: energía oculta', !elems.get('campElegida').innerHTML.includes(
    elems.get('campElegida').innerHTML.slice(0, 100));
 ok('sin control: aviso C9.4', elems.get('campElegida').innerHTML.includes('C9.4'),
    elems.get('campElegida').innerHTML.slice(0, 100));
-campPintarMapa(camp.datos.ligandos[0]).then(() => {
+await campPintarMapa(camp.datos.ligandos[0]);
+{
   const mapa = elems.get('campMapa').innerHTML;
   ok('mapa pintado o aviso honesto', mapa.includes('no toca') || mapa.includes('residuo'), mapa.slice(0, 80));
-  console.log(fallos ? 'LOGICA FALLA' : 'LOGICA OK');
-  process.exit(fallos ? 1 : 0);
-});
+}
+
+// ── el JSON al que le falta un campo: el hueco se nombra, no tira la vista abajo ──
+// Este es el caso real que dejaba los dos paneles vacíos. El `campana.json` que sale
+// de `scripts/ranking_a_campana.py` escribe `mejor_dg` por cluster pero NO `media_dg`,
+// y tampoco trae `n_pesados`. El panel hacía `c.media_dg.toFixed(2)` y lanzaba
+// TypeError: el `catch` de campPintar escribía el motivo y los dos paneles quedaban
+// sin dibujar. Lo que falta es un dato; lo que estaba mal es que el panel se cayera
+// entero en vez de decir cuál. Las dos cosas tienen que verse acá.
+await campCargarJSON('datos-campana/campana-dev.json');
+const sinMedia = JSON.parse(JSON.stringify(camp.datos));
+for (const l of sinMedia.ligandos) for (const c of l.clusters) delete c.media_dg;
+for (const l of sinMedia.ligandos) delete l.n_pesados;
+camp.datos = sinMedia; camp.actual = 0;
+campPintar();
+{
+  const cl = String(elems.get('campClusters').innerHTML || '');
+  const ta = String(elems.get('campTamano').innerHTML || '');
+  const el = String(elems.get('campElegida').innerHTML || '');
+  ok('sin media_dg: el panel de clusters igual se dibuja',
+     cl.includes('<table') && /cluster/i.test(cl), cl.slice(0, 140));
+  ok('sin media_dg: nombra el campo que falta',
+     /media_dg/.test(cl), cl.slice(0, 220));
+  ok('sin media_dg: NO inventa un número en su lugar',
+     !/ΔG medio<\/th>[\s\S]*?<td>0\.00<\/td>/.test(cl) && !/NaN/.test(cl), cl.slice(0, 220));
+  ok('sin media_dg: los ΔG que sí están se muestran',
+     /-?\d+\.\d\d/.test(cl), cl.slice(0, 140));
+  ok('sin n_pesados: el panel de tamaño dice qué falta, no queda vacío',
+     /pesados/i.test(ta) && !/^\s*<h4[^>]*>[^<]*<\/h4>\s*$/.test(ta), ta.slice(0, 220));
+  ok('los otros paneles se dibujan igual (compuerta: un hueco no tira la vista abajo)',
+     el.includes('ΔG elegido') || el.includes('C9.4'), el.slice(0, 140));
+}
+
+// ── el panel de clusters nombra lo que no puede mostrar, a la vista ──
+// No hay segunda fuente para la lista de corridas por cluster. La decisión fue nombrar
+// lo ausente y señalar dónde sí existe, no dejar el panel vacío ni estimarlo.
+{
+  await campCargarJSON('datos-campana/campana-dev.json');
+  const d = JSON.parse(JSON.stringify(camp.datos));
+  for (const l of d.ligandos) for (const c of l.clusters) delete c.runs;
+  camp.datos = d; camp.actual = 0; campPintar();
+  const cl = String(elems.get('campClusters').innerHTML || '');
+  ok('sin lista de corridas: lo dice a la vista, no sólo en un title',
+     /no está en este archivo/.test(cl), cl.slice(-320));
+  ok('sin lista de corridas: dice que no hay segunda fuente y dónde sí está',
+     /ranking\.csv/.test(cl) && /RMSD TABLE/.test(cl) && cl.includes(d.ligandos[0].archivo),
+     cl.slice(-320));
+}
+
+console.log(fallos ? 'LOGICA FALLA' : 'LOGICA OK');
+process.exit(fallos ? 1 : 0);

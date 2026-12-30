@@ -2565,6 +2565,19 @@ const campNum = (v) => {
   return `<span class="campNum" title="${tit.replace(/"/g, '&quot;')}">${(+v.numero).toFixed(2)}</span>` +
          `<span class="campExpr">${v.expresion}</span>`;
 };
+// ── una cifra que puede no estar ──
+// El `campana.json` que sale de `scripts/ranking_a_campana.py` escribe `mejor_dg` por
+// cluster pero no `media_dg`, y no trae `n_pesados`. Antes el panel hacía
+// `c.media_dg.toFixed(2)` y lanzaba TypeError: el catch de campPintar escribía el motivo
+// y los CINCO paneles quedaban sin dibujar por un campo que le faltaba a uno.
+// Acá el hueco se nombra en su celda y el resto del panel se dibuja igual (compuerta 6:
+// un hueco informado vale, un hueco rellenado invalida la corrida). Nunca cero, nunca NaN.
+const campCifra = (x, dec, campo) => {
+  if (x === null || x === undefined || !Number.isFinite(+x)) {
+    return `<span class="campAviso" title="este archivo no trae «${campo}»: el exportador que lo escribió no lo calcula. No se rellena con cero ni con el vecino.">falta ${campo}</span>`;
+  }
+  return (+x).toFixed(dec);
+};
 const campValor = (lig, nombre) => (lig.valores || []).find((v) => v.nombre === nombre) || null;
 const campNulo = (lig) => {
   const mismo = (camp.datos.ligandos || []).filter((x) => x.nombre === lig.nombre && x.condicion !== lig.condicion);
@@ -2573,16 +2586,27 @@ const campNulo = (lig) => {
       || mismo[0] || null;
 };
 const campRho = () => {
-  const pares = (camp.datos.ligandos || []).map((l) => {
+  // El horizonte del ρ se cuenta y se declara (compuerta 5 y 7): un ligando sin
+  // `n_pesados` NO entra al cálculo, y tampoco desaparece del panel: se lo nombra.
+  // No generalizar de lo que se vio a lo que no se vio: con 3 de 93 ligandos
+  // medidos, el ρ es de esos 3 y el panel lo dice con todas las letras.
+  const todos = (camp.datos.ligandos || []);
+  const conPose = todos.filter((l) => campValor(l, 'dg_elegido'));
+  const sinPesados = conPose.filter((l) => !Number.isFinite(+l.n_pesados)).map((l) => l.nombre);
+  const pares = conPose.map((l) => {
     const v = campValor(l, 'dg_elegido');
-    return (v && l.n_pesados) ? [v.numero, l.n_pesados, l.nombre] : null;
+    return Number.isFinite(+l.n_pesados) ? [v.numero, +l.n_pesados, l.nombre] : null;
   }).filter(Boolean);
-  if (pares.length < 2) return null;
+  if (pares.length < 2) {
+    return { rho: null, n: pares.length, pares, degenerado: false,
+             insuficiente: true, conPose: conPose.length, total: todos.length, sinPesados };
+  }
   const n = pares.length, mx = pares.reduce((s, p) => s + p[0], 0) / n, my = pares.reduce((s, p) => s + p[1], 0) / n;
   let num = 0, dx = 0, dy = 0;
   for (const [x, y] of pares) { num += (x - mx) * (y - my); dx += (x - mx) ** 2; dy += (y - my) ** 2; }
-  if (dx === 0 || dy === 0) return { rho: null, n, pares, degenerado: true };
-  return { rho: num / Math.sqrt(dx * dy), n, pares, degenerado: false };
+  const horizonte = { conPose: conPose.length, total: todos.length, sinPesados };
+  if (dx === 0 || dy === 0) return { rho: null, n, pares, degenerado: true, ...horizonte };
+  return { rho: num / Math.sqrt(dx * dy), n, pares, degenerado: false, ...horizonte };
 };
 async function campReceptor(nombre) {
   const clave = (nombre || '').replace(/^.*[\\/]/, '').replace(/\.(pdbqt|pdb)$/i, '').toLowerCase();
@@ -2653,21 +2677,55 @@ function campPintarCrudo() {
     const tit = `cluster ${c.rank} · corridas ${corridas} · ${lig.archivo}`;
     html += `<tr class="${esElegido ? 'elegida' : ''}" title="${tit}">
       <td class="l">${c.rank}${bajo ? ' <span title="bajo el umbral de población">⚠</span>' : ''}${esElegido ? ' ✓' : ''}</td>
-      <td>${c.n}</td><td>${pct.toFixed(0)}</td><td>${c.mejor_dg.toFixed(2)}</td><td>${c.media_dg.toFixed(2)}</td></tr>`;
+      <td>${campCifra(c.n, 0, 'n')}</td><td>${campCifra(pct, 0, 'n')}</td><td>${campCifra(c.mejor_dg, 2, 'mejor_dg')}</td><td>${campCifra(c.media_dg, 2, 'media_dg')}</td></tr>`;
   }
   html += '</table><p class="campExpr">reagrupado a ' + camp.datos.meta.umbrales.cluster_rmsd
         + ' Å; umbral de población ' + Math.round(100 * umbral) + ' % (pre-declarado, ver umbrales-c9.json).</p>';
+  // Lo que este panel NO puede mostrar, dicho a la vista y no escondido en un title.
+  // El diseño lo decidió así: para los rangos de cluster ≥ 2 y la lista de corridas de
+  // cada uno no hay segunda fuente --el `ranking.csv` no los trae--, así que el panel
+  // nombra lo ausente y señala dónde sí existe, en vez de quedarse vacío o estimarlo.
+  const conRuns = lig.clusters.filter((c) => Array.isArray(c.runs)).length;
+  if (conRuns < lig.clusters.length) {
+    html += '<p class="campAviso">Qué corrida cayó en cada cluster: no está en este archivo '
+         + '(' + conRuns + ' de ' + lig.clusters.length + ' clusters la traen). No hay segunda '
+         + 'fuente de donde sacarlo: el <code>ranking.csv</code> no lo trae. Está en el '
+         + '<code>.dlg</code> del que salió esta corrida (<code>' + lig.archivo + '</code>), '
+         + 'en su RMSD TABLE, y se ve abriéndolo en la pestaña Complejo.</p>';
+  }
   $('campClusters').innerHTML = '<h4>Clusters de la corrida</h4>' + html;
   const rho = campRho();
-  html = rho
-    ? (rho.degenerado
-        ? '<p class="campAviso">Sin varianza de tamaño en este conjunto: la correlación no existe con todos los ligandos del mismo tamaño.</p>'
-        : `<p class="campNum">ρ(ΔG elegido, átomos pesados) = ${rho.rho.toFixed(3)}</p>
-       <p class="campExpr">Pearson sobre los ${rho.n} ligandos con pose elegida de este JSON; negativo = el score premia a los grandes.</p>`)
-      + `<table class="campTabla"><tr><th class="l">ligando</th><th>ΔG</th><th>pesados</th></tr>`
-      + rho.pares.map((p) => `<tr><td class="l">${p[2]}</td><td>${p[0].toFixed(2)}</td><td>${p[1]}</td></tr>`).join('')
-      + '</table>'
-    : '<p class="campExpr">Hacen falta al menos dos ligandos con pose elegida.</p>';
+  // El panel declara SIEMPRE su horizonte: sobre cuántos ligandos se calculó el ρ y
+  // cuántos quedaron afuera por falta de `n_pesados`, con los nombres. Sin eso, un ρ
+  // de 3 ligandos se lee como si fuera el de la campaña (compuertas 5 y 7).
+  const faltan = (rho && rho.sinPesados) ? rho.sinPesados : [];
+  const horizonte = rho
+    ? `<p class="campExpr">Horizonte: ${rho.n} de ${rho.conPose} corridas con pose elegida `
+      + `(de ${rho.total} en este JSON) entran al cálculo.`
+      + (faltan.length
+          ? ` Quedan afuera ${faltan.length} por no traer <code>n_pesados</code>: `
+            + `${faltan.slice(0, 8).join(', ')}${faltan.length > 8 ? ', …' : ''}. `
+            + 'No se cuentan como cero ni se estiman: el conteo de átomos pesados sale del '
+            + 'pdbqt del ligando, y el exportador que escribió este archivo no lo puso.'
+          : '')
+      + '</p>'
+    : '';
+  if (!rho || rho.insuficiente) {
+    html = '<p class="campAviso">El ρ no se puede calcular con este archivo: hacen falta al menos '
+         + 'dos corridas con pose elegida <b>y</b> con <code>n_pesados</code>.</p>' + horizonte;
+  } else if (rho.degenerado) {
+    html = '<p class="campAviso">Sin varianza de tamaño en este conjunto: la correlación no existe '
+         + 'con todos los ligandos del mismo tamaño.</p>' + horizonte;
+  } else {
+    html = `<p class="campNum" title="ρ de Pearson entre el ΔG del cluster elegido y el número de átomos pesados, sobre ${rho.n} corridas de este JSON">`
+         + `ρ(ΔG elegido, átomos pesados) = ${rho.rho.toFixed(3)}</p>`
+         + '<p class="campExpr">Pearson sobre el ΔG del cluster elegido y los átomos pesados del '
+         + 'ligando; negativo = el score premia a los grandes.</p>'
+         + horizonte
+         + '<table class="campTabla"><tr><th class="l">ligando</th><th>ΔG</th><th>pesados</th></tr>'
+         + rho.pares.map((p) => `<tr><td class="l">${p[2]}</td><td>${campCifra(p[0], 2, 'dg_elegido')}</td><td>${campCifra(p[1], 0, 'n_pesados')}</td></tr>`).join('')
+         + '</table>';
+  }
   $('campTamano').innerHTML = '<h4>¿Cuánto del orden es tamaño?</h4>' + html;
   campPintarMapa(lig);
 }
@@ -2860,7 +2918,13 @@ $('campCSV').addEventListener('click', () => {
     ['rmsd_referencia', lig.rmsd_elegida ?? ''], ['n_pesados', lig.n_pesados ?? '']];
   const dgNulo = campNulo(lig);
   if (dgNulo) filas.push(['control_' + dgNulo.condicion, (campValor(dgNulo, 'dg_elegido') || {}).numero ?? '']);
-  for (const c of lig.clusters) filas.push(['cluster_' + c.rank, `${c.n} corridas; dG ${c.mejor_dg.toFixed(2)}; media ${c.media_dg.toFixed(2)}`]);
+  // en el CSV el hueco también se nombra: «falta media_dg», no una celda vacía
+  const cifraCSV = (x, dec, campo) => (x === null || x === undefined || !Number.isFinite(+x))
+    ? 'falta ' + campo : (+x).toFixed(dec);
+  for (const c of lig.clusters) {
+    filas.push(['cluster_' + c.rank, `${cifraCSV(c.n, 0, 'n')} corridas; `
+      + `dG ${cifraCSV(c.mejor_dg, 2, 'mejor_dg')}; media ${cifraCSV(c.media_dg, 2, 'media_dg')}`]);
+  }
   const csv = filas.map((f) => f.map((x) => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
