@@ -18,6 +18,49 @@
 
 Esto vive en **ChEtool alfa** (`alfa/`), el canal de pruebas, no en ChEtool (`app/`).
 
+## 0. Qué NO está en este repositorio, y por qué
+
+Este repositorio es **público**. Los `.dlg` de la campaña son corridas reales con sus ΔG,
+resultados todavía **sin publicar**. Hasta el 2026-12-30 este documento se apoyaba en siete
+`.dlg` commiteados en `docs/validacion/datos/dlg/` y en un `alfa/datos/campana-ciega7lbr.json`
+de 4,44 MB con las 100 corridas de la caja ciega enteras. **Los dos salieron, y salieron del
+historial**, no sólo del último commit (issue #5, acordado el 2026-12-30).
+
+Lo que queda acá es el **método**: los conversores, los arneses, el visor, los umbrales
+pre-declarados y el **sha256 de cada insumo**. Los insumos y los resultados viven del lado
+privado, en el Drive del proyecto.
+
+Eso cambia **cómo se cumple la compuerta 1**. Se cumple contra el repositorio privado: un
+número publicado tiene que ser regenerable por quien tiene acceso a los insumos, no por
+cualquiera. Y cambia el veredicto de los arneses que los necesitan, que ahora tienen **tres**
+y no dos:
+
+| código | veredicto | qué significa |
+|---|---|---|
+| 0 | ACEPTA | se regeneró cada número contra los insumos privados |
+| 1 | RECHAZA | falta un insumo, cambió, o el número no es el publicado |
+| 2 | **NO VERIFICABLE ACÁ** | no se pasó la carpeta de insumos; **no se verificó nada** |
+
+El tercero existe porque un arnés que dijera ACEPTA sin haber encontrado los insumos no sería
+una compuerta: sería un recordatorio. Desde un clon sin acceso, `c9-compuertas.mjs` termina
+con código 2 y dice **«ACEPTA LO VERIFICABLE»**, nombrando cuáles no pudo verificar.
+
+Cómo se corre con los insumos:
+
+```bash
+node docs/validacion/arnes/c9-insumos.mjs    --insumos "<carpeta privada>"
+node docs/validacion/arnes/c9-compuertas.mjs --insumos "<carpeta privada>"
+```
+
+Cada corrida en verde deja una línea fechada en
+[`datos/c9-verificacion-insumos.txt`](datos/c9-verificacion-insumos.txt), con el commit y la
+carpeta contra la que se verificó. Sin esa constancia, lo único que se sabe es que la
+compuerta existe, no que se haya corrido.
+
+Un sha256 sirve para saber que dos partes hablan del mismo archivo sin exponerlo. **No sirve
+para proteger un valor de pocas posibilidades**: el hash de un único ΔG se rompe probando los
+valores plausibles. Por eso el hash acompaña a la decisión de no publicar; no la reemplaza.
+
 ## 1. Qué se valida
 
 Que la pestaña Complejo puede mostrar **una campaña entera** —muchos ligandos, varias cajas,
@@ -204,8 +247,9 @@ que fallaron incluidas, está en
 **C9.1.** 195 archivos en total: los 100 `.dlg` de `ciega_7lbr_dlg/` (11 800 poses) y los 95
 `.dlg.gz` de `ciega_7lbr_n1000_dlg/` (95 000 poses, 1000 corridas cada uno). **106 800 poses,
 0 fallas de lectura y 0 archivos donde el total de poses no coincida con el `Number of runs:`
-que declara el propio `.dlg`.** El JSON de los 95 comprimidos pesa 12,65 MB y no se versiona;
-el de los 100 sí, en `alfa/datos/campana-ciega7lbr.json`.
+que declara el propio `.dlg`.** Ninguno de los dos se versiona: el de los 95 comprimidos pesa 12,65 MB, y el de los 100
+—`campana-ciega7lbr.json`, 4 443 808 bytes, sha256 `25859e0aa1e70bf4…`— salió del repositorio
+el 2026-12-30 por lo que dice la sección 0. Vive en el Drive, en `quimioteca/md_colab/`.
 
 **La campaña completa de 1553 `.dlg` no se corrió.** Está en neocortex y desde esta máquina
 no hay acceso. C9.1 queda aprobado **sobre el subconjunto accesible y nada más**; lo que dice
@@ -304,17 +348,23 @@ corridas normales. Corregido, y la prueba que lo detectó quedó en el arnés.
 
 ## 8. Cómo reproducirlo
 
+`$PRIV` es la carpeta privada con los insumos (sección 0) y `$FUERA` una carpeta **fuera del
+repositorio**: el JSON exportado trae los resultados y no se commitea.
+
 ```bash
+PRIV="<el Drive del proyecto>/quimioteca/md_colab"
+FUERA="$HOME/chetool-campana"
+
 # C9.1 — exportar la campaña (una vez por campaña)
 node docs/validacion/arnes/c9-exportar-campana.mjs alfa/index.html \
-     <carpeta con los .dlg> alfa/datos/campana-ciega7lbr.json \
+     "$PRIV/ciega_7lbr_dlg" "$FUERA/campana-ciega7lbr.json" \
      --receptor <receptor.pdbqt> \
      --etiquetas docs/validacion/datos/c9-etiquetas-ciega7lbr.json \
      --umbrales  docs/validacion/datos/c9-umbrales.json
 
 # C9.2 — no regresión: el JSON contra la rutina de la propia pestaña Complejo
 node docs/validacion/arnes/c9-regresion-visor.mjs alfa/index.html \
-     alfa/datos/campana-ciega7lbr.json <carpeta con los .dlg> --receptor <receptor.pdbqt>
+     "$FUERA/campana-ciega7lbr.json" "$PRIV/ciega_7lbr_dlg" --receptor <receptor.pdbqt>
 
 # C9.4 — las reglas de pantalla, con entradas sintéticas
 node docs/validacion/arnes/c9-reglas-visor.mjs alfa/index.html
@@ -351,7 +401,7 @@ porque una compuerta que nunca se vio fallar es un comentario.
 
 | # | El punto | La compuerta | Dónde está | Probado que falla |
 |---|---|---|---|---|
-| **1** | Los insumos se commitean junto al análisis | Parte del repositorio limpio, verifica el SHA-256 de cada insumo, **vuelve a exportar** los 7 `.dlg` y **regenera los 32 números** de las 8 afirmaciones publicadas, y encima les corre la no regresión | [`arnes/c9-insumos.mjs`](arnes/c9-insumos.mjs) + manifiesto [`datos/c9-insumos.json`](datos/c9-insumos.json) + los insumos en [`datos/dlg/`](datos/dlg/) (3,0 MB) | **Sí.** Sacando `comp05.dlg`: RECHAZA, 7 problemas, «falta el insumo …». Con un byte de más en `comp10.dlg`: RECHAZA diciendo qué hash esperaba. Log en [`datos/c9-salida-insumos-acepta.txt`](datos/c9-salida-insumos-acepta.txt) |
+| **1** | Los insumos se commitean junto al análisis — **acá: se verifican contra el repositorio privado** (sección 0) | Verifica el SHA-256 de cada insumo declarado contra la carpeta privada, **vuelve a exportar** los 7 `.dlg` y **regenera los 32 números** de las 8 afirmaciones publicadas, y encima les corre la no regresión. Sin la carpeta: código 2, «no se verificó ningún número», y lo dice listando los 8 hashes que haría falta verificar | [`arnes/c9-insumos.mjs`](arnes/c9-insumos.mjs) + manifiesto [`datos/c9-insumos.json`](datos/c9-insumos.json) + constancia fechada en [`datos/c9-verificacion-insumos.txt`](datos/c9-verificacion-insumos.txt) | **Sí.** Sacando `comp05.dlg`: RECHAZA, «falta el insumo …». Con un byte de más en `comp10.dlg`: RECHAZA diciendo qué hash esperaba. Sin `--insumos`: NO VERIFICABLE con código 2, que **no** cuenta como verde en la suite. Log en [`datos/c9-salida-insumos-acepta.txt`](datos/c9-salida-insumos-acepta.txt) |
 | **2** | Cada número lleva su expresión, no sólo su archivo | `num()` **sólo acepta** `{v, expr, de}`; si falta cualquiera de los tres tira `ValorSinRespaldo`, `panel()` lo agarra y **el panel no se dibuja**, con el aviso de qué falta. Del otro lado, `val()` en el exportador **aborta** antes de escribir un valor sin expresión | `alfa/index.html` (`num`, `propio`, `panel`, `ValorSinRespaldo`) y [`arnes/c9-exportar-campana.mjs`](arnes/c9-exportar-campana.mjs) (`val`) | **Sí.** Cuatro pruebas P2 en [`arnes/c9-reglas-visor.mjs`](arnes/c9-reglas-visor.mjs): sin expresión, sin origen, número pelado y contacto sin expresión → el panel queda sin dibujar y nombra qué falta. Y `vv()` en [`arnes/c9-regresion-visor.mjs`](arnes/c9-regresion-visor.mjs) RECHAZA el JSON entero si un valor no viene completo |
 | **3** | El documento lleva su commit; la pantalla, el del código que la generó | `c9-sellar.mjs` escribe `alfa/version.json` con el commit y el SHA-256 de cada archivo que describe; el encabezado lo muestra. `c9-sello.mjs` falla si el sello quedó viejo, si alguien lo editó a mano, si se selló con el árbol sucio, o si el documento de estado habla de un commit en el que `alfa/` era otro | [`arnes/c9-sellar.mjs`](arnes/c9-sellar.mjs) + [`arnes/c9-sello.mjs`](arnes/c9-sello.mjs) + la línea «Escrito sobre el commit» del encabezado de este documento | **Sí, en parte.** Falló mientras se construía, cuando el documento todavía no declaraba su commit, y lo dijo nombrándolo. Verificado en el navegador: el encabezado muestra `60facae`. **Lo que NO está:** nadie impide publicar sin sellar; lo único que pasa es que la pantalla dice «sin sello» en rojo. Un `pre-commit` lo cerraría y no está puesto |
 | **4** | Tres modos, tres archivos: anotar, reescribir, agregar con fecha | Los tres existen y cada uno declara cuál es. La compuerta recorre **el diff de cada commit** de los dos de modo «agregar» y falla nombrando al culpable si alguno les borró una línea | [`09-visor-campana-registro.md`](09-visor-campana-registro.md) (anotar), este documento (estado), [`09-visor-campana-bitacora.md`](09-visor-campana-bitacora.md) (agregar con fecha); el chequeo, en `c9-compuertas.mjs` G4 | **No directamente.** Nunca se vio fallar porque nunca se borró una línea. Está probado que **lee** la historia (nombra las dos historias completas), no que detecte un borrado |

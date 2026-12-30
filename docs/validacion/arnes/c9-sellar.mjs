@@ -14,7 +14,7 @@ import { execFileSync } from 'child_process';
 const git = (...a) => execFileSync('git', a, { encoding: 'utf8' }).trim();
 const sha = (f) => createHash('sha256').update(readFileSync(f)).digest('hex');
 
-const SELLADOS = ['alfa/index.html', 'alfa/datos/campana-ciega7lbr.json'];
+const SELLADOS = ['alfa/index.html'];   // el campana-ciega7lbr.json salio del repositorio el 2026-12-30: era resultado sin publicar (issue #5)
 for (const f of SELLADOS) if (!existsSync(f)) { console.error(`ABORTA: falta ${f}`); process.exit(4); }
 
 const sucio = git('status', '--porcelain', '--', 'alfa', ':(exclude)alfa/version.json') !== '';

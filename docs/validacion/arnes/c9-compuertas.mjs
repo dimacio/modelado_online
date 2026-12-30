@@ -31,6 +31,16 @@ const mal = (g, q) => { malos++; res.push([g, false, q]); console.log(` FALLA ${
 const bien = (g, q) => { res.push([g, true, q]); console.log(`  ok   ${g}: ${q}`); };
 const git = (...a) => { try { return execFileSync('git', a, { encoding: 'utf8' }); } catch { return null; } };
 
+// Los insumos de la campaña no están en este repositorio: es público y son resultados sin
+// publicar (issue #5, 2026-12-30). Las compuertas que los necesitan —G1, que regenera cada
+// número, y G8, que exige que un .dlg mentiroso haga abortar al exportador— tienen un tercer
+// veredicto: NO VERIFICABLE ACÁ. No cuenta como verde. Una suite que dijera ACEPTA sin haber
+// podido correr G1 estaría diciendo que verificó algo que no verificó.
+let noVerificables = 0;
+const nv = (g, q) => { noVerificables++; res.push([g, null, q]); console.log(`  n/v  ${g}: ${q}`); };
+const iFlag = process.argv.indexOf('--insumos');
+const INSUMOS = iFlag > -1 ? process.argv[iFlag + 1] : process.env.C9_INSUMOS;
+
 function arnes(g, script, args, titulo) {
   console.log(`\n═══ ${g} · ${titulo} ═══`);
   try {
@@ -40,11 +50,13 @@ function arnes(g, script, args, titulo) {
   } catch (e) {
     const out = ((e.stdout || '') + (e.stderr || '')).trim();
     console.log(out.split('\n').slice(-12).map((l) => '   ' + l).join('\n'));
-    mal(g, `${script} salió con código ${e.status}`);
+    if (e.status === 2) nv(g, `${script} no pudo verificar: faltan los insumos privados (--insumos)`);
+    else mal(g, `${script} salió con código ${e.status}`);
   }
 }
 
-arnes('G1', 'c9-insumos.mjs', [], 'los insumos, en el repositorio, regenerando cada número');
+arnes('G1', 'c9-insumos.mjs', INSUMOS ? ['--insumos', INSUMOS] : [],
+  'cada número publicado, regenerado desde los insumos privados');
 arnes('G2+G5+G6', 'c9-reglas-visor.mjs', ['alfa/index.html'], 'expresión obligatoria, horizonte siempre, huecos informados');
 arnes('G3', 'c9-sello.mjs', [], 'el commit, inyectado y verificado');
 
@@ -111,18 +123,20 @@ console.log('\n═══ G7 · no generalizar ═══');
 
 // ── G8 · verificar identidad, no existencia: el exportador tiene que abortar ──
 console.log('\n═══ G8 · identidad, no existencia ═══');
-{
+if (!INSUMOS || !existsSync(join(INSUMOS, 'ciega_7lbr_dlg', 'comp02.dlg'))) {
+  nv('G8', 'hace falta un .dlg real para renombrarlo y ver abortar al exportador; vive del lado privado (--insumos)');
+} else {
   const tmp = mkdtempSync(join(tmpdir(), 'c9-g8-'));
   const dir = join(tmp, 'dlg');
   execFileSync('node', ['-e', `require('fs').mkdirSync(process.argv[1],{recursive:true})`, dir]);
   // Se toma un .dlg real y se le cambia SÓLO el nombre del archivo. El contenido sigue
   // diciendo que es comp02; el nombre dice otra cosa. Verificar existencia no lo ve.
-  const crudo = readFileSync('docs/validacion/datos/dlg/comp02.dlg');
+  const crudo = readFileSync(join(INSUMOS, 'ciega_7lbr_dlg', 'comp02.dlg'));
   writeFileSync(join(dir, 'comp99.dlg'), crudo);
   let abortó = false, salida = '';
   try {
     execFileSync(process.execPath, ['docs/validacion/arnes/c9-exportar-campana.mjs', 'alfa/index.html', dir,
-      join(tmp, 'x.json'), '--receptor', 'docs/validacion/datos/dlg/7LBR_PLpro_cat_receptor.pdbqt',
+      join(tmp, 'x.json'), '--receptor', join(INSUMOS, '7LBR_PLpro_cat_receptor.pdbqt'),
       '--etiquetas', ETIQUETAS, '--umbrales', UMBRALES, '--receptor-distinto', 'prueba'], { encoding: 'utf8' });
   } catch (e) { abortó = true; salida = ((e.stdout || '') + (e.stderr || '')).trim(); }
   if (!abortó) mal('G8', 'un .dlg renombrado (el contenido dice comp02, el archivo dice comp99) NO hizo abortar al exportador');
@@ -203,6 +217,14 @@ console.log('\n═══ G10 · contenido, no metadato ═══');
 }
 
 console.log('\n' + '═'.repeat(78));
-for (const [g, ok, q] of res) if (!ok) console.log(` FALLA ${g}: ${q}`);
-console.log(`${res.filter((r) => r[1]).length} de ${res.length} verificaciones pasaron → ${malos ? `RECHAZA (${malos})` : 'ACEPTA'}`);
-process.exit(malos ? 1 : 0);
+for (const [g, ok, q] of res) if (ok === false) console.log(` FALLA ${g}: ${q}`);
+for (const [g, ok, q] of res) if (ok === null) console.log(`  n/v  ${g}: ${q}`);
+const verdes = res.filter((r) => r[1] === true).length;
+// Tres veredictos. «ACEPTA LO VERIFICABLE» sale con código 2 a propósito: desde un clon sin
+// los insumos privados, esta suite NO alcanza para publicar. El sello (G3) es el que lo
+// impide: exige la constancia fechada que deja c9-insumos.mjs al correr en verde.
+const veredicto = malos ? `RECHAZA (${malos})`
+  : noVerificables ? `ACEPTA LO VERIFICABLE — ${noVerificables} compuerta(s) no se pudieron verificar acá (faltan los insumos privados: --insumos)`
+  : 'ACEPTA';
+console.log(`${verdes} de ${res.length} verificaciones pasaron → ${veredicto}`);
+process.exit(malos ? 1 : (noVerificables ? 2 : 0));

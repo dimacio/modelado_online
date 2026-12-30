@@ -206,3 +206,39 @@ mismo error con dos archivos distintos, lo que dice que la regla real es: **todo
 alguna compuerta hashee tiene que estar declarado `-text`**, y eso no está automatizado.
 Una compuerta más sería un chequeo de que todo archivo hasheado esté en `.gitattributes`;
 no está escrita.
+
+## 2026-12-30 · Los datos de la campaña salieron del repositorio, y del historial
+
+El repositorio es público. Yo había commiteado siete `.dlg` en `docs/validacion/datos/dlg/`
+para cerrar la compuerta 1, con el criterio de que un número publicado tiene que poder
+regenerarse desde el repositorio. El criterio era bueno y la conclusión estaba mal: son
+corridas reales con sus ΔG, resultados sin publicar, en un repositorio que cualquiera clona.
+
+**Lo que el aviso del issue #5 no decía, y encontré al medir.** El aviso hablaba de los siete
+`.dlg` (2,8 MB). Pero mi rama publicaba además `alfa/datos/campana-ciega7lbr.json`: **4,44 MB
+con las 100 corridas de la caja ciega enteras** —91 clusters en la primera, los contactos por
+residuo, el ΔG de cada cluster—. Es más resultado que los siete `.dlg` juntos, y era el que
+el sello describía como el producto de la pestaña. El `.dlg` se ve y se nombra; el JSON
+derivado pasa por «un archivo de datos del visor». La lección es esa: **lo que hay que buscar
+no son los archivos con extensión de dato crudo, son los que traen los números**.
+
+Sacarlos del último commit no alcanzaba: quedaban en el historial de una rama pusheada. Hubo
+que reescribir con `filter-branch` las 21 revisiones y mover las dos ramas. El árbol pasó de
+20,3 MB a 13,1 MB. Queda un tag de respaldo local, `respaldo/visor-campana-antes-del-rewrite`,
+que **no se pushea**.
+
+**Lo que costó, y es lo interesante.** La compuerta 1 decía «parte del repositorio limpio, sin
+tocar ningún disco externo». Esa frase ya no se puede cumplir, y la tentación era dejar el
+arnés como estaba y que pasara en verde saltándose los insumos ausentes. Eso habría sido un
+arnés que dice ACEPTA sin haber verificado nada: exactamente el fracaso que la P.D. 2 persigue.
+La salida fue un **tercer veredicto**: código 2, «NO VERIFICABLE ACÁ», que no cuenta como
+verde ni en el arnés ni en la suite, y que lista los ocho hashes que haría falta verificar.
+`c9-compuertas.mjs` sin `--insumos` ahora dice «ACEPTA LO VERIFICABLE» y termina con 2, no con 0.
+
+Y una constancia: cada corrida en verde anota una línea fechada con el commit y la carpeta
+contra la que verificó. Sin eso, lo único que se sabía era que la compuerta existía.
+
+**Lo que no está automatizado.** Nada impide volver a commitear un archivo con resultados. La
+compuerta sería un chequeo que mire todo archivo nuevo bajo `docs/validacion/datos/` y
+`alfa/datos/` y falle si parece traer números de corridas. No está escrita, y lo digo acá en
+vez de dejarlo como intención.

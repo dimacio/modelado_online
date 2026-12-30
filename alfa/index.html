@@ -2454,14 +2454,34 @@ async function usarCampana(d, de, t0) {
   cmpEstado(`${h.archivos_leidos} de ${h.archivos_vistos} archivos leídos · ${de} · leído y dibujado en ${ms} ms${mem}`);
 }
 
+// El archivo de ejemplo NO viaja con este repositorio: son 100 corridas reales de la caja
+// ciega de PLᴾᴿᴼ 7LBR, resultados todavía sin publicar, y el repositorio es público
+// (issue #5, 2026-12-30). Quien tiene acceso lo pone al lado y el botón lo encuentra;
+// quien no, lee acá dónde vive y con qué sha256 verificarlo. Lo que no hace el botón es
+// fingir que el archivo no existe o que la pestaña está rota.
+const EJEMPLO = {
+  archivo: 'campana-ciega7lbr.json',
+  sha256: '25859e0aa1e70bf47a76c6a570b6af458296eaeab12b13021f1880afbc1f9541',
+  bytes: 4443808,
+  vive: 'el Drive del proyecto, en quimioteca/md_colab/',
+  que_es: '100 corridas de la caja ciega de PLᴾᴿᴼ 7LBR, exportadas de sus .dlg',
+};
 $('campanaEjemplo').addEventListener('click', async () => {
-  cmpEstado('bajando la campaña de ejemplo…');
+  cmpEstado('buscando la campaña de ejemplo…');
   const t0 = performance.now();            // se mide desde el clic: bajar, parsear y dibujar
+  let r = null;
+  try { r = await fetch('datos/' + EJEMPLO.archivo); } catch { r = null; }
+  if (!r || !r.ok) {
+    campana = null;
+    cmpEstado(`La campaña de ejemplo no está en este repositorio: ${EJEMPLO.que_es}, `
+      + `resultados sin publicar, y el repositorio es público. Vive en ${EJEMPLO.vive} `
+      + `(${EJEMPLO.archivo}, ${EJEMPLO.bytes.toLocaleString('es-AR')} bytes, sha256 `
+      + `${EJEMPLO.sha256.slice(0, 16)}…). Si lo tenés, cargalo con «Elegir archivo» acá al lado.`, true);
+    return;
+  }
   try {
-    const r = await fetch('datos/campana-ciega7lbr.json');
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    await usarCampana(await r.json(), 'campana-ciega7lbr.json', t0);
-  } catch (err) { campana = null; cmpEstado('No se pudo cargar la campaña de ejemplo: ' + err.message, true); }
+    await usarCampana(await r.json(), EJEMPLO.archivo, t0);
+  } catch (err) { campana = null; cmpEstado('No se pudo leer la campaña de ejemplo: ' + err.message, true); }
 });
 
 $('campanaArchivo').addEventListener('change', async (e) => {

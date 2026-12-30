@@ -1,63 +1,13 @@
 {
  "esquema": "chetool-insumos/1",
  "declarado": "2026-12-30",
- "que_es": "Manifiesto de insumos de C9 (compuerta 1 de la P.D. 2). Declara, para cada número publicado en 09-visor-campana.md, de qué archivos sale. Los que están en el repositorio se regeneran desde un clon limpio con c9-insumos.mjs; los que dependen de archivos que no están en el repositorio se declaran como tales y no se dan por reproducibles.",
- "en_repo": [
-  {
-   "archivo": "docs/validacion/datos/dlg/7LBR_PLpro_cat_receptor.pdbqt",
-   "sha256": "564e727a9bf46d5b35cb2952ca2d63d46183156d39b69f70471c1feb446e1e5f",
-   "bytes": 246348,
-   "por_que_esta": "el único receptor de 7LBR disponible; sin él no se calcula ninguna huella de contactos"
-  },
-  {
-   "archivo": "docs/validacion/datos/dlg/A5I_7QCH_cm5.dlg",
-   "sha256": "2705abc4c99df8c65e7f51aeae81ec465775fe467a433210fccb54e89c79a53e",
-   "bytes": 443650,
-   "por_que_esta": "ligando de otro cristal, rotulado señuelo"
-  },
-  {
-   "archivo": "docs/validacion/datos/dlg/XT7_7LBR_cm5.dlg",
-   "sha256": "3c9896fd68732693cbf0798f379f44b88eb16af684940eae1d960b9e9aaf1cb5",
-   "bytes": 644546,
-   "por_que_esta": "el ligando del cristal 7LBR, rotulado redocking; es la corrida que debería traer RMSD al cristal y NO lo trae (no se corrió con --xraylfile)"
-  },
-  {
-   "archivo": "docs/validacion/datos/dlg/comp02.dlg",
-   "sha256": "331978ff286b08e128715073efe5db832be21ae8da237a486297cfb089106e53",
-   "bytes": 347147,
-   "por_que_esta": "el ΔG más bajo de la campaña, y su cluster no llega al 10 %: es el caso que justifica el criterio de población"
-  },
-  {
-   "archivo": "docs/validacion/datos/dlg/comp04.dlg",
-   "sha256": "3c2552cf25851cd622d4344a1763dd9d8c7237e9f91413ef073fe919f658d068",
-   "bytes": 338233,
-   "por_que_esta": "segundo ΔG más bajo, también por debajo del umbral"
-  },
-  {
-   "archivo": "docs/validacion/datos/dlg/comp05.dlg",
-   "sha256": "d36c90a0e12d8c1ee266251122fb52fec9b474b13b22927fc70750a1dea05bb4",
-   "bytes": 347491,
-   "por_que_esta": "el criterio elige un cluster distinto del rank 1 de AutoDock Y ese cluster pasa el umbral: cubre las dos marcas a la vez"
-  },
-  {
-   "archivo": "docs/validacion/datos/dlg/comp10.dlg",
-   "sha256": "1a35c69f7553b6af45c4f2298e18df97246495f23a198ad6facd1d3a3e0b5a6a",
-   "bytes": 309220,
-   "por_que_esta": "pasa el umbral y el elegido coincide con el rank 1: el caso sin ninguna marca"
-  },
-  {
-   "archivo": "docs/validacion/datos/dlg/tsc35.dlg",
-   "sha256": "18de14fee47807aad635ec9a6029987416ba06ca1b8463a614709f42e127ca5d",
-   "bytes": 416628,
-   "por_que_esta": "tercer ΔG más bajo, con un solo cluster de 1 corrida de 100"
-  }
- ],
+ "que_es": "Manifiesto de insumos de C9. Declara, para cada numero publicado, de que archivo sale y cual es su sha256. Los archivos NO estan en este repositorio: son corridas reales de la campana, todavia sin publicar, y este repositorio es publico. Viven del lado privado (ver insumos_privados_base). Aca va el metodo y el hash; el contenido, no.",
  "externos": [
   {
    "ruta": "G:/Mi unidad/Investigacion/QM-investigación/quimioteca/md_colab/ciega_7lbr_dlg",
    "archivos": 100,
    "formato": ".dlg",
-   "por_que_no_esta": "pesa 37 MB; el repositorio lleva el subconjunto de 7 que el documento nombra uno por uno (3,0 MB)"
+   "por_que_no_esta": "las 100 corridas de la caja ciega. Este repositorio es publico y son resultados sin publicar. De aca salen los 7 que el documento nombra uno por uno, que tampoco viajan: viajan sus hashes."
   },
   {
    "ruta": "G:/Mi unidad/Investigacion/QM-investigación/quimioteca/md_colab/ciega_7lbr_n1000_dlg",
@@ -77,7 +27,7 @@
    "id": "A1",
    "enunciado": "comp02 es el ΔG más bajo de la campaña y su cluster no llega al umbral de población",
    "insumos": [
-    "docs/validacion/datos/dlg/comp02.dlg"
+    "ciega_7lbr_dlg/comp02.dlg"
    ],
    "comprobar": [
     [
@@ -106,7 +56,7 @@
    "id": "A2",
    "enunciado": "comp04 es el segundo ΔG más bajo y tampoco llega al umbral",
    "insumos": [
-    "docs/validacion/datos/dlg/comp04.dlg"
+    "ciega_7lbr_dlg/comp04.dlg"
    ],
    "comprobar": [
     [
@@ -130,7 +80,7 @@
    "id": "A3",
    "enunciado": "tsc35 es el tercer ΔG más bajo, con un cluster de 1 corrida de 100",
    "insumos": [
-    "docs/validacion/datos/dlg/tsc35.dlg"
+    "ciega_7lbr_dlg/tsc35.dlg"
    ],
    "comprobar": [
     [
@@ -154,7 +104,7 @@
    "id": "A4",
    "enunciado": "en comp05 el criterio elige el cluster 11 (10 de 100 corridas, ΔG −5,15) y no el rank 1 de AutoDock (ΔG −6,68, por debajo del 10 %): es el caso que motiva el criterio",
    "insumos": [
-    "docs/validacion/datos/dlg/comp05.dlg"
+    "ciega_7lbr_dlg/comp05.dlg"
    ],
    "comprobar": [
     [
@@ -193,7 +143,7 @@
    "id": "A5",
    "enunciado": "comp10 pasa el umbral sin ninguna marca: el elegido es el rank 1",
    "insumos": [
-    "docs/validacion/datos/dlg/comp10.dlg"
+    "ciega_7lbr_dlg/comp10.dlg"
    ],
    "comprobar": [
     [
@@ -227,7 +177,7 @@
    "id": "A6",
    "enunciado": "XT7_7LBR_cm5 está rotulado redocking y NO trae RMSD al cristal: no hay control positivo de caja",
    "insumos": [
-    "docs/validacion/datos/dlg/XT7_7LBR_cm5.dlg",
+    "ciega_7lbr_dlg/XT7_7LBR_cm5.dlg",
     "docs/validacion/datos/c9-etiquetas-ciega7lbr.json"
    ],
    "comprobar": [
@@ -252,7 +202,7 @@
    "id": "A7",
    "enunciado": "A5I_7QCH_cm5 está rotulado señuelo por su ligando declarado adentro, no por el nombre del archivo",
    "insumos": [
-    "docs/validacion/datos/dlg/A5I_7QCH_cm5.dlg",
+    "ciega_7lbr_dlg/A5I_7QCH_cm5.dlg",
     "docs/validacion/datos/c9-etiquetas-ciega7lbr.json"
    ],
    "comprobar": [
@@ -277,8 +227,8 @@
    "id": "A8",
    "enunciado": "la huella de contactos se calcula contra un receptor que NO es el declarado adentro, y eso queda escrito en cada corrida",
    "insumos": [
-    "docs/validacion/datos/dlg/comp02.dlg",
-    "docs/validacion/datos/dlg/7LBR_PLpro_cat_receptor.pdbqt"
+    "ciega_7lbr_dlg/comp02.dlg",
+    "7LBR_PLpro_cat_receptor.pdbqt"
    ],
    "comprobar": [
     [
@@ -330,6 +280,76 @@
    "insumos_externos": [
     "ciega_7lbr_dlg"
    ]
+  }
+ ],
+ "publicacion": {
+  "criterio": "Al repositorio publico va el codigo: conversores, arneses, el visor, los .gitattributes. Los insumos y los resultados van al Drive del proyecto o a dimacio/quimioteca-gaussian, que es privado. En el repositorio publico van los hashes, no los contenidos.",
+  "acordado_el": "2026-12-30",
+  "donde": "issue #5 de dimacio/modelado_online, comentario 8232467964",
+  "limite_del_hash": "Un sha256 identifica el archivo y permite verificar que dos partes hablan del mismo, sin exponerlo. No protege un valor de pocas posibilidades: el hash de un unico dG se rompe probando los valores plausibles. Por eso el hash acompana a la decision de no publicar, no la reemplaza.",
+  "la_compuerta_1_se_cumple_contra": "el repositorio privado. Un numero publicado tiene que ser regenerable por quien tiene acceso a los insumos, no por cualquiera. Sin la carpeta de insumos este arnes no dice ACEPTA: dice NO VERIFICABLE ACA y termina distinto de cero."
+ },
+ "insumos_privados_base": {
+  "ruta": "G:/Mi unidad/Investigacion/QM-investigacion/quimioteca/md_colab",
+  "como_se_pasa": "node docs/validacion/arnes/c9-insumos.mjs --insumos \"<ruta>\"  (o la variable C9_INSUMOS)",
+  "por_que_no_esta_en_el_repositorio": "son corridas reales de la campana PLpro 7LBR, resultados todavia sin publicar, y este repositorio es publico. Estuvieron commiteadas hasta el 2026-12-30 y se sacaron del historial ese dia."
+ },
+ "insumos_privados": [
+  {
+   "archivo": "7LBR_PLpro_cat_receptor.pdbqt",
+   "sha256": "564e727a9bf46d5b35cb2952ca2d63d46183156d39b69f70471c1feb446e1e5f",
+   "bytes": 246348,
+   "por_que_esta": "el único receptor de 7LBR disponible; sin él no se calcula ninguna huella de contactos",
+   "estuvo_en_el_repo_hasta": "2026-12-30 (sacado del historial: datos sin publicar en repositorio publico)"
+  },
+  {
+   "archivo": "ciega_7lbr_dlg/A5I_7QCH_cm5.dlg",
+   "sha256": "2705abc4c99df8c65e7f51aeae81ec465775fe467a433210fccb54e89c79a53e",
+   "bytes": 443650,
+   "por_que_esta": "ligando de otro cristal, rotulado señuelo",
+   "estuvo_en_el_repo_hasta": "2026-12-30 (sacado del historial: datos sin publicar en repositorio publico)"
+  },
+  {
+   "archivo": "ciega_7lbr_dlg/XT7_7LBR_cm5.dlg",
+   "sha256": "3c9896fd68732693cbf0798f379f44b88eb16af684940eae1d960b9e9aaf1cb5",
+   "bytes": 644546,
+   "por_que_esta": "el ligando del cristal 7LBR, rotulado redocking; es la corrida que debería traer RMSD al cristal y NO lo trae (no se corrió con --xraylfile)",
+   "estuvo_en_el_repo_hasta": "2026-12-30 (sacado del historial: datos sin publicar en repositorio publico)"
+  },
+  {
+   "archivo": "ciega_7lbr_dlg/comp02.dlg",
+   "sha256": "331978ff286b08e128715073efe5db832be21ae8da237a486297cfb089106e53",
+   "bytes": 347147,
+   "por_que_esta": "el ΔG más bajo de la campaña, y su cluster no llega al 10 %: es el caso que justifica el criterio de población",
+   "estuvo_en_el_repo_hasta": "2026-12-30 (sacado del historial: datos sin publicar en repositorio publico)"
+  },
+  {
+   "archivo": "ciega_7lbr_dlg/comp04.dlg",
+   "sha256": "3c2552cf25851cd622d4344a1763dd9d8c7237e9f91413ef073fe919f658d068",
+   "bytes": 338233,
+   "por_que_esta": "segundo ΔG más bajo, también por debajo del umbral",
+   "estuvo_en_el_repo_hasta": "2026-12-30 (sacado del historial: datos sin publicar en repositorio publico)"
+  },
+  {
+   "archivo": "ciega_7lbr_dlg/comp05.dlg",
+   "sha256": "d36c90a0e12d8c1ee266251122fb52fec9b474b13b22927fc70750a1dea05bb4",
+   "bytes": 347491,
+   "por_que_esta": "el criterio elige un cluster distinto del rank 1 de AutoDock Y ese cluster pasa el umbral: cubre las dos marcas a la vez",
+   "estuvo_en_el_repo_hasta": "2026-12-30 (sacado del historial: datos sin publicar en repositorio publico)"
+  },
+  {
+   "archivo": "ciega_7lbr_dlg/comp10.dlg",
+   "sha256": "1a35c69f7553b6af45c4f2298e18df97246495f23a198ad6facd1d3a3e0b5a6a",
+   "bytes": 309220,
+   "por_que_esta": "pasa el umbral y el elegido coincide con el rank 1: el caso sin ninguna marca",
+   "estuvo_en_el_repo_hasta": "2026-12-30 (sacado del historial: datos sin publicar en repositorio publico)"
+  },
+  {
+   "archivo": "ciega_7lbr_dlg/tsc35.dlg",
+   "sha256": "18de14fee47807aad635ec9a6029987416ba06ca1b8463a614709f42e127ca5d",
+   "bytes": 416628,
+   "por_que_esta": "tercer ΔG más bajo, con un solo cluster de 1 corrida de 100",
+   "estuvo_en_el_repo_hasta": "2026-12-30 (sacado del historial: datos sin publicar en repositorio publico)"
   }
  ]
 }

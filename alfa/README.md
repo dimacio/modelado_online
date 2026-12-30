@@ -203,9 +203,13 @@ código y no sólo en la documentación:
 La **huella de contactos** —la matriz ligando × residuo— está arriba y no al final: es el
 único observable del conjunto que es geometría y no sigue al tamaño.
 
-Viene una campaña de ejemplo (`datos/campana-ciega7lbr.json`): la caja ciega de PL^PRO
-(7LBR) de la quimioteca, 100 `.dlg` de AutoDock-GPU. Los criterios de aceptación y lo que
-quedó sin respaldo están en [`docs/validacion/09-visor-campana.md`](../docs/validacion/09-visor-campana.md).
+Hay una campaña de ejemplo —la caja ciega de PL^PRO (7LBR) de la quimioteca, 100 `.dlg` de
+AutoDock-GPU— pero **no viene con el repositorio**: son resultados todavía sin publicar y
+este repositorio es público. El botón «Cargar la campaña de ejemplo» dice dónde vive y con
+qué sha256 verificarla; quien la tenga la carga con «Elegir archivo». El porqué, y cómo se
+cumple la compuerta 1 sin esos archivos, están en la sección 0 de
+[`docs/validacion/09-visor-campana.md`](../docs/validacion/09-visor-campana.md), donde también
+están los criterios de aceptación y lo que quedó sin respaldo.
 
 La validación completa de la herramienta contra el TP (protocolo pre-registrado, pasos
 C1–C6, datos crudos y bitácoras) está en

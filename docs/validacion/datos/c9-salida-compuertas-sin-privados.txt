@@ -1,0 +1,66 @@
+
+═══ G1 · cada número publicado, regenerado desde los insumos privados ═══
+   
+     Los 8 insumos que haría falta verificar, con el sha256 que el manifiesto declara:
+       564e727a9bf46d5b…   246348 B  7LBR_PLpro_cat_receptor.pdbqt
+       2705abc4c99df8c6…   443650 B  ciega_7lbr_dlg/A5I_7QCH_cm5.dlg
+       3c9896fd68732693…   644546 B  ciega_7lbr_dlg/XT7_7LBR_cm5.dlg
+       331978ff286b08e1…   347147 B  ciega_7lbr_dlg/comp02.dlg
+       3c2552cf25851cd6…   338233 B  ciega_7lbr_dlg/comp04.dlg
+       d36c90a0e12d8c1e…   347491 B  ciega_7lbr_dlg/comp05.dlg
+       1a35c69f7553b6af…   309220 B  ciega_7lbr_dlg/comp10.dlg
+       18de14fee47807aa…   416628 B  ciega_7lbr_dlg/tsc35.dlg
+   
+     No se verificó ningún número. Esto NO es un ACEPTA.
+  n/v  G1: c9-insumos.mjs no pudo verificar: faltan los insumos privados (--insumos)
+
+═══ G2+G5+G6 · expresión obligatoria, horizonte siempre, huecos informados ═══
+  ok   G2+G5+G6: c9-reglas-visor.mjs → 33/33 reglas → ACEPTA
+
+═══ G3 · el commit, inyectado y verificado ═══
+   ── el commit que la pantalla muestra ──
+    FALLA alfa/index.html cambió después de sellarse: el sello dice 3d35d78b3865… y el archivo da fde4251ffcdb…. El commit en pantalla quedó viejo; volvé a correr c9-sellar.mjs.
+    FALLA el sello describe alfa/datos/campana-ciega7lbr.json, que ya no está
+     ok   alfa/index.html lee version.json y lo muestra
+   
+   ── el commit en que se escribió cada documento de estado ──
+    FALLA docs/validacion/09-visor-campana.md habla del código del commit dc778db, pero alfa/ cambió desde entonces: alfa/datos/campana-ciega7lbr.json. Volvé a medir o actualizá el commit.
+   
+   RECHAZA: 3 problema(s)
+ FALLA G3: c9-sello.mjs salió con código 1
+
+═══ G4 · tres modos, tres archivos ═══
+  ok   G4: docs/validacion/09-visor-campana.md declara su modo («estado»)
+  ok   G4: docs/validacion/09-visor-campana-registro.md declara su modo («anotar»)
+  ok   G4: docs/validacion/09-visor-campana-bitacora.md declara su modo («agregar con fecha»)
+  ok   G4: docs/validacion/09-visor-campana-registro.md nunca perdió una línea en toda su historia
+  ok   G4: docs/validacion/09-visor-campana-bitacora.md nunca perdió una línea en toda su historia
+
+═══ G7 · no generalizar ═══
+  ok   G7: el documento de estado no usa ninguna forma que generalice sin denominador
+  ok   G7: toda proporción «N de M» del documento lleva su M en números
+   (lo que este lint NO puede ver: si una afirmación verdadera sobre 100 corridas se lee
+    como si valiera para la campaña de 1553. Eso lo tiene que leer una persona.)
+
+═══ G8 · identidad, no existencia ═══
+  n/v  G8: hace falta un .dlg real para renombrarlo y ver abortar al exportador; vive del lado privado (--insumos)
+
+═══ G9 · umbrales pre-declarados ═══
+  ok   G9: RMSTOL = 1 (elegido, declarado 2026-11-11) y el código tiene el mismo valor
+  ok   G9: FRAC_MIN = 0.1 (elegido, declarado 2026-11-11) y el código tiene el mismo valor
+  ok   G9: TOPE_POSES = 30 (elegido, declarado 2026-11-12) y el código tiene el mismo valor
+  ok   G9: TOL_E = 0.01 (elegido, declarado 2026-12-30) y docs/validacion/arnes/c9-regresion-visor.mjs tiene el mismo valor
+  ok   G9: TOL_F = 0.001 (elegido, declarado 2026-12-30) y docs/validacion/arnes/c9-regresion-visor.mjs tiene el mismo valor
+  ok   G9: TOL_R = 0.01 (elegido, declarado 2026-12-30) y docs/validacion/arnes/c9-regresion-visor.mjs tiene el mismo valor
+  ok   G9: la pantalla muestra el archivo de umbrales pre-declarados
+
+═══ G10 · contenido, no metadato ═══
+  ok   G10: las 3 reglas matchean por el ligando que el .dlg declara adentro
+  ok   G10: cada regla exige además el receptor que el .dlg declara adentro
+  ok   G10: el veredicto «otro bolsillo» se calcula sobre los contactos, no sobre la etiqueta
+
+══════════════════════════════════════════════════════════════════════════════
+ FALLA G3: c9-sello.mjs salió con código 1
+  n/v  G1: c9-insumos.mjs no pudo verificar: faltan los insumos privados (--insumos)
+  n/v  G8: hace falta un .dlg real para renombrarlo y ver abortar al exportador; vive del lado privado (--insumos)
+18 de 21 verificaciones pasaron → RECHAZA (1)

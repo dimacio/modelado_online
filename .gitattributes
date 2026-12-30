@@ -1,11 +1,17 @@
 # Los insumos de validación se verifican por SHA-256 (compuerta 1 de la P.D. 2 de C9).
 # Con core.autocrlf=true, Git los cambiaría a CRLF al clonar y el hash no daría: la
 # compuerta fallaría por el clon, no por el dato. Acá se declaran byte a byte.
-docs/validacion/datos/dlg/** -text
+#
+# Los .dlg de la campaña ya no están en este repositorio —son resultados sin publicar y el
+# repositorio es público (issue #5, 2026-12-30)—, así que su regla se fue con ellos. La de
+# docs/validacion/datos/*.json queda: ahí viven los manifiestos y los umbrales, que la
+# compuerta 1 y la 9 sí hashean.
 docs/validacion/datos/*.json -text
-alfa/datos/*.json           -text
 
 # Los archivos que el sello describe por SHA-256 (compuerta 3) también se guardan byte a
 # byte: si Git los convirtiera a CRLF al clonar, el sello no daría en el clon de nadie.
 alfa/index.html   -text
 alfa/version.json -text
+
+# El registro de verificación de la compuerta 1 es de modo «anotar»: sólo crece.
+docs/validacion/datos/c9-verificacion-insumos.txt -text
