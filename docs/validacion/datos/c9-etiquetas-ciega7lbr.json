@@ -1,0 +1,42 @@
+{
+  "_comentario": [
+    "Etiquetas del subconjunto accesible de la campaña: la caja ciega de 7LBR,",
+    "carpeta ciega_7lbr_dlg/ del Drive. El exportador NO adivina estas etiquetas; sin este",
+    "archivo todas las corridas quedan 'sin declarar' y el visor se niega a dibujar el",
+    "ranking, que es el comportamiento que pide C9.4.",
+    "Lo que se declara acá es lo que se sabe de los nombres de los archivos del propio",
+    "proyecto quimioteca-gaussian, no una interpretación nuestra:",
+    "  - A5I es el ligando nativo de 7QCH. Dockeado en la caja ciega de 7LBR funciona como",
+    "    señuelo cruzado: mide qué ΔG da un ligando que no es de este blanco.",
+    "  - XT7 es el ligando nativo de 7LBR, así que su corrida es un redocking. Ojo: estos",
+    "    .dlg NO llevaron --xraylfile, así que no traen RMSD contra el cristal y el visor",
+    "    avisa que no hay control positivo de caja.",
+    "  - comp*, tsc*, tdz* y demás son los compuestos de la quimioteca: no son control de",
+    "    nada, y eso se declara explícitamente como 'ninguno' en vez de dejarlo en blanco.",
+    "No hay ninguna corrida de caja nula en lo accesible: ese control falta y se informa",
+    "como no respaldado en 09-visor-campana.md."
+  ],
+  "reglas": [
+    {
+      "patron": "^A5I_7QCH",
+      "blanco": "7LBR",
+      "caja": "ciega",
+      "control": "senuelo",
+      "nota": "ligando nativo de 7QCH dockeado en la caja ciega de 7LBR: señuelo cruzado"
+    },
+    {
+      "patron": "^XT7_7LBR",
+      "blanco": "7LBR",
+      "caja": "ciega",
+      "control": "redocking",
+      "nota": "ligando nativo de 7LBR; el .dlg no llevó --xraylfile, así que no hay RMSD al cristal"
+    },
+    {
+      "patron": ".*",
+      "blanco": "7LBR",
+      "caja": "ciega",
+      "control": "ninguno",
+      "nota": "compuesto de la quimioteca: no es control de nada"
+    }
+  ]
+}
