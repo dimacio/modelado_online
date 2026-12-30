@@ -515,14 +515,14 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
       <span class="pista" style="color:var(--tenue);font-size:.78rem">o arrastrá el archivo acá</span>
     </label>
     <div class="campGrid">
-      <section id="campElegida"><h4>Pose elegida (población ≥ umbral, menor ΔG)</h4><p class="vacio">—</p></section>
-      <section id="campControl"><h4>Control: caja nula / señuelo y redocking</h4><p class="vacio">—</p></section>
-      <section id="campClusters"><h4>Clusters de la corrida</h4><p class="vacio">—</p></section>
-      <section id="campTamano"><h4>¿Cuánto del orden es tamaño?</h4><p class="vacio">—</p></section>
+      <section id="campElegida"><h4>Pose elegida (población ≥ umbral, menor ΔG)</h4><p class="vacio">Con un <code>campana.json</code> cargado: el cluster elegido de la corrida, su ΔG y su población, con la expresión de cada número y el <code>.dlg</code> del que salió.</p></section>
+      <section id="campControl"><h4>Control: caja nula / señuelo y redocking</h4><p class="vacio">Con un <code>campana.json</code> cargado: contra qué se compara este ΔG, y si la caja rotulada «nula» de verdad no toca la proteína. Sin control declarado, el ΔG no se muestra.</p></section>
+      <section id="campClusters"><h4>Clusters de la corrida</h4><p class="vacio">Con un <code>campana.json</code> cargado: cada cluster con su población, su porcentaje y sus dos ΔG, y la marca del que elige el criterio del proyecto.</p></section>
+      <section id="campTamano"><h4>¿Cuánto del orden es tamaño?</h4><p class="vacio">Con un <code>campana.json</code> cargado: la correlación entre el ΔG elegido y los átomos pesados del ligando, con el horizonte de sobre cuántas corridas se calculó.</p></section>
     </div>
     <section style="margin-top:14px">
       <h4>Huella de contactos (ligando × residuo, sobre la pose elegida)</h4>
-      <div id="campMapa"><p class="vacio">—</p></div>
+      <div id="campMapa"><p class="vacio">Con un <code>campana.json</code> cargado: qué residuo toca cada ligando, medido con el motor de contactos de C8. Es el único observable del conjunto que es geometría y no sigue al tamaño de la molécula.</p></div>
     </section>
   </div>
   <div id="panel-quimioteca" hidden>
@@ -2622,10 +2622,14 @@ function campPintarCrudo() {
   const lig = (camp.datos.ligandos || [])[camp.actual];
   if (!lig) {
     $('campElegida').innerHTML = '<h4>Pose elegida</h4><p class="vacio">Nada que mostrar con este filtro.</p>';
-    $('campControl').innerHTML = '<h4>Control</h4><p class="vacio">—</p>';
-    $('campClusters').innerHTML = '<h4>Clusters</h4><p class="vacio">—</p>';
-    $('campTamano').innerHTML = '<h4>¿Cuánto del orden es tamaño?</h4><p class="vacio">—</p>';
-    $('campMapa').innerHTML = '<p class="vacio">—</p>';
+    $('campControl').innerHTML = '<h4>Control: caja nula / señuelo y redocking</h4>'
+      + '<p class="vacio">Ninguna corrida pasa este filtro: no hay control que contrastar.</p>';
+    $('campClusters').innerHTML = '<h4>Clusters de la corrida</h4><p class="vacio">'
+      + 'Ninguna corrida pasa este filtro: no hay clusters que mostrar.</p>';
+    $('campTamano').innerHTML = '<h4>¿Cuánto del orden es tamaño?</h4><p class="vacio">'
+      + 'Ninguna corrida pasa este filtro: la correlación necesita al menos dos.</p>';
+    $('campMapa').innerHTML = '<p class="vacio">Ninguna corrida pasa este filtro: '
+      + 'no hay huella de contactos que medir.</p>';
     return;
   }
   const umbral = camp.datos.meta.umbrales.poblacion_min;
