@@ -1,10 +1,10 @@
 {
  "meta": {
-  "fecha": "2026-12-30T19:24:08.806670+00:00",
+  "fecha": "2026-12-30T19:25:19.374207+00:00",
   "n_leidos": 100,
   "m_esperados": 1553,
-  "commit_exportador": null,
-  "visor_commit": null,
+  "commit_exportador": "cf132e8665abaf661c95ca692f81f5de2f6e98bf",
+  "visor_commit": "cf132e8665abaf661c95ca692f81f5de2f6e98bf",
   "umbrales": {
    "poblacion_min": 0.1,
    "cluster_rmsd": 1.0

@@ -95,3 +95,14 @@
   o su horizonte no es 1553/1553. Verificada en su estado esperado HOY (FALLA con
   mensaje claro: la corrida real no está publicada). Va como paso final de la receta de
   neocortex: recién con PUBLICABLE OK el visor se considera producto terminado.
+
+- **2026-12-30 (17:30)** — **Los datos no estaban en neocortex: los 100 .dlg de la caja
+  ciega 7LBR están en el Drive del usuario** (`G:/…/md_colab/ciega_7lbr_dlg`, según el
+  horizonte del JSON de Claude). Corrido MI pipeline sobre los 100 reales: **100 leídos
+  de 1553**, 0 fallas, 0 no leídos, compuertas de identidad pasando sobre contenido real.
+  **Cruce con el JSON de Claude: 100/100 archivos, CERO diferencias** (clusters rank/n/ΔG,
+  n_poses y cluster elegido idénticos entre mi port Python y su exportador). JSON sellado
+  con `cf132e8` y publicado en `beta/datos-campana/campana.json` (SCHEMA OK, horizonte
+  "100 de 1553"). El horizonte ahora lleva `esperado_total` del manifest (compuerta H1
+  corregida en mi lado). La compuerta de publicación sigue en rojo como corresponde:
+  faltan 1453 archivos.
