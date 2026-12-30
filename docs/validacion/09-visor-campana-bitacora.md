@@ -347,3 +347,31 @@ se empujó. Dio 22 de 22 otra vez.
 
 Si alguna vez hay conflictos de verdad, esto deja de ser una formalidad: *el verde que
 vale es el del árbol que se publica.*
+
+## 2026-12-30 · La regla que se sostenía a mano se sostuvo mal, y lo probó la compuerta
+
+El `.gitattributes` traía escrita, desde la fusión, esta regla: **«todo archivo que
+alguna compuerta hashee se declara acá»**, con la aclaración de que no había compuerta
+que lo verificara y que por ahora se sostenía a mano.
+
+Se sostuvo mal, y en el peor momento: horas después, escribiendo el manifiesto de la
+serie del TP, declaré el sha256 de doce `.pdbqt` y no declaré ninguno `-text`. El
+defecto no lo encontré leyendo: lo encontró `c9-text.mjs` la primera vez que corrió,
+nombrando los doce.
+
+Y era peor de lo que parecía. Los doce estaban **con CRLF en el árbol y con LF en git**,
+así que los hashes que yo había calculado eran de una copia que no tiene nadie más: ni
+quien clone, ni Pages, que sirve los bytes de git. La compuerta habría fallado en la
+máquina de cualquier otro, por el clon y no por el dato, que es exactamente la forma de
+falla que enseña a ignorar una compuerta.
+
+La corrección no tocó un solo archivo de contenido: se restauró el árbol a los bytes de
+`HEAD` y se rehicieron los hashes sobre ésos.
+
+Dos lecciones, y la segunda es la que importa:
+
+1. *Una regla escrita en un comentario no es una regla.* Mientras «se sostiene a mano»
+   quiere decir «no se verifica», y acá duró menos de un día.
+2. *El hash de un archivo de texto no identifica el archivo: identifica el archivo más
+   una convención de fin de línea.* Un sha256 que no dice sobre qué bytes se calculó es
+   una cifra con la misma forma que una verificación y ninguna de sus propiedades.

@@ -50,3 +50,11 @@ docs/validacion/datos/c9-verificacion-insumos.txt -text
 # Sus reglas `-text` se fueron con ellos, y los patrones están en `.gitignore`
 # para que no vuelvan por accidente. La compuerta 1 los hashea del lado privado,
 # con `--insumos`.
+
+# Las poses del TP de HIV y la referencia cristalográfica: `alfa/datos/serie-tp.json`
+# declara el sha256 de cada una, y la página las baja con ese hash al lado. Sin `-text`,
+# `* text=auto` las reescribiría al clonar y el hash no daría en la máquina de nadie
+# más. Lo encontró `c9-text.mjs`, la compuerta que esta regla ya pedía y que hasta el
+# 2026-12-30 se sostenía a mano: se sostuvo mal.
+docs/validacion/datos/*.pdbqt -text
+docs/validacion/datos/*.pdb   -text

@@ -9,85 +9,86 @@
    "ligando": "EFZ-Br",
    "pose": "../docs/validacion/datos/EFZ-Br_webina.pdbqt",
    "csv": "../docs/validacion/datos/EFZ-Br_interacciones.csv",
-   "bytes": 23022,
-   "sha256": "3c9adfc55f4537416cc568752bd9e5600c94a3f3b1ee14b1af59485c242551a8"
+   "bytes": 22608,
+   "sha256": "906e9012fbd345f63e789f8b19ef99d02e09dac319b0f5d8ee7877325bf38f09"
   },
   {
    "ligando": "EFZ",
    "pose": "../docs/validacion/datos/EFZ_webina.pdbqt",
    "csv": "../docs/validacion/datos/EFZ_interacciones.csv",
-   "bytes": 7665,
-   "sha256": "4f0ebca2e70764a9db1c2f238fdf0d957f7cd44cc88746a34543db3d01611faf"
+   "bytes": 7527,
+   "sha256": "89d4aaeeb9f14544c07f8eec42978373f976deda2fb24d52e2bc76d4821c51c9"
   },
   {
    "ligando": "GFA",
    "pose": "../docs/validacion/datos/GFA_webina.pdbqt",
    "csv": "../docs/validacion/datos/GFA_interacciones.csv",
-   "bytes": 12840,
-   "sha256": "11fe290fb052e3e5cdbaf9064e01d6548e18a5b7eebc4557c290983ec419d50e"
+   "bytes": 12600,
+   "sha256": "a94c9189ffe03bc9b82a7c69759193db8959b7f0fa20581f1a2f9a7bb4a57f8b"
   },
   {
    "ligando": "HBQ",
    "pose": "../docs/validacion/datos/HBQ_webina.pdbqt",
    "csv": "../docs/validacion/datos/HBQ_interacciones.csv",
-   "bytes": 23589,
-   "sha256": "5d8406225b5505cba4dd759c5466fa9188010f7aa468c6422115ba109d6217bc"
+   "bytes": 23157,
+   "sha256": "cfbf2eb222615f89cdf3f15041b78dda2c534aa170b859e47c02858624868e88"
   },
   {
    "ligando": "NVP",
    "pose": "../docs/validacion/datos/NVP_webina.pdbqt",
    "csv": "../docs/validacion/datos/NVP_interacciones.csv",
-   "bytes": 21150,
-   "sha256": "2d3784ee4ff95537e367280df7c2bdad7cf4fa8e8a5d864ef856520b12c667db"
+   "bytes": 20790,
+   "sha256": "544f036b9d608cea935558d4edeb15d4f06da4371afe4486dff34cdf1956664b"
   },
   {
    "ligando": "QNO47b",
    "pose": "../docs/validacion/datos/QNO47b_webina.pdbqt",
    "csv": "../docs/validacion/datos/QNO47b_interacciones.csv",
-   "bytes": 29322,
-   "sha256": "52ba223c1dd3d94d785e70fc9b91677f847cb2706e7af40adcc3529cec02bc52"
+   "bytes": 28791,
+   "sha256": "cc0bc64ee6fd3159c93e06d5fea5a8607b08eac0b00d6318f06f41f5cb59fdc7"
   },
   {
    "ligando": "QNO47c",
    "pose": "../docs/validacion/datos/QNO47c_webina.pdbqt",
    "csv": "../docs/validacion/datos/QNO47c_interacciones.csv",
-   "bytes": 12376,
-   "sha256": "2327c1685125ef329ef96f754009eebe3f2e0c6ee2818c39f6c4393634d601b1"
+   "bytes": 12156,
+   "sha256": "4a983f9e40dab9335b251d9322e58b3923346d23c1458107f9c0677a8950a06f"
   },
   {
    "ligando": "T50",
    "pose": "../docs/validacion/datos/T50_webina.pdbqt",
    "csv": "../docs/validacion/datos/T50_interacciones.csv",
-   "bytes": 18042,
-   "sha256": "60460b369534a063d26a6c5c088d21b8eadf05c1e02a724a82074e6af6d65354"
+   "bytes": 17730,
+   "sha256": "ce4918f0c1e36cf80342b4404bfb56cc152b6b0dc422a6cddfd3af09641d9431"
   },
   {
    "ligando": "TBO",
    "pose": "../docs/validacion/datos/TBO_webina.pdbqt",
    "csv": "../docs/validacion/datos/TBO_interacciones.csv",
-   "bytes": 23562,
-   "sha256": "091dd14a3a41ea41c81210bd2f0d8dba451cf378d759122d73a32d387aaea7af"
+   "bytes": 23148,
+   "sha256": "070139ffbee7e7b428fc2687545a5f5e20b25171e91d333d6cfc9508724ced55"
   },
   {
    "ligando": "TNK",
    "pose": "../docs/validacion/datos/TNK_webina.pdbqt",
    "csv": "../docs/validacion/datos/TNK_interacciones.csv",
-   "bytes": 27824,
-   "sha256": "62679fdb22219f9e490a586b2f8d4b081b98b982ac7687dbc1457d8be0fd7e90"
+   "bytes": 27296,
+   "sha256": "82e90a57336f059209d7f3c5933d3e1a0bf4e2ada6b7a800480571ddc5458cc6"
   },
   {
    "ligando": "U05",
    "pose": "../docs/validacion/datos/U05_webina.pdbqt",
    "csv": "../docs/validacion/datos/U05_interacciones.csv",
-   "bytes": 23112,
-   "sha256": "5f679db89052fa0e5776f20e78df5b53d603a2bb5c194cd3a0be79732e8d912d"
+   "bytes": 22707,
+   "sha256": "aeec68c8e9eef5ba91039ae37796424654984b66be5c9b1d7f831d0bf745cafa"
   },
   {
    "ligando": "ZZE",
    "pose": "../docs/validacion/datos/ZZE_webina.pdbqt",
    "csv": "../docs/validacion/datos/ZZE_interacciones.csv",
-   "bytes": 29853,
-   "sha256": "27e93dced205532e39e8563d81680765812e0bad3a7ba4be76581efcf13d68e2"
+   "bytes": 29241,
+   "sha256": "e245691db9bdc120eb0f929f1671fb375ab47b4b5542b8f89ac089314d711f5f"
   }
- ]
+ ],
+ "nota_hashes": "los sha256 son de los bytes tal como git los guarda y como los sirve Pages (fin de linea LF). Por eso docs/validacion/datos/*.pdbqt esta declarado -text en .gitattributes: sin eso Git los reescribiria al clonar y el hash no daria en la maquina de nadie mas. Lo verifica docs/validacion/arnes/c9-text.mjs."
 }
