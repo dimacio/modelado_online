@@ -1,6 +1,6 @@
 # C9 — Visor de campaña en ChEtool alfa
 
-> **Escrito sobre el commit `60facae`.** Este documento describe el código de `alfa/` en
+> **Escrito sobre el commit `779b5b6`.** Este documento describe el código de `alfa/` en
 > ese commit; si `alfa/` cambia, `c9-sello.mjs` falla hasta que se vuelva a medir o se
 > actualice esta línea.
 >
