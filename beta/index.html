@@ -487,8 +487,12 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
     su expresión y el archivo del que salió.</p>
     <div class="estado" id="campEstado">Cargando campaña…</div>
     <p class="mono" id="campHorizonte"></p>
-    <label style="display:flex;gap:8px;align-items:center">Ligando
+    <label style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Filtrar
+      <select id="campBlanco" style="min-width:150px"></select>
+      <select id="campCondicion" style="min-width:120px"></select>
+      <input id="campBuscar" placeholder="buscar ligando…" style="min-width:140px">
       <select id="campLig" style="flex:1"></select>
+      <button id="campCSV">Bajar CSV</button>
       <input type="file" id="campArchivo" accept=".json" style="display:none">
       <button id="campCargarPropio">Cargar otro JSON</button>
     </label>
@@ -2435,7 +2439,14 @@ async function campReceptor(nombre) {
 }
 function campPintar() {
   const lig = (camp.datos.ligandos || [])[camp.actual];
-  if (!lig) return;
+  if (!lig) {
+    $('campElegida').innerHTML = '<h4>Pose elegida</h4><p class="vacio">Nada que mostrar con este filtro.</p>';
+    $('campControl').innerHTML = '<h4>Control</h4><p class="vacio">—</p>';
+    $('campClusters').innerHTML = '<h4>Clusters</h4><p class="vacio">—</p>';
+    $('campTamano').innerHTML = '<h4>¿Cuánto del orden es tamaño?</h4><p class="vacio">—</p>';
+    $('campMapa').innerHTML = '<p class="vacio">—</p>';
+    return;
+  }
   const umbral = camp.datos.meta.umbrales.poblacion_min;
   const nulo = campNulo(lig);
   const elegido = lig.elegido;
@@ -2524,16 +2535,33 @@ async function campPintarMapa(lig) {
 }
 function campLlenarSelector() {
   const sel = $('campLig');
-  sel.innerHTML = '';
-  (camp.datos.ligandos || []).forEach((l, i) => {
-    const o = document.createElement('option');
-    o.value = i;
-    o.textContent = `${l.receptor} · ${l.condicion || '—'} · ${l.nombre} (${l.archivo})`;
-    sel.appendChild(o);
-  });
-  camp.actual = 0;
+  const datos = camp.datos.ligandos || [];
+  const blancos = [...new Set(datos.map((l) => l.receptor))];
+  const condiciones = [...new Set(datos.map((l) => l.condicion))].filter(Boolean);
+  const bsel = $('campBlanco'), csel = $('campCondicion');
+  bsel.innerHTML = '<option value="">todos los blancos</option>' +
+    blancos.map((b) => `<option>${b}</option>`).join('');
+  csel.innerHTML = '<option value="">todas las cajas</option>' +
+    condiciones.map((c) => `<option>${c}</option>`).join('');
+  const pintar = () => {
+    const q = ($('campBuscar').value || '').toLowerCase();
+    const b = bsel.value, c = csel.value;
+    const idx = datos.map((l, i) => [l, i]).filter(([l]) =>
+      (!b || l.receptor === b) && (!c || l.condicion === c) &&
+      (!q || l.nombre.toLowerCase().includes(q)));
+    sel.innerHTML = '';
+    idx.forEach(([l, i]) => {
+      const o = document.createElement('option');
+      o.value = i;
+      o.textContent = `${l.receptor} · ${l.condicion || '—'} · ${l.nombre} (${l.archivo})`;
+      sel.appendChild(o);
+    });
+    camp.actual = idx.length ? idx[0][1] : -1;
+    campPintar();
+  };
+  bsel.onchange = pintar; csel.onchange = pintar; $('campBuscar').oninput = pintar;
   sel.onchange = () => { camp.actual = +sel.value; campPintar(); };
-  campPintar();
+  pintar();
 }
 function campPintarHorizonte() {
   const m = camp.datos.meta;
@@ -2553,9 +2581,29 @@ async function campCargarJSON(url) {
 async function campAbrir() {
   if (camp.abierto) return;
   camp.abierto = true;
-  try { await campCargarJSON('datos-campana/campana-dev.json'); }
-  catch (e) { campEstado('Campaña de desarrollo no disponible: ' + e + '. Usá "Cargar otro JSON".', true); }
+  try { await campCargarJSON('datos-campana/campana.json'); }
+  catch (e) {
+    try { await campCargarJSON('datos-campana/campana-dev.json'); }
+    catch (e2) { campEstado('Sin campaña publicada ni de desarrollo: ' + e2 + '. Usá "Cargar otro JSON".', true); }
+  }
 }
+$('campCSV').addEventListener('click', () => {
+  const lig = (camp.datos && camp.datos.ligandos) ? camp.datos.ligandos[camp.actual] : null;
+  if (!lig) return;
+  const filas = [['archivo', lig.archivo], ['receptor', lig.receptor], ['condicion', lig.condicion || ''],
+    ['n_corridas', lig.n_poses], ['cluster_elegido', lig.elegido ? lig.elegido.rank : ''],
+    ['poblacion_elegido', lig.elegido ? lig.elegido.n : ''],
+    ['dg_elegido', lig.elegido ? lig.elegido.mejor_dg : ''],
+    ['rmsd_referencia', lig.rmsd_elegida ?? ''], ['n_pesados', lig.n_pesados ?? '']];
+  const dgNulo = campNulo(lig);
+  if (dgNulo) filas.push(['control_' + dgNulo.condicion, (campValor(dgNulo, 'dg_elegido') || {}).numero ?? '']);
+  for (const c of lig.clusters) filas.push(['cluster_' + c.rank, `${c.n} corridas; dG ${c.mejor_dg.toFixed(2)}; media ${c.media_dg.toFixed(2)}`]);
+  const csv = filas.map((f) => f.map((x) => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = (lig.nombre + '_' + (lig.condicion || '') + '.csv').replace(/[^\w.-]+/g, '_');
+  a.click(); URL.revokeObjectURL(a.href);
+});
 $('campCargarPropio').addEventListener('click', () => $('campArchivo').click());
 $('campArchivo').addEventListener('change', async (e) => {
   const f = e.target.files[0]; if (!f) return;

@@ -10,7 +10,8 @@ const tiene = (re, nom) => {
 tiene(/<button data-p="campana">Campaña<\/button>/, 'botón de pestaña Campaña');
 tiene(/id="panel-campana"/, 'panel-campana');
 for (const id of ['campEstado','campHorizonte','campLig','campArchivo','campCargarPropio',
-                  'campElegida','campControl','campClusters','campTamano','campMapa'])
+                  'campElegida','campControl','campClusters','campTamano','campMapa',
+                  'campBlanco','campCondicion','campBuscar','campCSV'])
   tiene(new RegExp('id="' + id + '"'), 'id ' + id);
 tiene(/function leerPDBQT\(/, 'leerPDBQT intacta (motor C8)');
 tiene(/function analizar\(rec, lig\)/, 'analizar intacta (motor C8)');
