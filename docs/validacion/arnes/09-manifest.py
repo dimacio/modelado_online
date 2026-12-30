@@ -42,6 +42,9 @@ def main():
     p.add_argument('--carpeta', required=True)
     p.add_argument('--etiquetas', required=True)
     p.add_argument('--salida', required=True)
+    p.add_argument('--esperado-total', type=int, default=0,
+                   help='total de archivos de la campaña (1553): el horizonte del visor '
+                        'mostrará "N de esperado_total", no "N de lo visto"')
     args = p.parse_args()
 
     etiquetas = {}
@@ -70,9 +73,11 @@ def main():
             'n_corridas': nrun, 'centro': centro, 'sha256': sha,
         }
     with open(args.salida, 'w', encoding='utf-8') as f:
-        json.dump({'clave_por': 'ruta_relativa', 'esperados': esperados}, f, indent=1)
+        json.dump({'clave_por': 'ruta_relativa', 'esperados': esperados,
+                   'esperado_total': args.esperado_total or len(esperados)}, f, indent=1)
     print(f'manifest con {len(esperados)} entradas -> {args.salida} '
-          f'(receptor/centro/n_corridas leídos del contenido, no de los nombres)')
+          f'(receptor/centro/n_corridas leídos del contenido, no de los nombres; '
+          f'esperado_total={args.esperado_total or len(esperados)})')
 
 
 if __name__ == '__main__':

@@ -330,7 +330,7 @@ def main():
         'meta': {
             'fecha': _dt.datetime.now(_dt.timezone.utc).isoformat(),
             'n_leidos': sum(1 for a in archivos if a['estado'] == 'leido'),
-            'm_esperados': len(archivos),
+            'm_esperados': int(manifest.get('esperado_total') or len(archivos)),
             'commit_exportador': None,   # solo scripts/sellar.sh lo escribe (P.D. 3)
             'visor_commit': None,
             'umbrales': {k: umbrales[k] for k in ('poblacion_min', 'cluster_rmsd')},
