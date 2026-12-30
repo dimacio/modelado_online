@@ -27,6 +27,26 @@ con las 100 corridas de la caja ciega enteras (`campana-ciega7lbr.json`, que viv
 en el Drive del proyecto). **Los dos salieron, y salieron del
 historial**, no sólo del último commit (issue #5, acordado el 2026-12-30).
 
+**Qué quiere decir «salieron del historial», exactamente.** Ninguna rama, etiqueta ni
+ref de pull request alcanza ya esos objetos: se verificó recorriendo las seis ramas
+remotas y los `refs/pull/*/head`. El repositorio tiene cero forks. Pero reescribir la
+historia **no borra nada en GitHub**: los objetos quedan sueltos y la API los sigue
+devolviendo si se los pide por su SHA de cuarenta caracteres. Se verificó el
+2026-12-30: respondían dos commits huérfanos y once blobs —los siete `.dlg`, el
+receptor, el JSON de 4,44 MB y las dos versiones del `ranking.csv`—.
+
+El jefe de trabajos prácticos **decidió no pedirle a GitHub la recolección**
+(2026-12-30): los resultados de esa campaña dieron negativos y no justifican el
+trámite. Queda escrito acá porque es una decisión, no un olvido, y porque cambia qué
+hay que suponer: esos datos **se tratan como expuestos**. Lo que sigue siendo verdad es
+que no se llega a ellos navegando —no están en ninguna rama, ni en la vista de
+archivos, ni en la búsqueda— y que hace falta conocer el SHA para pedirlos.
+
+Nada de esto afloja la regla para lo que venga: **la próxima campaña puede no dar
+negativa**. Los patrones están en `.gitignore` y la compuerta de publicación
+([`arnes/09-publicable.mjs`](arnes/09-publicable.mjs)) falla si `git ls-files` llega a
+listar uno.
+
 Lo que queda acá es el **método**: los conversores, los arneses, el visor, los umbrales
 pre-declarados y el **sha256 de cada insumo**. Los insumos y los resultados viven del lado
 privado, en el Drive del proyecto.

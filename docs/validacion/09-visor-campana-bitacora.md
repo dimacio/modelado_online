@@ -375,3 +375,27 @@ Dos lecciones, y la segunda es la que importa:
 2. *El hash de un archivo de texto no identifica el archivo: identifica el archivo más
    una convención de fin de línea.* Un sha256 que no dice sobre qué bytes se calculó es
    una cifra con la misma forma que una verificación y ninguna de sus propiedades.
+
+## 2026-12-30 · No se pide la recolección, y por qué eso se escribe
+
+Después de verificar que dos commits huérfanos y once blobs seguían bajándose por su
+SHA, el jefe de trabajos prácticos decidió **no pedirle la recolección a GitHub**: los
+resultados de esa campaña dieron negativos y el trámite no se justifica. El repositorio
+queda público.
+
+Queda anotado por tres razones, y la tercera es la que importa.
+
+La primera, porque **es una decisión y no un olvido**. Dentro de seis meses, alguien que
+encuentre esos objetos sueltos va a querer saber si nadie se dio cuenta o si alguien
+miró y resolvió. Un pendiente que desaparece de una lista sin explicación se lee como lo
+primero.
+
+La segunda, porque **cambia qué hay que suponer**. Esos datos se tratan como expuestos
+desde ahora, sin matices: no hay un trámite en curso que vaya a cambiarlo.
+
+La tercera: la decisión **vale para estos datos, no para el método**. Lo que la vuelve
+razonable es un hecho de esta campaña —dieron negativos—, no una regla sobre qué puede
+vivir en un repositorio público. La próxima campaña puede no dar negativa, y para
+entonces la única diferencia entre que esto vuelva a pasar o no son el `.gitignore` y la
+compuerta que falla si `git ls-files` lista uno de esos patrones. Un juicio sobre el
+valor del dato no es un control; el control es lo que falla solo.
