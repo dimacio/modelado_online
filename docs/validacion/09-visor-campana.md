@@ -1,6 +1,6 @@
 # C9 — Visor de campaña en ChEtool alfa
 
-> **Escrito sobre el commit `96bd89b`.** Este documento describe el código de `alfa/` en
+> **Escrito sobre el commit `b00677b`.** Este documento describe el código de `alfa/` en
 > ese commit; si `alfa/` cambia, [`c9-sello.mjs`](arnes/c9-sello.mjs) falla hasta que se vuelva a medir o se
 > actualice esta línea.
 >
@@ -116,6 +116,44 @@ node docs/validacion/arnes/09-publicable.mjs                  # publicable SIN d
 node docs/validacion/arnes/09-publicable.mjs "<ruta>/campana.json"   # verifica ESE json como producto
 node docs/validacion/arnes/09-publicable.mjs --exige-campana  # criterio estricto: sin json sellado, no se publica
 ```
+
+## 0 ter. La campaña partida por blanco, y la serie del TP
+
+**Lo que la página publicada sirve sola** son los datos del trabajo práctico de HIV:
+las poses de Vina de los once ligandos de la serie contra la transcriptasa reversa
+**2B6A**, con sus CSV de interacciones. Son públicos en este repositorio desde antes
+del visor. El manifiesto [`alfa/datos/serie-tp.json`](../../alfa/datos/serie-tp.json)
+apunta a `docs/validacion/datos/`, donde ya viven: no se duplica un archivo. Si alguna
+pose no baja, la pantalla dice cuántas de cuántas entraron y nombra las que faltaron.
+
+**Para los 1553 `.dlg`**, la campaña se parte por blanco con
+[`scripts/particionar_campana.py`](../../scripts/particionar_campana.py). El visor baja
+el índice —chico, sin ningún ΔG— y después sólo la tajada del blanco que se esté
+mirando.
+
+Por blanco y no por caja: la condición —enfocada contra nula— es justo lo que cada
+panel compara. Partido por caja, el ligando quedaría en una tajada y su control en
+otra, y dibujar un solo panel obligaría a bajar las dos.
+
+Tres reglas, las tres con su arnés en
+[`arnes/c9-particion.mjs`](arnes/c9-particion.mjs) y en
+[`arnes/c9-logica.mjs`](arnes/c9-logica.mjs):
+
+1. **El denominador no se achica.** El `m_esperados` de la campaña entera va en el
+   índice y en cada tajada. Una tajada que no baja se marca no leída, se nombra con su
+   motivo, y el aviso dice en pantalla que el denominador no se tocó. Si dijera «N de
+   lo que llegó», una campaña a la que le faltó media tajada se leería como completa.
+2. **Identidad, no existencia.** Cada tajada va al índice con su sha256 y sus bytes, y
+   el visor lo verifica antes de usarla. Una que baja con otro contenido se descarta
+   igual que una que no está. Si el navegador no puede calcular el hash, la tajada no
+   se usa: no se degrada a confiar en que bajó.
+3. **Sólo el índice es publicable**: nombres de blanco, cuentas y hashes, cero números
+   de corrida. El arnés lo verifica buscando ΔG en el índice entero.
+
+El blanco sale del prefijo del nombre del receptor, que es **metadato**, y el índice lo
+declara así en `blanco_origen`; con `--blancos` se declara a mano. Un receptor cuyo
+nombre no empieza con un código PDB no recibe un blanco inventado: cae en una tajada
+`SIN_BLANCO`.
 
 ## 1. Qué se valida
 
