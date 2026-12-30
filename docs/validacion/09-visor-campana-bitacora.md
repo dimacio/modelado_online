@@ -399,3 +399,30 @@ vivir en un repositorio público. La próxima campaña puede no dar negativa, y 
 entonces la única diferencia entre que esto vuelva a pasar o no son el `.gitignore` y la
 compuerta que falla si `git ls-files` lista uno de esos patrones. Un juicio sobre el
 valor del dato no es un control; el control es lo que falla solo.
+
+## 2026-12-30 · Un hook no es una compuerta, y conviene no confundirlos
+
+Quedaba declarado como pendiente «un hook `pre-commit` que impida publicar sin sellar».
+Está escrito, y en el camino cambió de forma dos veces.
+
+**Pasó a ser `pre-push`, no `pre-commit`.** Lo que publica no es commitear: es empujar a
+`main`, que es la rama que sirve Pages. Un `pre-commit` que mirara el sello se quejaría
+en cada commit de trabajo, que es justo el modo en que un aviso deja de leerse. El
+`pre-commit` quedó, pero para lo otro: que no se cuele un insumo privado al índice.
+
+**Y hay que decir lo que no es.** Un hook vive en `.git/hooks` o en `core.hooksPath`:
+**no viaja con el clon** —hay que activarlo a mano— y `--no-verify` lo saltea sin
+preguntar. O sea que no cumple la condición que este proyecto le pide a una compuerta:
+fallar sola, en cualquier clon, sin que nadie se acuerde de encenderla. Las compuertas
+siguen siendo `c9-sello.mjs` y `09-publicable.mjs`.
+
+Entonces, ¿para qué sirve? Para el momento. La compuerta avisa cuando alguien la corre;
+el hook avisa **antes de que el daño sea caro**. Entre sacar un archivo del índice y
+reescribir la historia de tres ramas publicadas hay exactamente ese hook de distancia,
+y el 2026-12-30 ya sabemos cuánto cuesta el segundo camino.
+
+Se estrenó encontrando algo real: el primer push simulado a `main` abortó porque el
+documento de estado declaraba `b00677b` y `alfa/datos/serie-tp.json` había cambiado
+después. Nadie lo había notado. Es el tercer defecto del día que encuentra una
+verificación recién escrita en su primera corrida, y empieza a parecer un patrón más
+que una casualidad: *lo que no se verifica no está mal a veces, está mal casi siempre.*
