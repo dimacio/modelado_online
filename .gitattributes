@@ -8,3 +8,11 @@
 *.md text eol=lf
 *.json text eol=lf
 *.csv text eol=lf
+
+# Los insumos de validacion se guardan BYTE A BYTE. La regla de arriba (* text=auto
+# y *.csv text eol=lf) existe para que el codigo sea portable entre Windows y Linux,
+# y es correcta para el codigo; aplicada a un insumo lo reescribe y le cambia el
+# sha256, que es justo lo que la compuerta de identidad verifica. Dos reglas buenas
+# que chocan: para estos archivos gana la identidad.
+docs/validacion/datos/ranking.csv -text
+docs/validacion/datos/*.dlg -text

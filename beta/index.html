@@ -197,6 +197,11 @@ th{font:700 .56rem var(--pix);text-transform:uppercase;color:var(--tenue);backgr
 
 /* ayuda */
 #panel-ayuda{border-top:2px solid var(--tinta);padding-top:16px}
+#panel-campana.soltaAca{outline:3px dashed var(--celeste3);outline-offset:-6px}
+#panel-quimioteca,#panel-cajas,#panel-sitio,#panel-poses,#panel-candidatos{border-top:2px solid var(--tinta);padding-top:16px;display:flex;flex-direction:column;gap:16px}
+.marco-vista{border:2px solid var(--tinta);background:var(--papel);min-height:72vh}
+.marco-vista iframe{display:block;width:100%;height:72vh;border:0}
+.marco-vista:empty::after{content:"Cargando la vista…";display:block;padding:24px;color:var(--tenue)}
 /* ── Campaña (C9): visor de campaña ── */
 .campGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
 .campGrid section{border:1px solid var(--raya);border-radius:10px;padding:12px}
@@ -255,6 +260,11 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
     <button data-p="docking">Docking</button>
     <button data-p="complejo">Complejo</button>
     <button data-p="campana">Campaña</button>
+    <button data-p="quimioteca">Quimioteca</button>
+    <button data-p="cajas">Cajas</button>
+    <button data-p="sitio">Sitio</button>
+    <button data-p="poses">Poses</button>
+    <button data-p="candidatos">Candidatos</button>
     <button data-p="ayuda">Ayuda</button>
   </nav>
 
@@ -271,16 +281,18 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
             <h3>Modelado molecular, entero en el navegador</h3>
             <p class="lead">ChEtool alfa reemplaza la cadena HyperChem + MGLTools de los trabajos prácticos de QSAR y
             docking: geometría, descriptores y docking de AutoDock Vina, todo en esta pestaña. No hay nada que
-            instalar, no hace falta licencia y lo que calculás no se sube a ningún lado. Pensada para completar el
-            TP de la serie NNRTI de punta a punta, y para retomarlo donde lo dejaste: cada etapa se descarga como
-            archivo y se vuelve a cargar.</p>
+            instalar, no hace falta licencia y lo que calculás no se sube a ningún lado. Pensada para llevar una campaña de
+            docking de punta a punta y para retomarla donde la dejaste: cada etapa se descarga como archivo y
+            se vuelve a cargar.</p>
             <ol class="pasos">
-              <li><b>Elegí la estructura</b> en <em>Estructura de la serie del TP</em> —los diez NNRTI, T50 de
-                  control y EFZ-Br de diseño— o dibujala / pegá un SMILES.</li>
+              <li><b>Elegí la estructura</b> en <em>Estructura de la quimioteca</em> —las cabezas de serie de
+                  las tres familias, los dos pasos de la ruta sintética y GRL-0617 como referencia— o dibujala
+                  / pegá un SMILES.</li>
               <li><b>Calculá</b> y salen la geometría 3D y nueve descriptores; cada cálculo se suma a la tabla
                   <em>Serie</em>, que se descarga como CSV y se recarga con <em>Cargar CSV</em>.</li>
-              <li><b>Dockeá</b> contra el receptor <em>2B6A</em>: la caja del TP queda cargada sola. Guardá el
-                  <em>PDBQT de poses</em> y la <em>salida completa</em> para el informe.</li>
+              <li><b>Dockeá</b> contra los dos blancos de la campaña, que vienen con su caja:
+                  <em>PL<sup>PRO</sup> 7LBR</em> (cubo de 28,5 Å sobre Tyr264) y <em>3CL<sup>PRO</sup> 6W63</em>
+                  (18 × 21 × 23,25 Å). Guardá el <em>PDBQT de poses</em> y la <em>salida completa</em>.</li>
               <li><b>Mirá el complejo</b>: la pose dentro de la proteína y sus interacciones, medidas y listadas,
                   con su CSV para la tabla de la Sección V.</li>
             </ol>
@@ -356,8 +368,10 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
       <div class="tarjeta">
         <label>Receptor</label>
         <select id="receptor">
+          <option value="datos/PLpro_7LBR.pdbqt" selected>PLpro de SARS-CoV-2 (7LBR) — campaña</option>
+          <option value="datos/3CLpro_6W63.pdbqt">3CLpro de SARS-CoV-2 (6W63) — campaña</option>
           <option value="datos/receptor-proteasa-hiv-4LL3.pdbqt">Proteasa de HIV (4LL3) — ejemplo</option>
-          <option value="datos/2B6A_receptor.pdbqt">Transcriptasa reversa de HIV-1 (2B6A) — TP</option>
+          <option value="datos/2B6A_receptor.pdbqt">Transcriptasa reversa de HIV-1 (2B6A) — ejemplo</option>
           <option value="">Subir un .pdbqt propio…</option>
         </select>
         <input type="file" id="receptorArchivo" accept=".pdbqt" hidden>
@@ -495,6 +509,7 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
       <button id="campCSV">Bajar CSV</button>
       <input type="file" id="campArchivo" accept=".json" style="display:none">
       <button id="campCargarPropio">Cargar otro JSON</button>
+      <span class="pista" style="color:var(--tenue);font-size:.78rem">o arrastrá el archivo acá</span>
     </label>
     <div class="campGrid">
       <section id="campElegida"><h4>Pose elegida (población ≥ umbral, menor ΔG)</h4><p class="vacio">—</p></section>
@@ -507,6 +522,46 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
       <div id="campMapa"><p class="vacio">—</p></div>
     </section>
   </div>
+  <div id="panel-quimioteca" hidden>
+    <div class="tarjeta">
+      <h2>Quimioteca</h2>
+      <p class="bajada">Los 78 compuestos con su nombre, su familia y su estructura. Es la vista que ordenó la nomenclatura cuando los códigos internos dejaron de alcanzar.</p>
+    </div>
+    <div class="marco-vista" id="v-quimioteca" data-src="vistas/nombres.html"></div>
+  </div>
+
+  <div id="panel-cajas" hidden>
+    <div class="tarjeta">
+      <h2>Cajas de docking</h2>
+      <p class="bajada">Dónde cae cada caja sobre el receptor, y a qué distancia del sitio catalítico. Es la vista con la que se descartó 7QCH como receptor productivo.</p>
+    </div>
+    <div class="marco-vista" id="v-cajas" data-src="vistas/cajas.html"></div>
+  </div>
+
+  <div id="panel-sitio" hidden>
+    <div class="tarjeta">
+      <h2>Mapeo del sitio</h2>
+      <p class="bajada">El bolsillo residuo por residuo. Es la vista que mostró que el surco BL2 de 7QCH está cerrado respecto de 7LBR.</p>
+    </div>
+    <div class="marco-vista" id="v-sitio" data-src="vistas/sitio.html"></div>
+  </div>
+
+  <div id="panel-poses" hidden>
+    <div class="tarjeta">
+      <h2>Poses y clusters</h2>
+      <p class="bajada">Las 50 corridas de cada ligando reagrupadas a 1,0 Å. Es la vista que hizo visible por qué el criterio de pose no puede ser el mínimo global suelto.</p>
+    </div>
+    <div class="marco-vista" id="v-poses" data-src="vistas/poses.html"></div>
+  </div>
+
+  <div id="panel-candidatos" hidden>
+    <div class="tarjeta">
+      <h2>Candidatos</h2>
+      <p class="bajada">Los compuestos que pasaron cada filtro y el motivo de los que no. Es la vista del cierre de la campaña de MD.</p>
+    </div>
+    <div class="marco-vista" id="v-candidatos" data-src="vistas/candidatos.html"></div>
+  </div>
+
   <div id="panel-ayuda" hidden>
     <div class="columnas-res">
       <div class="pila">
@@ -549,8 +604,9 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
             <ol>
               <li>El ligando sale del SMILES de la primera pestaña: se le agregan hidrógenos a pH 7,4 y se
                   convierte a PDBQT con su árbol de torsiones.</li>
-              <li>Elegí el receptor (4LL3 de ejemplo, 2B6A del TP con su caja precargada) o subí un
-                  <code>.pdbqt</code> propio.</li>
+              <li>Elegí el receptor. <em>PL<sup>PRO</sup> 7LBR</em> y <em>3CL<sup>PRO</sup> 6W63</em> son los
+                  blancos de la campaña y traen la caja que se corrió; 4LL3 y 2B6A quedan como ejemplos.
+                  También podés subir un <code>.pdbqt</code> propio.</li>
               <li>La <em>caja</em> define dónde busca Vina: centro y tamaño en ångström. Si no sabés el centro,
                   usá el centroide del ligando cristalográfico.</li>
               <li><em>Exhaustiveness</em> es cuánto insiste la búsqueda: 8 es el valor por defecto de Vina,
@@ -564,15 +620,15 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
                   <em>Distancias</em> prende las etiquetas y <em>Encuadrar</em> vuelve a centrar en el ligando.</li>
               <li>La tabla de interacciones se baja como CSV.</li>
             </ol>
-            <h4>Terminar el TP de forma remota</h4>
+            <h4>Llevar una campaña sin instalar nada</h4>
             <ol>
-              <li>Elegí la estructura en <em>Estructura de la serie del TP</em> (los diez NNRTI, más T50 de
-                  control y EFZ-Br de diseño) y apretá <em>Calcular</em>. La tabla <em>Serie</em> se descarga
+              <li>Elegí la estructura en <em>Estructura de la quimioteca</em> (las tres familias, la ruta
+                  sintética y GRL-0617) y apretá <em>Calcular</em>. La tabla <em>Serie</em> se descarga
                   como CSV y se puede volver a <em>Cargar CSV</em> otro día: los archivos son el estado, nada
-                  se guarda en la nube.</li>
-              <li>En <em>Docking</em>, elegí el receptor <em>2B6A</em>: la caja del TP queda cargada sola.
-                  Al terminar, descargá el <em>PDBQT de poses</em> y la <em>salida completa</em> (parámetros y
-                  log de Vina) para el informe.</li>
+                  se guarda en la nube. Eso es lo que da continuidad entre la máquina de casa y neocortex.</li>
+              <li>En <em>Docking</em>, <em>PL<sup>PRO</sup> 7LBR</em> queda elegido con su caja. Al terminar,
+                  descargá el <em>PDBQT de poses</em> y la <em>salida completa</em> (parámetros y log de Vina):
+                  esos dos archivos son el insumo que después las compuertas verifican.</li>
               <li>En <em>Complejo</em>, cargá las poses descargadas (o usá las del último docking) y bajá el
                   <em>CSV de interacciones</em>. Para seguir en otra máquina alcanza con el CSV de descriptores
                   y los PDBQT de poses.</li>
@@ -678,18 +734,14 @@ const BASE_OCC = 'https://cdn.jsdelivr.net/npm/@peterspackman/occjs@0.9.7/dist/'
 const AU2D = 2.541746473, HA2EV = 27.211386;
 
 const EJEMPLOS = [
-  ['GFA (3DLE)',            'O=C(COc1ccc(Cl)cc1C(=O)c1ccccc1)Nc1ccccc1'],
-  ['EFZ — efavirenz',       'O=C1Nc2ccc(Cl)cc2[C@@](C#CC2CC2)(C(F)(F)F)O1'],
-  ['TBO — 8-Cl-TIBO',       'CC(C)=CCN1Cc2c(Cl)ccc3[nH]c(=S)n(c23)C[C@@H]1C'],
-  ['TNK — emivirina',       'CC(C)c1c(Cc2ccccc2)n(COCc2ccccc2)c(=O)[nH]c1=O'],
-  ['NVP — nevirapina',      'Cc1ccnc2c1NC(=O)c1cccnc1N2C1CC1'],
-  ['HBQ (2OPP)',            'CC[C@H]1C(=O)Nc2ccc(F)cc2N1C(=O)OC(C)C'],
-  ['QNO47b',                'COC(=O)N[C@@H]1C(=O)Nc2ccc(Cl)cc2[C@]1(C#CC1CC1)C(F)(F)F'],
-  ['U05 (1RTH)',            'CCN1c2cc([N+](=O)[O-])ccc2N(C)C(=O)c2cccnc21'],
-  ['ZZE — lersivirina',     'CCc1nn(CCO)c(CC)c1Oc1cc(C#N)cc(C#N)c1'],
-  ['QNO47c',                'CC(=O)N[C@@H]1C(=O)Nc2ccc(Cl)cc2[C@]1(C#CC1CC1)C(F)(F)F'],
-  ['T50 — control (cristal 2B6A)', 'Cc1cccc2c1nc(-c1c(F)cccc1F)n2Cc1c(F)cccc1F'],
-  ['EFZ-Br — compuesto de diseño', 'O=C1Nc2ccc(Br)cc2[C@@](C#CC2CC2)(C(F)(F)F)O1'],
+  ["GRL-0617 — referencia de PLpro", "Cc1ccc(N)cc1C(=O)N[C@H](C)c1cccc2ccccc12"],  // C20H20N2O
+  ["tdz01 — tiosemicarbazona de partida", "Clc1cccc(/C=N/NC(=S)N)c1"],  // C8H8ClN3S
+  ["tdz01 — tiadiazol aromatizado", "CC(=O)Nc1nnc(-c2cccc(Cl)c2)s1"],  // C10H8ClN3OS
+  ["andamiaje tiadiazolina (Aridoss 2008)", "COc1cccc(c1)C1SC(NC(C)=O)=NN1C(C)=O"],  // C13H15N3O3S
+  ["tdz03 — candidato de 7LBR", "Cc1ccccc1C(=O)Nc1nnc(-c2cccc(Cl)c2)s1"],  // C16H12ClN3OS
+  ["fenotiazina — cabeza de serie", "O=C(CCl)N1c2ccccc2Sc2ccc(Cl)cc21"],  // C14H9Cl2NOS
+  ["quinoxalinona — cabeza de serie", "O=C1Nc2ccccc2N(C(C)=O)C1"],  // C10H10N2O2
+  ["quinoxalina-tiona", "S=C1Nc2ccccc2NC1"],  // C8H8N2S
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -707,7 +759,7 @@ function leerError(e) {
 window.__geo = () => geo;   // para inspección y pruebas
 
 $('ejemplos').innerHTML =
-  '<label for="serieTP" style="font:700 .62rem var(--pix);text-transform:uppercase;color:var(--tenue)">Estructura de la serie del TP</label>' +
+  '<label for="serieTP" style="font:700 .62rem var(--pix);text-transform:uppercase;color:var(--tenue)">Estructura de la quimioteca</label>' +
   '<select id="serieTP"><option value="">— elegí una —</option>' +
   EJEMPLOS.map(([n], i) => `<option value="${i}">${n}</option>`).join('') +
   '</select>';
@@ -1169,16 +1221,46 @@ $('alDibujo').addEventListener('click', () => {
   } catch (e) { estado('SMILES inválido: ' + e, true); }
 });
 
+// ─────────────────── vistas de la campaña (montaje perezoso) ───────────────────
+// Cada vista es una página entera de 0,2 a 0,6 MB. Se montan al tocar su pestaña
+// y no antes: montarlas todas al abrir costaria 1,6 MB que casi nadie mira.
+const vistasPuestas = new Set();
+function montarVista(p) {
+  const caja = $('v-' + p);
+  if (!caja || vistasPuestas.has(p)) return;
+  const src = caja.dataset.src;
+  if (!src) return;
+  vistasPuestas.add(p);
+  // Las vistas no viajan en este repositorio: son resultados de la campaña y
+  // viven en el Drive del proyecto. Acá va el código que las muestra. Si el
+  // archivo no está, se dice; no se deja un marco vacío.
+  fetch(src, { method: 'HEAD' })
+    .then((r) => { if (!r.ok) throw new Error(String(r.status)); poner(); })
+    .catch(() => {
+      caja.innerHTML =
+        '<p class="campAviso" style="padding:24px">Esta vista no está en el repositorio: ' +
+        'es un resultado de la campaña y viaja aparte, en el Drive del proyecto. ' +
+        'Copiá <code>' + src + '</code> al lado de esta página y aparece.</p>';
+    });
+  function poner() {
+    const marco = document.createElement('iframe');
+    marco.src = src;
+    marco.loading = 'lazy';
+    marco.title = p;
+    caja.appendChild(marco);
+  }
+}
+
 // ───────────────────────────── pestañas ─────────────────────────────
 let dockingPreparado = false;
 $('pestanas').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   [...$('pestanas').children].forEach((x) => x.classList.toggle('activa', x === b));
-  $('panel-descriptores').hidden = b.dataset.p !== 'descriptores';
-  $('panel-docking').hidden = b.dataset.p !== 'docking';
-  $('panel-complejo').hidden = b.dataset.p !== 'complejo';
-  $('panel-campana').hidden = b.dataset.p !== 'campana';
-  $('panel-ayuda').hidden = b.dataset.p !== 'ayuda';
+  [...$('pestanas').children].forEach((x) => {
+    const panel = $('panel-' + x.dataset.p);
+    if (panel) panel.hidden = x !== b;
+  });
+  montarVista(b.dataset.p);
   if (b.dataset.p === 'complejo') mostrarComplejo();
   if (b.dataset.p === 'campana') campAbrir();
   if (b.dataset.p === 'docking' && !dockingPreparado) {
@@ -1199,8 +1281,13 @@ function cargarScript(src) {
   });
 }
 
-// caja sugerida por receptor: al elegir 2B6A quedan los parámetros del TP
+// caja sugerida por receptor: los dos de ejemplo traen la suya; un receptor propio se configura a mano
 const CAJA_POR_RECEPTOR = {
+  // 7LBR: caja «cat» de la campaña, centrada sobre Tyr264, cubo de 28,5 A de lado.
+  // La otra caja del proyecto es BL2 (centroide de XT7): cx 1.873, cy 12.823, cz 35.790.
+  'datos/PLpro_7LBR.pdbqt': { cx: -3.437, cy: 11.612, cz: 33.014, sx: 28.5, sy: 28.5, sz: 28.5, ex: 8 },
+  // 6W63: del gridbox de la campana (npts 48x56x62, spacing 0.375 -> 18 x 21 x 23,25 A)
+  'datos/3CLpro_6W63.pdbqt': { cx: -19.343, cy: 18.299, cz: -27.242, sx: 18, sy: 21, sz: 23.25, ex: 8 },
   'datos/receptor-proteasa-hiv-4LL3.pdbqt': { cx: -9.815, cy: 15.200, cz: 26.964, sx: 20, sy: 20, sz: 20, ex: 8 },
   'datos/2B6A_receptor.pdbqt': { cx: 145.876, cy: -24.851, cz: 74.796, sx: 31, sy: 31, sz: 31, ex: 10 },
 };
@@ -1213,6 +1300,9 @@ function aplicarCaja(v) {
 }
 
 async function prepararDocking() {
+  // la caja va primero: aunque Vina no pueda arrancar, los campos tienen que
+  // mostrar la caja del receptor elegido y no la del anterior
+  aplicarCaja($('receptor').value);
   if (!self.crossOriginIsolated) {
     $('panel-docking').querySelector('.columnas').insertAdjacentHTML('beforebegin',
       '<div class="aviso">El docking necesita las cabeceras COOP y COEP, que habilitan <code>SharedArrayBuffer</code>. ' +
@@ -1232,7 +1322,6 @@ async function prepararDocking() {
   OB = mod;
   dockEstado('Cargando Vina…');
   WEBINA = (await import('./lib/Webina/vina.1.0.5.js')).default;
-  aplicarCaja($('receptor').value);
   receptorTxt = await (await fetch($('receptor').value)).text();
   $('receptorEstado').textContent = `Receptor cargado: ${receptorTxt.split('\n').length} líneas.`;
   $('dockear').disabled = false;
@@ -2224,7 +2313,7 @@ async function mostrarComplejo() {
   if (!posesC.length && ultimaPose) cargarPoses(ultimaPose, 'del último docking');
   if (!posesC.length) { cEstado('Todavía no hay poses.'); return; }
   if (!receptorTxt) {
-    try { receptorTxt = await (await fetch($('receptor').value || 'datos/receptor-proteasa-hiv-4LL3.pdbqt')).text(); }
+    try { receptorTxt = await (await fetch($('receptor').value || 'datos/PLpro_7LBR.pdbqt')).text(); }
     catch { cEstado('No se pudo cargar el receptor.', true); return; }
   }
   if (claveRender !== `${conjActual}|${+$('poseSel').value}|${modoVista}`) repintar();
@@ -2438,7 +2527,7 @@ async function campReceptor(nombre) {
   camp.receptores[archivo] = await r.text();
   return camp.receptores[archivo];
 }
-function campPintar() {
+function campPintarCrudo() {
   const lig = (camp.datos.ligandos || [])[camp.actual];
   if (!lig) {
     $('campElegida').innerHTML = '<h4>Pose elegida</h4><p class="vacio">Nada que mostrar con este filtro.</p>';
@@ -2492,7 +2581,9 @@ function campPintar() {
   for (const c of lig.clusters) {
     const pct = 100 * c.n / total, bajo = pct < 100 * umbral;
     const esElegido = elegido && c.rank === elegido.rank;
-    const tit = `cluster ${c.rank} · corridas ${c.runs.join(',')} · ${lig.archivo}`;
+    // sin lista de corridas no se rellena con una vacia: se dice que no esta
+    const corridas = Array.isArray(c.runs) ? c.runs.join(',') : 'no están en este archivo';
+    const tit = `cluster ${c.rank} · corridas ${corridas} · ${lig.archivo}`;
     html += `<tr class="${esElegido ? 'elegida' : ''}" title="${tit}">
       <td class="l">${c.rank}${bajo ? ' <span title="bajo el umbral de población">⚠</span>' : ''}${esElegido ? ' ✓' : ''}</td>
       <td>${c.n}</td><td>${pct.toFixed(0)}</td><td>${c.mejor_dg.toFixed(2)}</td><td>${c.media_dg.toFixed(2)}</td></tr>`;
@@ -2536,6 +2627,39 @@ async function campPintarMapa(lig) {
   html += '</table><p class="campExpr">Contactos medidos con el motor de C8 (mismos criterios geométricos) sobre la pose elegida.</p>';
   mapa.innerHTML = html;
 }
+// Un JSON al que le falta un campo no tiene que tirar abajo la vista entera: eso deja
+// la pantalla a medio pintar y el error arriba, lejos del panel que fallo. Aca cada
+// panel que no se pudo pintar dice que le falto, y los demas se pintan igual.
+const CAMP_PANELES = ['campElegida', 'campControl', 'campClusters', 'campTamano', 'campMapa'];
+function campPintar() {
+  const antes = {};
+  CAMP_PANELES.forEach((id) => { const e = $(id); antes[id] = e ? e.innerHTML : null; });
+  try {
+    campPintarCrudo();
+  } catch (e) {
+    const leido = (String(e.message || e).match(/reading '([^']+)'/) || [])[1];
+    // 'toFixed' y amigos son metodos, no campos: lo que falta es el dato de abajo
+    const METODOS = ['toFixed', 'join', 'map', 'length', 'filter', 'forEach', 'slice'];
+    const motivo = !leido ? String(e.message || e)
+      : METODOS.includes(leido)
+        ? 'este archivo no trae un dato que ese panel necesita (falló al usarlo con «'
+          + leido + '»)'
+        : 'a este archivo le falta «' + leido + '»';
+    CAMP_PANELES.forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      // solo los que quedaron sin pintar o a medio pintar
+      if (el.innerHTML === antes[id] || !el.innerHTML.trim()) {
+        const t = el.querySelector('h4');
+        el.innerHTML = (t ? t.outerHTML : '') +
+          '<p class="campAviso">No se pudo mostrar: ' + motivo + '.</p>';
+      }
+    });
+    campEstado('Falta un dato en el archivo: ' + motivo +
+               '. Lo que sí está se muestra igual.', true);
+  }
+}
+
 function campLlenarSelector() {
   const sel = $('campLig');
   const datos = camp.datos.ligandos || [];
@@ -2568,9 +2692,20 @@ function campLlenarSelector() {
 }
 function campPintarHorizonte() {
   const m = camp.datos.meta;
-  $('campHorizonte').textContent = `${m.n_leidos} de ${m.m_esperados} archivos leídos`
+  $('campHorizonte').textContent =
+    `${m.n_leidos} de ${m.m_esperados} ${m.fuente_declarada || 'archivos leídos'}`
     + ` · exportado ${m.fecha}` + ` · exportador ${m.commit_exportador || 'sin sellar'}`
     + ` · visor ${m.visor_commit || 'sin sellar'}`;
+  // un JSON derivado de una tabla no se puede regenerar desde el insumo: que se lea
+  // en pantalla, al lado de los números, y no sólo adentro del archivo
+  const avisoViejo = $('campDerivado');
+  if (avisoViejo) avisoViejo.remove();
+  if (m.ADVERTENCIA) {
+    const d = document.createElement('div');
+    d.id = 'campDerivado'; d.className = 'aviso';
+    d.textContent = m.ADVERTENCIA;
+    $('campHorizonte').insertAdjacentElement('afterend', d);
+  }
 }
 async function campCargarJSON(url) {
   const r = await fetch(url);
@@ -2586,8 +2721,19 @@ async function campAbrir() {
   camp.abierto = true;
   try { await campCargarJSON('datos-campana/campana.json'); }
   catch (e) {
+    // si los ligandos ya estan, el JSON se leyo bien y lo que fallo es el pintado:
+    // decir eso, y no "no hay campaña", que manda a buscar un archivo que si esta
+    if (camp.datos && Array.isArray(camp.datos.ligandos) && camp.datos.ligandos.length) {
+      campEstado('La campaña se leyó (' + camp.datos.ligandos.length +
+                 ' corridas) pero falló al mostrarla: ' + e, true);
+      return;
+    }
     try { await campCargarJSON('datos-campana/campana-dev.json'); }
-    catch (e2) { campEstado('Sin campaña publicada ni de desarrollo: ' + e2 + '. Usá "Cargar otro JSON".', true); }
+    catch (e2) {
+      campEstado('No hay campaña en esta copia. Los datos de la campaña no viajan ' +
+                 'en el repositorio: están en el Drive del proyecto. Cargá el ' +
+                 'campana.json con el botón o arrastrándolo acá.', true);
+    }
   }
 }
 $('campCSV').addEventListener('click', () => {
@@ -2608,14 +2754,48 @@ $('campCSV').addEventListener('click', () => {
   a.click(); URL.revokeObjectURL(a.href);
 });
 $('campCargarPropio').addEventListener('click', () => $('campArchivo').click());
-$('campArchivo').addEventListener('change', async (e) => {
-  const f = e.target.files[0]; if (!f) return;
+$('campArchivo').addEventListener('change', (e) => campTomarArchivo(e.target.files[0]));
+
+// un solo camino para el archivo, venga del selector o de arrastrarlo
+async function campTomarArchivo(f) {
+  if (!f) return;
+  if (/\.dlg$/i.test(f.name)) {
+    // un .dlg no es la campaña: decirlo, en vez de fallar con "JSON invalido"
+    campEstado('«' + f.name + '» es un .dlg, no un campana.json. El .dlg es el insumo: ' +
+               'hay que pasarlo por el exportador, que es el que calcula los clusters y ' +
+               'deja cada numero con su expresion.', true);
+    return;
+  }
   try {
-    camp.datos = JSON.parse(await f.text());
+    const d = JSON.parse(await f.text());
+    if (!d || !Array.isArray(d.ligandos)) {
+      campEstado('«' + f.name + '» es JSON valido pero no tiene la lista «ligandos»: ' +
+                 'no parece una campaña exportada.', true);
+      return;
+    }
+    camp.datos = d;
     campPintarHorizonte(); campLlenarSelector();
     campEstado('JSON cargado: ' + f.name);
   } catch (err) { campEstado('JSON inválido: ' + err, true); }
-});
+}
+
+// arrastrar el archivo sobre el panel
+(function () {
+  const zona = $('panel-campana');
+  if (!zona) return;
+  const frenar = (e) => { e.preventDefault(); e.stopPropagation(); };
+  ['dragenter', 'dragover'].forEach((ev) => zona.addEventListener(ev, (e) => {
+    frenar(e); zona.classList.add('soltaAca');
+  }));
+  ['dragleave', 'drop'].forEach((ev) => zona.addEventListener(ev, (e) => {
+    frenar(e); if (ev === 'dragleave' && zona.contains(e.relatedTarget)) return;
+    zona.classList.remove('soltaAca');
+  }));
+  zona.addEventListener('drop', (e) => {
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    campTomarArchivo(f);
+  });
+})();
 window.__campana = () => ({   // para inspección y pruebas (como window.__complejo)
   horizonte: $('campHorizonte').textContent,
   nLigandos: (camp.datos && camp.datos.ligandos) ? camp.datos.ligandos.length : 0,
