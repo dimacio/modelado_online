@@ -2584,11 +2584,11 @@ async function campCargarJSON(url) {
 async function campAbrir() {
   if (camp.abierto) return;
   camp.abierto = true;
-  try { await campCargarJSON('datos-campana/campana.json'); }
-  catch (e) {
-    try { await campCargarJSON('datos-campana/campana-dev.json'); }
-    catch (e2) { campEstado('Sin campaña publicada ni de desarrollo: ' + e2 + '. Usá "Cargar otro JSON".', true); }
-  }
+  // Decisión de publicación (issue #5): la página pública NO carga campañas.
+  // La pestaña abre vacía, con el mensaje y el botón de carga. De la campaña no
+  // se publica ni un ΔG; quien la tiene, la arrastra desde su máquina.
+  campEstado('Sin campaña cargada: arrastrá un JSON de campaña con el botón '
+    + '"Cargar otro JSON" (la página pública no embebe resultados de la campaña).');
 }
 $('campCSV').addEventListener('click', () => {
   const lig = (camp.datos && camp.datos.ligandos) ? camp.datos.ligandos[camp.actual] : null;

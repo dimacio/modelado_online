@@ -15,6 +15,9 @@ def fallar(msg):
 
 
 def main():
+    if len(sys.argv) < 3:
+        print('uso: python3 09-schema.py <campaña.json> <umbrales-c9.json>')
+        sys.exit(2)
     estado, umbrales_ruta = sys.argv[1], sys.argv[2]
     with open(estado, encoding='utf-8') as f:
         d = json.load(f)

@@ -12,7 +12,7 @@ Dos modos:
                                ligando, receptor, condicion, centro_x, centro_y,
                                centro_z, receptor_archivo. El apareo es por CONTENIDO:
                                el ligando declarado adentro y el grid center declarado
-                               adentro (tolerancia 0,01 Å). La caja nula se deriva de la
+                               adentro (tolerancia 0,011 Å). La caja nula se deriva de la
                                GEOMETRÍA: --centroides {receptor: [cx,cy,cz]} define el
                                centroide de cada proteína, y un .dlg cuyo centro es
                                2×centroide − centro_activo del registro se atribuye a la

@@ -45,11 +45,10 @@ const entorno = { $, fetch: fetchStub, leerPDBQT, analizar,
 globalThis.window = globalThis;
 
 const fn = new Function('$', 'fetch', 'leerPDBQT', 'analizar', 'document', 'URL', 'Blob', 'window',
-  bloque + '\n; return { camp, campPintar, campRho, campNulo, campPintarMapa, campValor, campAbrir };');
+  bloque + '\n; return { camp, campPintar, campRho, campNulo, campPintarMapa, campValor, campAbrir, campCargarJSON };');
 const api = fn(entorno.$, entorno.fetch, entorno.leerPDBQT, entorno.analizar,
                entorno.document, entorno.URL, entorno.Blob, entorno.window);
-const { camp, campPintar, campRho, campPintarMapa, campAbrir } = api;
-await campAbrir();   // el flujo real de apertura de la pestaña
+const { camp, campPintar, campRho, campPintarMapa } = api;
 
 let fallos = 0;
 const ok = (nombre, cond, detalle) => {
@@ -57,6 +56,12 @@ const ok = (nombre, cond, detalle) => {
   if (!cond) fallos += 1;
 };
 
+// la página pública NO auto-carga campañas (issue #5): campAbrir deja el mensaje
+// y el botón; acá se carga el JSON dev a mano, como haría un usuario
+await api.campAbrir();
+ok('pestaña pública abre vacía (sin auto-carga)', elems.get('campEstado').textContent.includes('Sin campaña cargada'),
+   elems.get('campEstado').textContent);
+await api.campCargarJSON('datos-campana/campana-dev.json');
 ok('JSON dev cargado (4 ligandos)', camp.datos.ligandos.length === 4, camp.datos.ligandos.length);
 const m = camp.datos.meta;
 ok('horizonte N de M', elems.get('campHorizonte').textContent.includes(`${m.n_leidos} de ${m.m_esperados}`),

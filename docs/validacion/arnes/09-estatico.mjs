@@ -1,6 +1,10 @@
 // verifica estáticamente que la pestaña Campaña no rompe la cadena existente:
 // IDs presentes, funciones del motor de contactos intactas y ganchos de C7 intactos.
 import fs from 'fs';
+if (process.argv.length < 3) {
+  console.log('uso: node 09-estatico.mjs <beta/index.html>');
+  process.exit(2);
+}
 const t = fs.readFileSync(process.argv[2], 'utf-8');
 const tiene = (re, nom) => {
   const ok = re.test(t);
