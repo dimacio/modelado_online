@@ -1,11 +1,20 @@
-# C9 — Visor de campaña en la pestaña Complejo
+# C9 — Visor de campaña en ChEtool alfa
 
+> **Escrito sobre el commit `__COMMIT__`.** Este documento describe el código de `alfa/` en
+> ese commit; si `alfa/` cambia, `c9-sello.mjs` falla hasta que se vuelva a medir o se
+> actualice esta línea.
+>
+> **Archivo de modo «estado»** (punto 4 de la P.D. 2): se **reescribe** para que diga lo que
+> es verdad hoy. Lo que pasó queda en los otros dos, que sólo crecen:
+> [`09-visor-campana-registro.md`](09-visor-campana-registro.md) (cada corrida, con su
+> comando y su archivo crudo) y
+> [`09-visor-campana-bitacora.md`](09-visor-campana-bitacora.md) (lo que salió mal, fechado).
+>
 > **Pre-registro, escrito antes de correr nada**, el 30 de diciembre de 2026. Los criterios
-> de la sección 5 quedan fijados de antemano, como manda
-> [`00-protocolo.md`](00-protocolo.md). Si se ajustan después de acordarlos con el usuario,
-> el ajuste queda anotado acá **con su fecha y antes de la corrida**, no después. Los
-> criterios de la sección 5 **no se tocaron** después de fijarlos; los resultados se
-> agregaron en la sección 7 el mismo día, después de correr.
+> de la sección 5 quedaron fijados de antemano, como manda
+> [`00-protocolo.md`](00-protocolo.md), y **no se tocaron** después; los resultados se
+> agregaron en la sección 7 el mismo día, después de correr. Los umbrales están
+> pre-declarados con su fecha en [`datos/c9-umbrales.json`](datos/c9-umbrales.json).
 
 Esto vive en **ChEtool alfa** (`alfa/`), el canal de pruebas, no en ChEtool (`app/`).
 

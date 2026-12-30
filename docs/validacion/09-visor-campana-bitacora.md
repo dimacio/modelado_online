@@ -1,0 +1,142 @@
+# C9 — Bitácora
+
+> **Archivo de modo «agregar con fecha»** (punto 4 de la P.D. 2). Acá sólo se agregan
+> entradas fechadas al final. Nada se reescribe ni se borra: una entrada equivocada se
+> corrige con una entrada nueva que dice que la anterior estaba mal.
+> El estado está en [`09-visor-campana.md`](09-visor-campana.md) (ése sí se reescribe) y el
+> registro de corridas en [`09-visor-campana-registro.md`](09-visor-campana-registro.md).
+>
+> El valor de este archivo está en lo que salió mal. Si sólo dijera lo que salió bien no
+> haría falta escribirlo.
+
+## 2026-12-30 · Empecé en el repositorio equivocado
+
+Busqué el repositorio en el Drive, en `Proyectos activos 2027/Medicinal/QuEtool -
+materiales TP reconstruidos/modelado_online`, y trabajé un rato ahí antes de darme cuenta
+de que esa copia está parada en noviembre y **no tiene `beta/`**. El repositorio vivo es
+`C:/Users/dimas/Repos/modelado_online`. Lo que me puso sobre aviso no fue ninguna
+verificación: fue que el directorio del canal de pruebas no existía donde el README decía.
+
+**Lo que aprendí:** verificar la identidad del repositorio (que tenga los directorios que
+el README promete) antes de leer una línea de código, no después. Es el punto 10 de la
+P.D. 2 aplicado al repositorio mismo: la carpeta se llamaba igual y no era.
+
+## 2026-12-30 · Contaminación entre ramas: lo que vi de la rama del otro modelo
+
+**Esto es lo más importante de esta bitácora y va con todas las letras.**
+
+Antes de que llegara la addenda de aislamiento, mientras buscaba dónde trabajar, hice
+`git status` y `git log` en `C:/Users/dimas/Repos/modelado_online` y encontré que **otro
+agente estaba commiteando en vivo** en la rama `deepseek/visor-campana` (vi aparecer el
+commit `45a23b3` entre dos `git status` consecutivos). En ese momento no existía todavía la
+regla de no mirar esa rama. Alcancé a ver:
+
+- el `git log` y el `git status` de esa rama, y el mensaje del commit `45a23b3`;
+- el diff del renombre QuEtool → ChEtool en `README.md` y `app/index.html`;
+- la nota de renombre que agregó al principio de `docs/validacion/08-mapa-contactos.md`;
+- **las primeras ~60 líneas de su `docs/validacion/09-visor-campana.md`**: el encabezado de
+  pre-registro, las secciones «Qué se valida», «Qué no se valida» y «Materiales», y el
+  comienzo de su criterio C9.1.
+
+**No vi nada de su implementación**, porque en ese momento no había: su commit era el
+renombre y el pre-registro, no el visor.
+
+**Por qué importa y no lo tapo:** la estructura de mi propio pre-registro (secciones «Qué se
+valida» / «Qué no se valida» / «Materiales») sale del formato de `01-08` de este mismo
+repositorio, que es lo que manda `00-protocolo.md`, pero **vi la suya antes de escribir la
+mía** y no puedo demostrar que no me haya influido. Para el A/B cruzado esto es un sesgo a
+favor de que las dos se parezcan, y quien compare tiene que saberlo. Desde que llegó la
+addenda no volví a mirar esa rama, y para asegurarme trabajo en un clon aparte
+(`modelado_online-claude`) donde esa rama ni siquiera existe.
+
+## 2026-12-30 · El arnés de reglas encontró un bug real, y no era de estilo
+
+La prueba R2 quedó en 16 de 17 y no por una tolerancia: el veredicto «otro bolsillo» miraba
+los contactos de **todo el grupo de caja** en vez de los de las corridas rotuladas `nula`.
+Con la caja nula en su propio centro el resultado era el mismo, así que no se notaba. Pero
+si la nula comparte caja con las corridas normales —que es el caso de la campaña real que
+motivó todo esto— habría declarado «otro bolsillo» por los contactos de las corridas
+normales, o sea habría dado por probado el control con la evidencia del experimento.
+
+Es el error más caro que podía tener este visor: el que hace que el control parezca cumplido.
+Lo encontró una entrada sintética de cinco líneas, no los 100 archivos reales.
+
+## 2026-12-30 · La medición de C9.5 medía lo que no era
+
+Primera medición: 28 ms. Estaba midiendo sólo el `innerHTML`, no la bajada del JSON ni el
+parseo. El número no estaba mal, estaba midiendo otra cosa que la que decía medir. Cambié el
+cronómetro al clic del usuario y dio 46–61 ms. Un número correcto de la cosa equivocada es
+peor que ninguno, porque parece evidencia.
+
+## 2026-12-30 · No pude subir un `.dlg` a mano en el navegador, y no lo rodeé
+
+Para C9.3 quise cargar un `.dlg` local en el formulario de la pestaña para comprobar que lo
+que muestra la pantalla es lo que dice el archivo. El modo automático bloqueó la subida de
+archivos. **No busqué la vuelta**: lo declaré como limitación del entorno y cubrí C9.3 por
+el camino más fuerte, que es el arnés reabriendo y recalculando **las 100** corridas contra
+el archivo en disco, SHA-256 incluido, en vez de tres al azar a mano.
+
+## 2026-12-30 · Decisión del usuario: el canal se llama «ChEtool alfa»
+
+Yo había puesto «ChEtool beta» traduciendo BetaTools. El usuario corrigió: **alfa**, «porque
+todavía no lo probó nadie». Beta implica que ya pasó por manos de usuarios y este canal no.
+El motivo queda escrito en `README.md`, en `alfa/README.md` y en la landing, no sólo el
+nombre.
+
+## 2026-12-30 · Decisión del usuario: `beta/` pasa a `alfa/`, sabiendo el costo
+
+Le planteé el costo de renombrar también el directorio, no sólo los textos:
+
+- cambian las rutas servidas y hay que tocar `servidor.py`;
+- cambian los enlaces de la landing;
+- **se rompen las URLs que la cátedra haya guardado** apuntando a `/beta/`;
+- la rama diverge estructuralmente de la del otro modelo, lo que ensucia el A/B.
+
+Contestó **«cambia todo»**. Alcance acordado: entra el directorio y todo lo visible; **no**
+entran los nombres de archivos de datos ya validados ni los números de `docs/validacion/`.
+El renombre fue en su propio commit declarado (`a50fb17`, 15 renames con `git mv` para no
+perder la historia), separado del visor.
+
+**Verificación después del renombre**, porque el síntoma de una ruta vieja acá no es un 404
+sino que el docking no corre: con `servidor.py` en el puerto 8768, `crossOriginIsolated ===
+true`, `SharedArrayBuffer` disponible, los 7 recursos del docking con 200, y la pestaña
+Docking llegó a «Listo.» con Webina y OpenBabel cargados.
+
+## 2026-12-30 · La P.D. 2 me hizo tirar trabajo, y estuvo bien
+
+El esquema 1 del JSON guardaba números pelados. El punto 2 pide que cada número lleve su
+expresión, así que **el esquema cambió entero**: todo valor pasó a `{v, expr, de}`, y con él
+el exportador, el visor y los dos arneses, que estaban andando y daban 100/100 y 17/17.
+Rehacerlos costó más que escribirlos la primera vez. Lo que compró: 501 valores en pantalla
+con su expresión y su archivo al alcance del mouse, y un panel que **no se dibuja** si a un
+número le falta cualquiera de los tres, en vez de dibujarlo igual.
+
+También pagó costo el tamaño: el JSON de ejemplo pasó de 1,48 MB a 4,44 MB crudo. Decidí no
+recortar los clusters para no debilitar C9.2 después de haberla pre-registrado. Comprimido
+son 354 KB, que es lo que viaja.
+
+## 2026-12-30 · El exportador me abortó en la primera corrida, y era lo correcto
+
+Con las compuertas 8 y 10 puestas, el exportador abortó en `A5I_7QCH_cm5.dlg`: el receptor
+que yo le estaba pasando (`7LBR_PLpro_cat_receptor.pdbqt`) **no es** el que los `.dlg`
+declaran adentro (`7LBR_PLpro_cat_blind_receptor`). Mi primer reflejo fue mirar si la
+comparación estaba mal. No estaba mal: el receptor de la caja ciega no quedó guardado en el
+Drive. La salida fue declarar la diferencia con `--receptor-distinto "<motivo>"`, que queda
+escrita en el JSON y **se muestra en pantalla** en cada huella de contactos, en vez de
+aflojar la verificación.
+
+## 2026-12-30 · `core.autocrlf=true` casi me rompe la compuerta 1 en el clon de otro
+
+Al commitear los `.dlg` Git avisó que iba a convertirlos a CRLF. En mi máquina los hashes
+daban bien porque los archivos ya estaban en el árbol. En **un clon nuevo sobre Windows** se
+habrían escrito con CRLF, el SHA-256 no habría dado, y la compuerta 1 habría RECHAZADO por
+el clon y no por el dato: el falso positivo que hace que después nadie mire la compuerta.
+Lo arreglé con `.gitattributes` (`-text` sobre los insumos) y lo verifiqué clonando de
+verdad el repositorio en otra carpeta y corriendo la compuerta ahí: ACEPTA.
+
+## 2026-12-30 · Un heredoc mal puesto dejó un `git commit` colgado
+
+`git commit -F - && git log <<'EOF'` le pega el heredoc al `git log`, no al `commit`, así que
+el `commit` se quedó esperando stdin hasta el timeout. Ninguna consecuencia más allá de dos
+minutos perdidos, pero va acá porque el síntoma («el commit no termina») no se parece a la
+causa.
