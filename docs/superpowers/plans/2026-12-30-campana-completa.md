@@ -40,6 +40,30 @@ Qué cambia, tarea por tarea:
   prácticos, planteada en el issue #5**: o se libera un subconjunto chico y explícito, o la
   página se publica sin datos. Las dos sirven para el particionado; cambia qué se commitea.
   Hasta que haya respuesta, las tareas 1 a 7 se hacen igual y la 8 publica sin datos.
+  **Respondida el 2026-12-30: ver la enmienda 2.**
+
+## Enmienda 2 del 2026-12-30 — qué carga Pages, y de dónde sale la condición
+
+La pregunta abierta de la enmienda 1 la contestó el jefe de trabajos prácticos. **No se libera
+ningún subconjunto de la campaña.** Textual: «De la campaña no va ni un ΔG».
+
+- **Qué carga Pages:** los datos del **TP de HIV**, que ya eran públicos antes del visor —el
+  receptor `2B6A` y los once ligandos de la serie con sus poses y sus CSV, que ya están en
+  `alfa/datos/` y `docs/validacion/datos/`—. Nada de la campaña.
+- **Las cinco pestañas de campaña abren vacías**, cada una con una línea que dice **qué archivo
+  espera** y un botón para cargarlo. **Nada de marcos en blanco**: una pestaña que no puede
+  dibujar dice por qué, no muestra un recuadro vacío. Quien tiene la campaña arrastra su
+  `campana.json` desde su máquina.
+- **Los insumos no vuelven ni por accidente:** `7LBR_PLpro_cat_receptor.pdbqt`, los `.dlg` y
+  el `campana.json` quedan en `.gitignore` (hecho el 2026-12-30) o fuera de la carpeta del
+  repositorio. Volver a meterlos deshace el rewrite.
+- **Tarea 6 — la condición de cada corrida sale del constructor de `deepseek/visor-campana`:**
+  aparea **por contenido** con tolerancia **0,011 Å** y deriva la caja nula **por geometría**.
+  **No se escribe una tercera implementación.** Eso reemplaza lo que la tarea 2 llamaba «el
+  bug del conversor»: el arreglo es usar el constructor que ya existe, no parchar el que
+  deriva la caja leyendo `<base>_receptor.pdbqt`.
+- **Tarea 8** deja de estar bloqueada: publica con los datos del TP y las pestañas de campaña
+  vacías y explicadas.
 
 ---
 

@@ -4,3 +4,16 @@ spike/lib/
 *_opt.xyz
 __pycache__/
 .DS_Store
+
+# Insumos privados de la campana de PLpro. Salieron del historial el 2026-12-30
+# (issue #5) y no vuelven: son corridas reales sin publicar. Viven en el Drive del
+# proyecto, en quimioteca/md_colab/, y sus sha256 estan declarados en
+# docs/validacion/datos/c9-insumos.json. La compuerta 1 se cumple contra esa carpeta
+# con --insumos, no contra este repositorio.
+docs/validacion/datos/dlg/
+*.dlg
+*.dlg.gz
+7LBR_PLpro_cat_receptor.pdbqt
+campana-ciega*.json
+campana.json
+ranking.csv
