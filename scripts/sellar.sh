@@ -4,8 +4,10 @@
 set -euo pipefail
 ESTADO="${1:?campaña.json}"
 REGISTRO="${2:-}"
-if ! git diff --quiet; then
-  echo "ABORTA: el árbol tiene cambios sin commitear; commitear antes de sellar." >&2
+# el árbol tiene que estar limpio SALVO el estado que se está sellando: el
+# exportador lo acaba de regenerar (fecha nueva) y ese es el artefacto a sellar
+if ! git diff --quiet -- . ":(exclude)$ESTADO"; then
+  echo "ABORTA: hay cambios sin commitear fuera de $ESTADO; commitear antes de sellar." >&2
   exit 1
 fi
 COMMIT=$(git rev-parse HEAD)

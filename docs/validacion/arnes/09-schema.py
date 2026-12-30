@@ -33,14 +33,18 @@ def main():
         if copia.get(k) != umbrales.get(k):
             fallar(f'meta.umbrales.{k} = {copia.get(k)} no coincide con '
                    f'umbrales-c9.json ({umbrales.get(k)})')
-    # P.D. 5: horizonte presente y consistente
+    # P.D. 5: horizonte presente y consistente (m_esperados = total de la CAMPAÑA,
+    # no lo visto: si el JSON trae 100 archivos y la campaña tiene 1553, dice 100 de 1553)
     n_leidos = meta.get('n_leidos')
     m_esp = meta.get('m_esperados')
     archivos = d.get('archivos') or []
     no_leidos = [a for a in archivos if a.get('estado') == 'no_leido']
-    if n_leidos is None or m_esp is None or n_leidos + len(no_leidos) != m_esp:
+    if n_leidos is None or m_esp is None or n_leidos + len(no_leidos) != len(archivos):
         fallar(f'horizonte inconsistente: n_leidos={n_leidos}, no_leidos={len(no_leidos)}, '
-               f'm_esperados={m_esp}')
+               f'archivos={len(archivos)}')
+    if m_esp < len(archivos):
+        fallar(f'm_esperados={m_esp} menor que los {len(archivos)} archivos del JSON: '
+               f'el total esperado no puede ser menor que lo visto')
     leidos = {a['ruta'] for a in archivos if a.get('estado') == 'leido'}
     # P.D. 2 y 6: todo número con expresión y origen; nada de NaN; nada desde no-leídos
     for lig in d.get('ligandos') or []:

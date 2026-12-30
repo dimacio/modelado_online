@@ -26,7 +26,12 @@ import { fileURLToPath } from 'node:url';
 
 const raiz = fileURLToPath(new URL('../../../', import.meta.url));
 const dir = raiz + 'alfa/datos-campana/';
-const real = dir + 'campana.json';
+// La ruta del JSON real se puede pasar como argumento (de deepseek/visor-campana):
+// el resultado vive del lado privado, asi que la compuerta va a buscarlo ahi. El
+// default es el lugar publico, donde NO debe estar.
+const EXIGE = process.argv.includes('--exige-campana');
+const arg = process.argv.slice(2).find((a) => !a.startsWith('--'));
+const real = arg || (dir + 'campana.json');
 const dev = dir + 'campana-dev.json';
 const pagina = raiz + 'alfa/index.html';
 let fallos = 0;
@@ -72,6 +77,13 @@ if (fs.existsSync(real)) {
   const n = m.n_leidos ?? 0, tot = m.m_esperados ?? 0;
   ok('horizonte coherente con la campaña real (1553)', n === 1553 && tot === 1553,
      `${n} de ${tot}`);
+} else if (EXIGE) {
+  // El criterio estricto, tal cual estaba: sin JSON real sellado el visor queda en
+  // estado de desarrollo y no se da por publicable. Se conserva entero porque es una
+  // decisión del jefe de trabajos prácticos, no una preferencia de este arnés.
+  ok('campaña.json presente', false,
+     'no existe en ' + real + ': con --exige-campana, sin el JSON real sellado el visor '
+     + 'queda en estado de desarrollo (C9 sin terminar)');
 } else {
   console.log('  (no hay campana.json: es el estado normal del repositorio público)');
   // El hueco informado vale; el rellenado invalida la corrida (compuerta 6).
@@ -99,5 +111,6 @@ if (fallos) {
   process.exit(1);
 }
 console.log(fs.existsSync(real)
-  ? 'PUBLICABLE OK: el visor se publica con la campaña real sellada (copia local).'
-  : 'PUBLICABLE OK: el visor se publica SIN datos de campaña, y la pantalla lo dice.');
+  ? 'PUBLICABLE OK: el visor se publica con la campaña real sellada (' + real + ').'
+  : 'PUBLICABLE OK: el visor se publica SIN datos de campaña, y la pantalla lo dice. '
+    + '(Para el criterio estricto, correr con --exige-campana.)');
