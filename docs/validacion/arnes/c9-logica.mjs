@@ -11,13 +11,18 @@ if (inicio < 0 || fin < 0) { console.error('no se encontró la sección Campaña
 const bloque = html.slice(inicio, fin);
 
 const elems = new Map();
+const stubFn = () => new Proxy(function () {}, {
+  get: (_, k) => (k === Symbol.toPrimitive ? () => 'stub' : stubFn()),
+  apply: () => stubFn(),
+});
 const stubEl = () => new Proxy({}, {
   get: (t, k) => {
     if (k in t) return t[k];
+    if (k === 'value') return '';          // selects vacíos en un navegador
     if (k === 'classList') return { toggle() {}, add() {}, remove() {} };
-    if (k === 'addEventListener') return () => {};
+    if (k === 'addEventListener') return (tipo, fn) => { t['on' + tipo] = fn; };
     if (k === 'style') return {};
-    return stubEl();
+    return stubFn();
   },
   set: (t, k, v) => { t[k] = v; return true; },
 });
@@ -32,9 +37,11 @@ const fetchStub = async (url) => {
            json: async () => JSON.parse(fs.readFileSync(path, 'utf-8')) };
 };
 const entorno = { $, fetch: fetchStub, leerPDBQT, analizar,
-  document: { createElement: () => stubEl() },
+  document: { createElement: () => ({ click() { entorno._csvClicks += 1; },
+                                     set href(v) { entorno._csvHref = v; },
+                                     set download(v) { entorno._csvDownload = v; } }) },
   URL: { createObjectURL: () => 'blob:x', revokeObjectURL: () => {} },
-  Blob: class {}, window: globalThis };
+  Blob: class {}, window: globalThis, _csvClicks: 0 };
 globalThis.window = globalThis;
 
 const fn = new Function('$', 'fetch', 'leerPDBQT', 'analizar', 'document', 'URL', 'Blob', 'window',
@@ -68,6 +75,20 @@ ok('expresión a la vista', htmlElegida.includes('min(dG) entre clusters'),
 const rho = campRho();
 ok('rho calculado (n>=2)', rho && rho.n >= 2 && Number.isFinite(rho.rho),
    JSON.stringify(rho && { rho: rho.rho, n: rho.n }));
+// filtros y CSV (antes de la mutación C9.4 inversa, con los controles presentes)
+ok('filtros poblaron (actual válido)', Number.isInteger(camp.actual) && camp.actual >= 0,
+   camp.actual);
+elems.get('campBuscar').value = 'x77';
+elems.get('campBuscar').oninput();
+const ligFiltrado = camp.datos.ligandos[camp.actual];
+ok('búsqueda filtra a X77', ligFiltrado && ligFiltrado.nombre === 'X77',
+   ligFiltrado && ligFiltrado.nombre);
+ok('panel siguió al filtro', elems.get('campElegida').innerHTML.includes('x77_enfocada.dlg'),
+   elems.get('campElegida').innerHTML.slice(0, 120));
+entorno._csvClicks = 0;
+elems.get('campCSV').onclick();
+ok('CSV baja un archivo', entorno._csvClicks === 1 &&
+   String(entorno._csvDownload).toLowerCase().includes('x77'), entorno._csvDownload);
 camp.datos.ligandos = camp.datos.ligandos.filter((l) => l.condicion !== 'nula');
 camp.actual = 0; campPintar();
 ok('sin control: energía oculta', !elems.get('campElegida').innerHTML.includes('ΔG elegido'),

@@ -78,3 +78,8 @@
   (`git clone -b deepseek/visor-campana`): estático OK, lógica OK, exportador 4/4,
   huecos OK, identidad OK, manifest OK. Demuestra la compuerta 1 para todo lo
   commiteable; los .dlg (409 MB) siguen por carpeta-argumento como en C7.
+
+- **2026-12-30 (ronda 8)** — `c9-logica.mjs` ampliado a **14/14**: filtros
+  (búsqueda filtra a X77 y el panel lo sigue) y exportación CSV del ligando
+  actual, además de los chequeos previos. Los stubs del arnés ahora emulan el
+  comportamiento real de selects y listeners.
