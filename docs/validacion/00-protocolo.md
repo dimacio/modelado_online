@@ -1,9 +1,10 @@
 # Validación de QuEtool contra el TP de la cátedra — protocolo
 
 > **Nota de renombre (30 de diciembre de 2026).** La herramienta pasó a llamarse
-> **ChEtool**, y el canal de pruebas **ChEtool beta**. Este documento conserva los nombres
-> *QuEtool* y *BetaTools* porque así se llamaban cuando se corrió esta validación: es
-> registro histórico. Ni los números ni los nombres de los archivos de datos cambiaron.
+> **ChEtool**, y el canal de pruebas **ChEtool alfa** (alfa y no beta: todavía no lo probó
+> nadie). Su directorio, que acá se nombra `beta/`, hoy es `alfa/`. Este documento conserva
+> los nombres *QuEtool* y *BetaTools* porque así se llamaban cuando se corrió esta validación:
+> es registro histórico. Ni los números ni los nombres de los archivos de datos cambiaron.
 
 > **Escrito antes de correr nada**, el 2026-11-10. Los criterios de la sección 4 quedan
 > fijados de antemano para que el resultado no se pueda acomodar después. Cada paso se

@@ -1,7 +1,7 @@
 # Banco de análisis de docking — planteo de diseño
 
 > **Sobre los nombres.** El programa educativo, el que está publicado, se llama **ChEtool**
-> (herramienta de química educativa). **ChEtool beta** queda reservado para el canal de pruebas:
+> (herramienta de química educativa). **ChEtool alfa** queda reservado para el canal de pruebas:
 > donde se estrena cada funcionalidad nueva antes de que pase a ChEtool. La herramienta de
 > investigación que describe este documento **todavía no tiene nombre**; acá se la llama
 > "el banco de análisis".
@@ -186,7 +186,7 @@ acá adentro.
    y que el de menor energía es una pose con 1/50. El valor por defecto importa.
 3. **Las cajas `_null`.** Son controles negativos y la mitad de las condiciones del ranking.
    ¿Vista aparte, o una columna más del ranking para comparar contra ellas?
-4. **El canal ChEtool beta.** El esquema de nombres implica una segunda publicación del
+4. **El canal ChEtool alfa.** El esquema de nombres implica una segunda publicación del
    programa educativo —la de prueba— además de la estable. Técnicamente es barato (otra
    carpeta en el mismo repo, otra URL de Pages), pero hay que decidir si la cátedra ve las
    dos o sólo la estable.

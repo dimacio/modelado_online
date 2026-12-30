@@ -1,12 +1,14 @@
-# ChEtool beta — canal de pruebas
+# ChEtool alfa — canal de pruebas
 
-Esta carpeta es **ChEtool beta**: la misma aplicación que ChEtool (`app/`), pero donde se
-estrena cada funcionalidad antes de que pase a la versión estable. Lo que está acá puede
+Esta carpeta es **ChEtool alfa**: la misma aplicación que ChEtool (`app/`), pero donde se
+estrena cada funcionalidad antes de que pase a la versión estable. **Alfa y no beta porque
+todavía no lo probó nadie**: beta querría decir que ya pasó por manos de usuarios, y este
+canal no. Cuando la cátedra lo use, pasará a beta. Lo que está acá puede
 cambiar o romperse; lo que la cátedra usa es `app/`.
 
-Queda publicada aparte, en <https://dimacio.github.io/modelado_online/beta/>.
+Queda publicada aparte, en <https://dimacio.github.io/modelado_online/alfa/>.
 
-**Lo que hoy tiene ChEtool beta y ChEtool no:** la pestaña Complejo lee los `.dlg` de
+**Lo que hoy tiene ChEtool alfa y ChEtool no:** la pestaña Complejo lee los `.dlg` de
 AutoDock 4 / AutoDock-GPU con sus clusters, dibuja la caja de docking y permite cargar
 varios ligandos a la vez, y hay una pestaña **Campaña** que mira una campaña entera en vez
 de archivos sueltos. Está documentado abajo, en «Complejo» y en «Campaña».

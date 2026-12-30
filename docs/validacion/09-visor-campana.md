@@ -7,7 +7,7 @@
 > criterios de la sección 5 **no se tocaron** después de fijarlos; los resultados se
 > agregaron en la sección 7 el mismo día, después de correr.
 
-Esto vive en **ChEtool beta** (`beta/`), el canal de pruebas, no en ChEtool (`app/`).
+Esto vive en **ChEtool alfa** (`alfa/`), el canal de pruebas, no en ChEtool (`app/`).
 
 ## 1. Qué se valida
 
@@ -50,7 +50,7 @@ al lado lo que lo relativiza. Concretamente, el visor tiene que poner a la vista
 
 ## 3. Materiales
 
-**Bajo prueba:** ChEtool beta (`beta/`), pestaña Complejo, en la rama `claude/visor-campana`,
+**Bajo prueba:** ChEtool alfa (`alfa/`), pestaña Complejo, en la rama `claude/visor-campana`,
 con el commit anotado en cada corrida de la sección 7.
 
 **Accesible desde esta máquina** (Drive del usuario,
@@ -96,7 +96,7 @@ crudo. Por eso cada fila del JSON guarda **la ruta y el SHA-256 del `.dlg` del q
 cualquier número de la pantalla se puede reabrir en el lector crudo y recalcular ahí.
 
 Para que «el mismo número» sea verificable y no una promesa, el exportador **no reimplementa el
-lector**: extrae `leerDLG`/`leerConjunto`/`agrupar`/`clusterElegido` del propio `beta/index.html`
+lector**: extrae `leerDLG`/`leerConjunto`/`agrupar`/`clusterElegido` del propio `alfa/index.html`
 y los corre en Node, que es el mismo truco del arnés `c7-barrido-dlg.mjs`. Si alguien toca el
 lector, el exportador cambia con él o el arnés de C9.2 falla.
 
@@ -134,7 +134,7 @@ del que salió, **y la interfaz dice de cuál**. Acepta si se cumplen las cuatro
 
 1. cada fila del JSON trae la ruta relativa y el SHA-256 de su `.dlg`;
 2. el visor muestra ese nombre de archivo junto a cada número, sin tener que abrir nada;
-3. el JSON declara el esquema, la fecha, el commit y el SHA-256 del `beta/index.html` del que
+3. el JSON declara el esquema, la fecha, el commit y el SHA-256 del `alfa/index.html` del que
    salió el lector;
 4. tomando **tres filas al azar** del JSON y reabriendo sus `.dlg` en el lector crudo, los
    números coinciden. Tres de tres o rechaza.
@@ -164,7 +164,7 @@ con la campaña más grande que se le dé. Se informa la máquina y el navegador
 
 ## 6. Reglas de registro
 
-1. Cada corrida anota la fecha, el commit de ChEtool beta y los parámetros exactos
+1. Cada corrida anota la fecha, el commit de ChEtool alfa y los parámetros exactos
    (`RMSTOL`, `FRAC_MIN`, tope de poses del mapa).
 2. Las salidas sin procesar van a `datos/`, con el nombre del paso: el JSON exportado, los CSV
    de comparación de C9.2 y la salida cruda del arnés.
@@ -190,7 +190,7 @@ la sección 3. Datos crudos en `datos/c9-salida-exportador.txt`,
 `.dlg.gz` de `ciega_7lbr_n1000_dlg/` (95 000 poses, 1000 corridas cada uno). **106 800 poses,
 0 fallas de lectura y 0 archivos donde el total de poses no coincida con el `Number of runs:`
 que declara el propio `.dlg`.** El JSON de los 95 comprimidos pesa 12,65 MB y no se versiona;
-el de los 100 sí, en `beta/datos/campana-ciega7lbr.json`.
+el de los 100 sí, en `alfa/datos/campana-ciega7lbr.json`.
 
 **La campaña completa de 1553 `.dlg` no se corrió.** Está en neocortex y desde esta máquina
 no hay acceso. C9.1 queda aprobado **sobre el subconjunto accesible y nada más**; lo que dice
@@ -213,7 +213,7 @@ Complejo no se tocó.
 C9.2 **recalcula ese SHA-256 contra el archivo en disco en los 100**, no se queda con lo que
 el JSON dice de sí mismo; (2) el visor muestra el nombre del archivo en cada fila del ranking
 y en el título de cada celda de la huella, verificado en el navegador; (3) el JSON declara
-esquema, fecha, commit (`f9db21e`), ruta y SHA-256 del `beta/index.html` del que salió el
+esquema, fecha, commit (`f9db21e`), ruta y SHA-256 del `alfa/index.html` del que salió el
 lector, carpeta de origen, receptor y parámetros, y todo eso se ve en el panel «La campaña»;
 (4) la comprobación de reabrir filas al azar en el lector crudo se cumplió **por el camino
 fuerte y no por el pactado**: en vez de tres filas al azar, el arnés de C9.2 reabre y
@@ -242,7 +242,7 @@ de esa falta** en vez de callarla: el panel dice «Ninguna corrida trae RMSD con
 no hay control positivo de caja en este conjunto».
 
 **C9.5.** Máquina: Intel Core i5-1235U, 10 núcleos, 15,7 GB de RAM, Windows 11. Navegador:
-Chromium 156 (el panel del escritorio), página servida en local con `beta/servidor.py`.
+Chromium 156 (el panel del escritorio), página servida en local con `alfa/servidor.py`.
 
 | | |
 |---|---|
@@ -283,23 +283,23 @@ corridas normales. Corregido, y la prueba que lo detectó quedó en el arnés.
 
 ```bash
 # C9.1 — exportar la campaña (una vez por campaña)
-node docs/validacion/arnes/c9-exportar-campana.mjs beta/index.html \
-     <carpeta con los .dlg> beta/datos/campana-ciega7lbr.json \
+node docs/validacion/arnes/c9-exportar-campana.mjs alfa/index.html \
+     <carpeta con los .dlg> alfa/datos/campana-ciega7lbr.json \
      --receptor <receptor.pdbqt> \
      --etiquetas docs/validacion/datos/c9-etiquetas-ciega7lbr.json
 
 # C9.2 — no regresión: el JSON contra la rutina de la propia pestaña Complejo
-node docs/validacion/arnes/c9-regresion-visor.mjs beta/index.html \
-     beta/datos/campana-ciega7lbr.json <carpeta con los .dlg> --receptor <receptor.pdbqt>
+node docs/validacion/arnes/c9-regresion-visor.mjs alfa/index.html \
+     alfa/datos/campana-ciega7lbr.json <carpeta con los .dlg> --receptor <receptor.pdbqt>
 
 # C9.4 — las reglas de pantalla, con entradas sintéticas
-node docs/validacion/arnes/c9-reglas-visor.mjs beta/index.html
+node docs/validacion/arnes/c9-reglas-visor.mjs alfa/index.html
 
 # C9.5 — el visor en un navegador real
-python3 beta/servidor.py 8766     # y abrir http://localhost:8766/index.html
+python3 alfa/servidor.py 8766     # y abrir http://localhost:8766/index.html
 #   pestaña «Campaña» → «Cargar la campaña de ejemplo»; el estado informa el tiempo y el heap
 ```
 
 El exportador y los dos arneses **no tienen copia del lector**: lo extraen de
-`beta/index.html` en el momento de correr. Si alguien toca el lector y el JSON deja de
+`alfa/index.html` en el momento de correr. Si alguien toca el lector y el JSON deja de
 coincidir, C9.2 falla; si alguien toca las reglas de pantalla, falla el arnés de reglas.

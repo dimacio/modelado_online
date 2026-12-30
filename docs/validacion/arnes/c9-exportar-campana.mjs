@@ -1,10 +1,10 @@
 // C9 — Exportador de campaña: de muchos .dlg a un JSON compacto que el visor puede leer.
 //
 // Uso:
-//   node c9-exportar-campana.mjs <ruta/beta/index.html> <carpeta con .dlg> <salida.json> \
+//   node c9-exportar-campana.mjs <ruta/alfa/index.html> <carpeta con .dlg> <salida.json> \
 //        [--receptor archivo.pdbqt] [--etiquetas etiquetas.json] [--tope-poses 30] [--limite N]
 //
-// NO reimplementa el lector: extrae del propio beta/index.html el bloque que va de
+// NO reimplementa el lector: extrae del propio alfa/index.html el bloque que va de
 // `const TIPO_ELEM` hasta `// ── dibujo ──` —ahí están leerDLG, agrupar, clusterElegido y
 // analizar— y lo corre en Node. Es el mismo truco de c7-barrido-dlg.mjs, y es lo que hace
 // que el JSON no pueda desviarse del lector sin que el arnés de C9.2 lo note.
@@ -26,7 +26,7 @@ const args = process.argv.slice(2);
 const pos = args.filter((a) => !a.startsWith('--'));
 const opt = (n, d) => { const i = args.indexOf('--' + n); return i < 0 ? d : args[i + 1]; };
 if (pos.length < 3) {
-  console.error('uso: node c9-exportar-campana.mjs <beta/index.html> <carpeta .dlg> <salida.json> [--receptor r.pdbqt] [--etiquetas e.json] [--tope-poses 30] [--limite N]');
+  console.error('uso: node c9-exportar-campana.mjs <alfa/index.html> <carpeta .dlg> <salida.json> [--receptor r.pdbqt] [--etiquetas e.json] [--tope-poses 30] [--limite N]');
   process.exit(2);
 }
 const [RUTA_HTML, CARPETA, SALIDA] = pos;
@@ -35,7 +35,7 @@ const RUTA_ETQ = opt('etiquetas', null);
 const TOPE_POSES = +opt('tope-poses', 30);     // el mismo techo que usa el mapa de C8
 const LIMITE = +opt('limite', 0) || Infinity;
 
-// ── el lector, sacado del propio beta/index.html ──
+// ── el lector, sacado del propio alfa/index.html ──
 const src = readFileSync(RUTA_HTML, 'utf8');
 const sha = (b) => createHash('sha256').update(b).digest('hex');
 const shaHtml = sha(readFileSync(RUTA_HTML));

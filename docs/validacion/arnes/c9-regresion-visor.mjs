@@ -1,7 +1,7 @@
 // C9.2 — No regresión: el JSON de campaña contra la pestaña Complejo.
 //
 // Uso:
-//   node c9-regresion-visor.mjs <ruta/beta/index.html> <campana.json> <carpeta con los .dlg> \
+//   node c9-regresion-visor.mjs <ruta/alfa/index.html> <campana.json> <carpeta con los .dlg> \
 //        [--receptor archivo.pdbqt]
 //
 // La pregunta que contesta: ¿el JSON dice lo mismo que diría la pestaña Complejo con esos
@@ -26,7 +26,7 @@ const args = process.argv.slice(2);
 const pos = args.filter((a) => !a.startsWith('--'));
 const opt = (n, d) => { const i = args.indexOf('--' + n); return i < 0 ? d : args[i + 1]; };
 if (pos.length < 3) {
-  console.error('uso: node c9-regresion-visor.mjs <beta/index.html> <campana.json> <carpeta .dlg> [--receptor r.pdbqt]');
+  console.error('uso: node c9-regresion-visor.mjs <alfa/index.html> <campana.json> <carpeta .dlg> [--receptor r.pdbqt]');
   process.exit(2);
 }
 const [RUTA_HTML, RUTA_JSON, CARPETA] = pos;

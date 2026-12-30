@@ -1,18 +1,18 @@
 // C9.4 — Las reglas de pantalla del visor de campaña, probadas una por una.
 //
-// Uso: node c9-reglas-visor.mjs <ruta/beta/index.html>
+// Uso: node c9-reglas-visor.mjs <ruta/alfa/index.html>
 //
 // C9.4 no habla de números: habla de lo que la pantalla tiene prohibido mostrar. Eso se
 // prueba con entradas mínimas hechas a mano, no con la campaña: lo que se verifica es la
 // regla, no el dato. Las entradas de acá son SINTÉTICAS y no salen de ninguna corrida;
 // ningún número suyo se publica en 09-visor-campana.md, sólo el veredicto de cada regla.
 //
-// El bloque del visor se saca del propio beta/index.html y se corre contra un DOM de
+// El bloque del visor se saca del propio alfa/index.html y se corre contra un DOM de
 // juguete que guarda lo que cada panel escribió, para poder leerlo después.
 import { readFileSync } from 'fs';
 
 const RUTA_HTML = process.argv[2];
-if (!RUTA_HTML) { console.error('uso: node c9-reglas-visor.mjs <beta/index.html>'); process.exit(2); }
+if (!RUTA_HTML) { console.error('uso: node c9-reglas-visor.mjs <alfa/index.html>'); process.exit(2); }
 const src = readFileSync(RUTA_HTML, 'utf8');
 const ini = src.indexOf('// ───────────────────────────── campaña ─────────────────────────────');
 const fin = src.indexOf('// ───────────────── portada', ini);

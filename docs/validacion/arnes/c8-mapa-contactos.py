@@ -3,7 +3,7 @@
 A diferencia del arnes de C7 (WebDriver crudo por HTTP contra un geckodriver ya
 levantado), este usa selenium, que maneja el geckodriver solo:
     pip install selenium
-    python -m http.server 8777   # desde beta/
+    python -m http.server 8777   # desde alfa/
     python c8-mapa-contactos.py [carpeta con los datos]
 Los datos (receptor 7LBR + comp02/tsc30/comp22.dlg de la quimioteca) tienen que
 estar BAJO ~ : el Firefox de snap no ve /tmp.

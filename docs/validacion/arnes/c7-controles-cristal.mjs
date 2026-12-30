@@ -1,5 +1,5 @@
 // C7.4 — Que el RMSD contra el cristal que muestra la pestaña sea el del .dlg.
-// Uso: node c7-controles-cristal.mjs <ruta/beta/index.html> <carpeta controls/results>
+// Uso: node c7-controles-cristal.mjs <ruta/alfa/index.html> <carpeta controls/results>
 // El numero NO se recalcula: AutoDock lo escribe en la columna "Reference RMSD" de la
 // RMSD TABLE cuando la corrida llevo --xraylfile, ya corregido por simetria. Se contrasta
 // contra los valores publicados en los controles del proyecto quimioteca-gaussian.

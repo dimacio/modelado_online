@@ -1,9 +1,10 @@
 # Paso 2 — Vina nativo como contraste
 
 > **Nota de renombre (30 de diciembre de 2026).** La herramienta pasó a llamarse
-> **ChEtool**, y el canal de pruebas **ChEtool beta**. Este documento conserva los nombres
-> *QuEtool* y *BetaTools* porque así se llamaban cuando se corrió esta validación: es
-> registro histórico. Ni los números ni los nombres de los archivos de datos cambiaron.
+> **ChEtool**, y el canal de pruebas **ChEtool alfa** (alfa y no beta: todavía no lo probó
+> nadie). Su directorio, que acá se nombra `beta/`, hoy es `alfa/`. Este documento conserva
+> los nombres *QuEtool* y *BetaTools* porque así se llamaban cuando se corrió esta validación:
+> es registro histórico. Ni los números ni los nombres de los archivos de datos cambiaron.
 
 **Fecha:** 2026-11-10. **Dónde corrió:** Google Colab, CPU, por Dimas.
 **Motor:** AutoDock Vina nativo 1.2.3 (binario oficial), misma versión que Webina.
