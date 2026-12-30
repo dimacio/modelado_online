@@ -1,5 +1,10 @@
 # Paso 1 — Redocking de control (C1, bloqueante)
 
+> **Nota de renombre (30 de diciembre de 2026).** La herramienta pasó a llamarse
+> **ChEtool**, y el canal de pruebas **ChEtool beta**. Este documento conserva los nombres
+> *QuEtool* y *BetaTools* porque así se llamaban cuando se corrió esta validación: es
+> registro histórico. Ni los números ni los nombres de los archivos de datos cambiaron.
+
 **Fecha:** 2026-11-10. **QuEtool:** commit `3d4b21c`, servido en local desde el mismo
 árbol que el publicado. **Motor:** Webina (AutoDock Vina 1.2.3 en WebAssembly).
 

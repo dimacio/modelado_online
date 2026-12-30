@@ -1,5 +1,10 @@
 # Bitácora de desarrollo — Pasos C2, C3, C5 y C6
 
+> **Nota de renombre (30 de diciembre de 2026).** La herramienta pasó a llamarse
+> **ChEtool**, y el canal de pruebas **ChEtool beta**. Este documento conserva los nombres
+> *QuEtool* y *BetaTools* porque así se llamaban cuando se corrió esta validación: es
+> registro histórico. Ni los números ni los nombres de los archivos de datos cambiaron.
+
 **Cuaderno de laboratorio** de la segunda etapa de la validación (descriptores, QSAR,
 interacciones y cierre de la regresión). Mismo formato y propósito que
 `bitacora-desarrollo-c4.md`: reconstrucción cronológica del razonamiento para la sección

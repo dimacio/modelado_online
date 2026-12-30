@@ -1,5 +1,10 @@
 # Paso 4 — Serie de docking (C4)
 
+> **Nota de renombre (30 de diciembre de 2026).** La herramienta pasó a llamarse
+> **ChEtool**, y el canal de pruebas **ChEtool beta**. Este documento conserva los nombres
+> *QuEtool* y *BetaTools* porque así se llamaban cuando se corrió esta validación: es
+> registro histórico. Ni los números ni los nombres de los archivos de datos cambiaron.
+
 **Fecha:** 2026-11-10. **QuEtool:** commit `ff964ce` (árbol vivo; los archivos de Webina se
 tomaron de `app/lib/Webina/` de ese commit). **Motor:** Webina 1.0.5 (AutoDock Vina 1.2.3
 en WebAssembly). **Dónde corrió:** Windows 11, Node.js v24.11.1, con el arnés

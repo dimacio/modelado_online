@@ -3,7 +3,7 @@
 > Extraído de los originales el 2026-11-10: `Guía del TP.pdf` (QSAR, Partes A y B),
 > `TP2-Docking-2026.docx` y `TP2-Docking-2026-Add.docx` (anexo). Es una lista de lo que
 > el TP pide, no una interpretación. Sirve para contrastar, consigna por consigna, qué
-> cubre QuEtool.
+> cubre ChEtool.
 
 ## Aviso importante: son dos series de compuestos distintas
 
@@ -11,7 +11,7 @@ Esto no estaba claro en el resumen anterior y cambia qué hay que validar.
 
 **Parte A — las 15 tiazolidin-4-onas de Rawal 2005.** La guía **da** la tabla de
 descriptores (logP, μ(MNDO), E_oop) junto a las EC₅₀. No se modela nada: es un ejercicio
-de estadística sobre números publicados. QuEtool no interviene.
+de estadística sobre números publicados. ChEtool no interviene.
 
 **Parte B — los 10 NNRTI reales.** Ésta es la serie que se modela de verdad:
 
@@ -74,7 +74,7 @@ obabel *.mol2 -O *.pdbqt
 ```
 
 Esto importa: **el camino alternativo de la cátedra ya es OpenBabel con cargas Gasteiger,
-que es exactamente lo que hace QuEtool.** No es una desviación nuestra, es el procedimiento
+que es exactamente lo que hace ChEtool.** No es una desviación nuestra, es el procedimiento
 que la propia guía autoriza.
 
 **Análisis.** Con ADT: `Analyze > Dockings > Show interactions`, con "Close contact",
@@ -103,16 +103,16 @@ and angle criteria*, tolerancia **1,0 Å** y **45°**, sólo *Intermodel*; y des
 5. Verdadero o falso, justificando: *"El modelo obtenido se encuentra validado y, por lo
    tanto, se podrán predecir compuestos potencialmente más activos"*.
 
-## Qué cubre QuEtool hoy y qué no
+## Qué cubre ChEtool hoy y qué no
 
-QuEtool calcula: masa, clogP, refractividad, TPSA, superficie, dipolo, HOMO, LUMO y gap.
+ChEtool calcula: masa, clogP, refractividad, TPSA, superficie, dipolo, HOMO, LUMO y gap.
 
-| Pide la guía | QuEtool | Nota |
+| Pide la guía | ChEtool | Nota |
 |---|---|---|
 | PM | ✔ masa | |
 | logP | ✔ clogP | Wildman–Crippen en vez del método de HyperChem; los valores no van a coincidir |
 | RM | ✔ refractividad | ídem |
-| SA / SA-grid | ~ superficie | QuEtool da la ASA de Labute, que es una aproximación topológica, no la superficie sobre grilla con sonda de 1,4 Å |
+| SA / SA-grid | ~ superficie | ChEtool da la ASA de Labute, que es una aproximación topológica, no la superficie sobre grilla con sonda de 1,4 Å |
 | Momento dipolar | ✔ dipolo | GFN2 en vez de AM1 |
 | HOMO, LUMO | ✔ | GFN2 en vez de AM1 |
 | **Volume** | ✘ | **falta** |

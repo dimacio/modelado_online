@@ -1,5 +1,10 @@
 # C8 — Mapa de contactos de la pestaña Complejo
 
+> **Nota de renombre (30 de diciembre de 2026).** La herramienta pasó a llamarse
+> **ChEtool**, y el canal de pruebas **ChEtool beta**. Este documento conserva los nombres
+> *QuEtool* y *BetaTools* porque así se llamaban cuando se corrió esta validación: es
+> registro histórico. Ni los números ni los nombres de los archivos de datos cambiaron.
+
 Qué se agregó, qué se verificó y con qué datos. Fecha: 2026-11-12.
 
 Vive en **BetaTools** (`beta/`), el canal de pruebas, no en QuEtool (`app/`).

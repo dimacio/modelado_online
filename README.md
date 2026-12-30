@@ -34,14 +34,21 @@ Aplicación en uso, verificada de punta a punta dentro de un navegador real. Tie
 
 | | Qué es | Dónde |
 |---|---|---|
-| **QuEtool** | la versión estable, la que usa la cátedra | [`app/`](https://dimacio.github.io/modelado_online/app/) |
-| **BetaTools** | el canal de pruebas: estrena cada funcionalidad antes de que pase a QuEtool | [`beta/`](https://dimacio.github.io/modelado_online/beta/) |
+| **ChEtool** | la versión estable, la que usa la cátedra | [`app/`](https://dimacio.github.io/modelado_online/app/) |
+| **ChEtool beta** | el canal de pruebas: estrena cada funcionalidad antes de que pase a ChEtool | [`beta/`](https://dimacio.github.io/modelado_online/beta/) |
+
+> **Nombre.** Hasta diciembre de 2026 la herramienta se llamaba *QuEtool* y el canal de
+> pruebas *BetaTools*. Pasaron a ser **ChEtool** y **ChEtool beta**: *ChEm + tool* deja las dos
+> mitades en el mismo idioma, mientras que «quemistry» no existe en ninguno. Los documentos de
+> `docs/validacion/` conservan el nombre viejo donde así se llamaba cuando se corrió la
+> validación, con una nota de renombre al principio; los nombres de archivos de datos ya
+> validados tampoco se tocaron.
 
 Las dos salen del mismo repositorio y se publican en el mismo sitio, en carpetas distintas;
 el landing de la raíz lleva a cualquiera de las dos. Una funcionalidad nueva se escribe en
 `beta/`, se usa, y recién después se copia a `app/`.
 
-**Lo que hoy tiene BetaTools y QuEtool no:** la pestaña Complejo lee los `.dlg` de AutoDock 4 /
+**Lo que hoy tiene ChEtool beta y ChEtool no:** la pestaña Complejo lee los `.dlg` de AutoDock 4 /
 AutoDock-GPU **con sus clusters** —reagrupados a 1,0 Å, no con los 2,0 Å por omisión que trae el archivo—
 (tabla de población, cluster superpuesto, representantes de cada cluster), dibuja la caja de
 docking leída del propio `.dlg`, muestra el **RMSD contra el
@@ -71,8 +78,8 @@ datos crudos y su código en `docs/validacion/datos/` y `docs/validacion/arnes/`
 | C4 | Serie de docking: los once ligandos contra 2B6A, con Webina (Vina 1.2.3 en WebAssembly) | once corridas sin fallas y pose de cada uno dentro del bolsillo NNRTI (centroide a ≤ 10 Å del de T50) | 0,19–1,65 Å → **ACEPTA** | `04-docking-serie.md` |
 | C5 | Interacciones de la pestaña Complejo | tabla ligando × residuo; los residuos detectados incluyen los del sitio NNRTI de la bibliografía | 86–100 % de contactos en el sitio; Tyr181/Tyr188 en todos → **ACEPTA** | `05-interacciones.md` |
 | C6 | pIC50 = f(ΔGdock) | sin criterio de aprobación (el TP pregunta *si* la relación es significativa) | no robusta entre corridas (R² de 0,02 a 0,44) → **reportado** | `06-regresion-dG.md` |
-| C7 | Lectura de `.dlg` de AutoDock y sus clusters en la pestaña Complejo (BetaTools) | leer una campaña entera sin fallas, agrupar igual que el pipeline de docking, no alterar el mapa de interacciones de C5, y andar en un navegador real | 1553/1553 `.dlg`; 1550/1550 iguales al ranking; 12/12 CSV idénticos; 32/32 en Firefox → **ACEPTA** | `07-dlg-clusters.md` |
-| C8 | Mapa de contactos ligando × residuo (BetaTools) | que los residuos que salen sean los del sitio donde el proyecto de docking ya ubicó esas poses, y que coincida con un cálculo de distancias independiente | 8/11 residuos en el surco BL2; coincide con el cálculo aparte → **ACEPTA** | `08-mapa-contactos.md` |
+| C7 | Lectura de `.dlg` de AutoDock y sus clusters en la pestaña Complejo (ChEtool beta) | leer una campaña entera sin fallas, agrupar igual que el pipeline de docking, no alterar el mapa de interacciones de C5, y andar en un navegador real | 1553/1553 `.dlg`; 1550/1550 iguales al ranking; 12/12 CSV idénticos; 32/32 en Firefox → **ACEPTA** | `07-dlg-clusters.md` |
+| C8 | Mapa de contactos ligando × residuo (ChEtool beta) | que los residuos que salen sean los del sitio donde el proyecto de docking ya ubicó esas poses, y que coincida con un cálculo de distancias independiente | 8/11 residuos en el surco BL2; coincide con el cálculo aparte → **ACEPTA** | `08-mapa-contactos.md` |
 
 **Cómo se corrió.** El docking usó el mismo motor que la app (Webina 1.0.5, AutoDock Vina
 1.2.3 compilado a WebAssembly) ejecutado desde Node.js con un arnés que replica la
@@ -102,14 +109,14 @@ visita recarga sola una vez: es esperable y está documentado en el propio scrip
 ## Contenido
 
 ```
-index.html                        el landing: lleva a QuEtool o a la Beta
-app/                              QuEtool, la versión estable: un solo index.html, sin compilación
+index.html                        el landing: lleva a ChEtool o a la Beta
+app/                              ChEtool, la versión estable: un solo index.html, sin compilación
   servidor.py, servir.bat         servidor local con las cabeceras que el docking necesita
   coi-serviceworker.js            las mismas cabeceras cuando el hosting no deja ponerlas
   _headers                        las mismas cabeceras en Cloudflare Pages o Netlify
   lib/                            Webina (Vina) y OpenBabel compilados a WebAssembly
   datos/                          receptor de ejemplo en PDBQT
-beta/                             BetaTools, el canal de pruebas: la misma estructura que app/
+beta/                             ChEtool beta, el canal de pruebas: la misma estructura que app/
                                   con lo que todavía no pasó a la estable
 docs/
   paleta-opciones.html            las cinco paletas que se evaluaron para la interfaz

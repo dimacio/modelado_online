@@ -1,5 +1,10 @@
 # Bitácora de desarrollo — Validación C4 (serie de docking con Webina)
 
+> **Nota de renombre (30 de diciembre de 2026).** La herramienta pasó a llamarse
+> **ChEtool**, y el canal de pruebas **ChEtool beta**. Este documento conserva los nombres
+> *QuEtool* y *BetaTools* porque así se llamaban cuando se corrió esta validación: es
+> registro histórico. Ni los números ni los nombres de los archivos de datos cambiaron.
+
 **Cuaderno de laboratorio.** Reconstrucción cronológica del razonamiento, las decisiones,
 los callejones sin salida y las soluciones de la corrida C4. Es el insumo narrativo de la
 sección "proceso de desarrollo" de la publicación, y está pensada para acentuar el valor

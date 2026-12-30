@@ -1,5 +1,10 @@
 # Paso 3 — Descriptores (C2) y QSAR del TP 1 (C3)
 
+> **Nota de renombre (30 de diciembre de 2026).** La herramienta pasó a llamarse
+> **ChEtool**, y el canal de pruebas **ChEtool beta**. Este documento conserva los nombres
+> *QuEtool* y *BetaTools* porque así se llamaban cuando se corrió esta validación: es
+> registro histórico. Ni los números ni los nombres de los archivos de datos cambiaron.
+
 **Fecha:** 2026-11-10. **QuEtool:** commit `ff964ce`, corrida real de la app publicada
 (servida localmente desde el mismo árbol) en Edge headless, manejada por CDP con el driver
 `arnes/c2-app.mjs`. **Referente:** RDKit de línea de comandos 2026.09.1 (el que fija el

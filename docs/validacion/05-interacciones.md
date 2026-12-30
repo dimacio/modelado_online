@@ -1,5 +1,10 @@
 # Paso 5 — Interacciones (C5)
 
+> **Nota de renombre (30 de diciembre de 2026).** La herramienta pasó a llamarse
+> **ChEtool**, y el canal de pruebas **ChEtool beta**. Este documento conserva los nombres
+> *QuEtool* y *BetaTools* porque así se llamaban cuando se corrió esta validación: es
+> registro histórico. Ni los números ni los nombres de los archivos de datos cambiaron.
+
 **Fecha:** 2026-11-10. **QuEtool:** commit `ff964ce`. El análisis replica **exactamente**
 la función `analizar()` de la pestaña Complejo de la app (mismos umbrales, tipos de átomo,
 definiciones de anillos y grupos cargados), portada a Python en `arnes/c5-interacciones.py`
