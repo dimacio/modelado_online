@@ -155,6 +155,9 @@ th{font:700 .56rem var(--pix);text-transform:uppercase;color:var(--tenue);backgr
   margin:0 0 12px;font-size:.8rem;line-height:1.5}
 .aviso-control code{font:.95em var(--mono);background:var(--panel);padding:1px 5px;border:1px solid var(--suave)}
 td.mal,b.mal{color:var(--alerta);font-weight:600}
+/* Todo numero de la pantalla trae su expresion y su origen: el subrayado punteado
+   avisa que pasandole el mouse se ve de donde salio. */
+.valor{border-bottom:1px dotted var(--tenue);cursor:help}
 #campanaRanking .escala,#campanaRanking .nota{margin-top:10px}
 #caja3d{position:relative}
 #visor3d{width:100%;height:100%;cursor:grab}
@@ -231,12 +234,15 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
 .compartir-txt p:nth-last-child(2){margin-top:14px}
 .compartir .ig{margin-top:14px;color:var(--tenue);font-size:.8rem}
 .compartir code{word-break:break-all}
+.sello{font-size:.42em;font-weight:400;vertical-align:middle;color:var(--tenue);
+  border:1px solid var(--borde);border-radius:6px;padding:2px 7px;margin-left:10px;white-space:nowrap;font-family:ui-monospace,monospace}
+.sello.mal{color:#b00020;border-color:#b00020}
 @media (max-width:620px){.compartir{grid-template-columns:1fr}.compartir .qr{width:min(220px,100%)}}
 </style>
 </head>
 <body>
 <div class="envoltorio">
-  <h1>ChEtool alfa</h1>
+  <h1>ChEtool alfa <span id="sello" class="sello" title="commit del código que generó esta pantalla">cargando el sello…</span></h1>
   <p class="subtitulo"><b>Canal de pruebas de ChEtool.</b> Acá se estrena cada funcionalidad nueva antes de que pase a la versión estable, así que algo puede andar distinto o directamente romperse. La estable está en <a href="../app/">ChEtool</a>. · Modelado molecular en el navegador: dibujo, geometría 3D, minimización GFN2-xTB, descriptores y docking. Todo corre en esta pestaña: no hay servidor de cálculo ni nada que instalar.</p>
 
   <nav class="pestanas" id="pestanas">
@@ -2379,33 +2385,73 @@ window.__complejo = () => ({   // para inspección y pruebas
 // ───────────────────────────── campaña ─────────────────────────────
 // El visor de campaña lee el JSON que exporta c9-exportar-campana.mjs: muchos ligandos,
 // muchas cajas, muchos blancos, con sus clusters y su huella de contactos ya calculados.
-// Tres reglas gobiernan lo que se dibuja, y están acá y no en la documentación porque son
-// lo que distingue un visor de campañas de un visor de archivos:
-//   1. la población del cluster va SIEMPRE pegada al ΔG, y un cluster por debajo del
-//      umbral del 10 % se marca como tal;
-//   2. el ranking NO se dibuja mientras el conjunto no declare su control: una caja nula,
+//
+// Reglas que gobiernan lo que se dibuja. Están acá, en el código, y no sólo en la
+// documentación, porque son lo que distingue un visor de campañas de un visor de archivos:
+//
+//   1. La población del cluster va SIEMPRE pegada al ΔG, y un cluster por debajo del
+//      umbral se marca como tal.
+//   2. El ranking NO se dibuja mientras el conjunto no declare su control: una caja nula,
 //      un señuelo, un redocking, o la declaración explícita de que no hay ninguno (y en
-//      ese caso el panel sale estampado «sin control»);
-//   3. al lado del ranking va la correlación de Spearman entre ΔG y átomos pesados del
+//      ese caso el panel sale estampado «sin control»).
+//   3. Al lado del ranking va la correlación de Spearman entre ΔG y átomos pesados del
 //      mismo conjunto, para que se vea cuánto del orden es tamaño molecular.
+//   4. (punto 2 de la P.D. 2) Ningún número se dibuja suelto: todo valor que llega a la
+//      pantalla es {v, expr, de}, y si le falta la expresión o el origen el panel NO
+//      RENDERIZA y dice qué campo falta. Eso es lo que hace num().
+//   5. (punto 5) El horizonte —cuántos archivos se leyeron de cuántos— está siempre a la
+//      vista, no sólo cuando falla alguno.
+//   6. (punto 6) Un archivo que no se pudo leer aparece igual, marcado NO LEÍDO, y cuenta
+//      en el denominador. Nunca se saltea ni se rellena con cero.
 let campana = null;
 const PAPELES = { nula: 'caja nula', senuelo: 'señuelo', redocking: 'redocking contra el cristal' };
 const cmpEstado = (t, err) => { const e = $('campanaEstado'); e.textContent = t; e.classList.toggle('error', !!err); };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const n2 = (v) => (v === null || v === undefined ? '' : (+v).toFixed(2));
 
-// Una campaña puede venir de un archivo del usuario o viajar con la página. La de
-// ejemplo viaja: es la que permite ver la pestaña sin tener los .dlg a mano.
+// (punto 2) La única forma de poner un número en la pantalla. Si el valor no trae su
+// expresión y su origen, tira: el panel que lo llamó no se dibuja.
+class ValorSinRespaldo extends Error {}
+function num(x, dec = 2, sufijo = '') {
+  if (x === null || x === undefined || typeof x !== 'object')
+    throw new ValorSinRespaldo(`se quiso dibujar un número suelto (${JSON.stringify(x)}): `
+      + 'todo valor tiene que ser {v, expr, de}');
+  if (x.v === undefined || x.v === null) throw new ValorSinRespaldo('un valor llegó sin v');
+  if (!x.expr) throw new ValorSinRespaldo(`el valor ${x.v} llegó sin expresión`);
+  if (!x.de) throw new ValorSinRespaldo(`el valor ${x.v} llegó sin origen`);
+  const txt = typeof x.v === 'number' ? x.v.toFixed(dec) : String(x.v);
+  return `<span class="valor" title="${esc(x.expr)}\n← ${esc(x.de)}">${txt}${sufijo}</span>`;
+}
+// Para los valores que el visor calcula él mismo: tiene que decir de dónde salen igual.
+const propio = (v, expr, de) => ({ v, expr, de });
+
+// Envuelve el dibujo de un panel: si adentro falta una expresión, el panel queda vacío y
+// con el motivo a la vista, en vez de mostrar un número sin respaldo.
+function panel(id, dibujar) {
+  try { $(id).innerHTML = dibujar(); return true; }
+  catch (e) {
+    if (!(e instanceof ValorSinRespaldo)) throw e;
+    $(id).innerHTML = `<div class="aviso-control"><b>Este panel no se dibuja.</b> ${esc(e.message)}. `
+      + 'Un número sin su expresión y su origen no se muestra: volvé a exportar la campaña con '
+      + '<code>c9-exportar-campana.mjs</code>.</div>';
+    return false;
+  }
+}
+
 async function usarCampana(d, de, t0) {
   if (!d || !String(d.esquema || '').startsWith('chetool-campana/'))
     throw new Error('no parece un JSON de campaña de ChEtool (falta el esquema "chetool-campana/…")');
+  if (d.esquema !== 'chetool-campana/2')
+    throw new Error(`esquema ${d.esquema}: este visor lee chetool-campana/2, donde cada número trae `
+      + 'su expresión y su origen. Reexportá la campaña.');
   if (!Array.isArray(d.corridas) || !d.corridas.length) throw new Error('el JSON no trae corridas');
+  if (!d.horizonte) throw new Error('el JSON no declara su horizonte (cuántos archivos vio)');
   if (t0 === undefined) t0 = performance.now();
   campana = d;
   pintarCampana();
   const ms = Math.round(performance.now() - t0);
   const mem = performance.memory ? ` · heap ${(performance.memory.usedJSHeapSize / 1e6).toFixed(0)} MB` : '';
-  cmpEstado(`${d.corridas.length} corridas · ${de} · leído y dibujado en ${ms} ms${mem}`);
+  const h = d.horizonte;
+  cmpEstado(`${h.archivos_leidos} de ${h.archivos_vistos} archivos leídos · ${de} · leído y dibujado en ${ms} ms${mem}`);
 }
 
 $('campanaEjemplo').addEventListener('click', async () => {
@@ -2434,36 +2480,40 @@ function pintarCampana() {
   pintarCajasCampana();
 }
 
-// ── procedencia: de dónde salió cada número (C9.3) ──
+// ── procedencia: de dónde salió cada número, y desde dónde mira este informe ──
 function pintarProcedencia() {
-  const d = campana;
-  const fallas = (d.fallas || []).length;
-  const p = d.parametros || {};
+  const d = campana, h = d.horizonte, p = d.parametros || {}, x = d.exportador || {};
+  const noLeidos = d.corridas.filter((c) => !c.leido);
   const filas = [
-    ['esquema', d.esquema],
-    ['generado', d.generado],
-    ['exportador', (d.exportador || {}).script || '—'],
-    ['lector (SHA-256)', (d.exportador && d.exportador.lector)
-      ? `${d.exportador.lector.archivo} · <code>${esc(d.exportador.lector.sha256.slice(0, 12))}…</code>` : '—'],
-    ['carpeta de origen', (d.origen || {}).carpeta || '—'],
-    ['archivos', `${(d.origen || {}).archivos_procesados} procesados de ${(d.origen || {}).archivos_vistos} vistos`],
+    ['esquema', esc(d.esquema)],
+    ['generado', esc(d.generado)],
+    ['commit del código que lo generó', x.commit
+      ? `<code>${esc(x.commit)}</code>${x.arbol_sucio ? ' <b class="mal">· con cambios sin commitear</b>' : ''}`
+      : '<b class="mal">no declarado</b>'],
+    ['exportador', esc(x.script || '—')],
+    ['lector (SHA-256)', x.lector ? `${esc(x.lector.archivo)} · <code>${esc(x.lector.sha256.slice(0, 12))}…</code>` : '—'],
+    ['carpeta de origen', esc(h.carpeta)],
+    ['horizonte', `<b>${h.archivos_leidos} de ${h.archivos_vistos} archivos leídos</b> · ${esc(h.alcance)}`],
     ['receptor de los contactos', d.receptor ? `${esc(d.receptor.archivo)} · ${d.receptor.atomos} átomos` : 'ninguno: el JSON no trae huella de contactos'],
-    ['parámetros', `reagrupamiento ${p.rmstol} Å · umbral de población ${Math.round((p.frac_min || 0) * 100)} % · hasta ${p.tope_poses_contactos} poses por huella`],
-    ['fallas de lectura', fallas ? `<b class="mal">${fallas}</b>` : '0'],
+    ['parámetros', `reagrupamiento ${p.rmstol} Å · umbral de población ${Math.round((p.frac_min || 0) * 100)} % · `
+      + `hasta ${p.tope_poses_contactos} poses por huella · pre-declarados en <code>${esc(p.umbrales_predeclarados || '—')}</code>`],
+    ['archivos no leídos', noLeidos.length ? `<b class="mal">${noLeidos.length}</b>` : '0'],
   ];
-  let h = '<div class="desborde" style="margin-top:12px"><table><tbody>'
+  let hh = '<div class="desborde" style="margin-top:12px"><table><tbody>'
     + filas.map(([k, v]) => `<tr><th style="text-align:left">${esc(k)}</th><td style="text-align:left">${v}</td></tr>`).join('')
     + '</tbody></table></div>';
-  if (fallas) h += '<p class="nota" style="margin:8px 0 0">Archivos que el lector no pudo procesar: '
-    + d.fallas.slice(0, 10).map((f) => `<code>${esc(f.archivo)}</code> (${esc(f.error)})`).join(', ') + '</p>';
-  $('campanaProcedencia').innerHTML = h;
+  // (punto 6) los huecos se nombran uno por uno, no se resumen en un número
+  if (noLeidos.length) hh += '<p class="nota" style="margin:8px 0 0"><b>No leídos:</b> '
+    + noLeidos.map((c) => `<code>${esc(c.archivo_corto || c.archivo)}</code> (${esc(c.motivo)})`).join(', ')
+    + '. Cuentan en el denominador de todo lo que sigue y no se rellenan con ningún valor.</p>';
+  $('campanaProcedencia').innerHTML = hh;
 }
 
 // ── el control del conjunto: sin esto el ranking no se dibuja (C9.4) ──
 function estadoControl(cs) {
   const sinDeclarar = cs.filter((c) => c.control === undefined || c.control === null);
   const reales = cs.filter((c) => Object.keys(PAPELES).includes(c.control));
-  const conCristal = cs.filter((c) => c.clusters.some((x) => x.rmsd_cristal_mejor !== null && x.rmsd_cristal_mejor !== undefined));
+  const conCristal = cs.filter((c) => (c.clusters || []).some((x) => x.rmsd_cristal_mejor));
   if (sinDeclarar.length) return { puede: false, sinDeclarar: sinDeclarar.length, conCristal: conCristal.length };
   return { puede: true, estampa: !reales.length, reales, conCristal: conCristal.length };
 }
@@ -2491,11 +2541,12 @@ function spearman(xs, ys) {
 
 // ── ranking por ΔG, con su control, su población y su correlación con el tamaño ──
 function filasRanking() {
-  return campana.corridas.filter((c) => c.elegido)
-    .slice().sort((a, b) => a.elegido.dg_mejor - b.elegido.dg_mejor);
+  return campana.corridas.filter((c) => c.leido && c.elegido)
+    .slice().sort((a, b) => a.elegido.dg.v - b.elegido.dg.v);
 }
 function pintarRankingCampana() {
   const cs = filasRanking();
+  const noLeidos = campana.corridas.filter((c) => !c.leido);
   const est = estadoControl(cs);
   $('campanaBajarRanking').disabled = !est.puede;
   if (!est.puede) {
@@ -2503,104 +2554,127 @@ function pintarRankingCampana() {
       + `${est.sinDeclarar} de ${cs.length} corridas no declaran contra qué se comparan. `
       + 'Un ranking de ΔG sin su control no se puede leer: la pregunta «¿este ΔG es mejor que qué?» '
       + 'queda sin responder, y en esta campaña la caja rotulada «nula» resultó ser otro bolsillo.'
-      + '<br>Agregale al exportador un archivo <code>--etiquetas</code> que diga, por archivo, si es '
+      + '<br>Agregale al exportador un archivo <code>--etiquetas</code> que diga, por ligando, si es '
       + '<code>nula</code>, <code>senuelo</code>, <code>redocking</code> o <code>ninguno</code>. '
       + '<code>ninguno</code> es una declaración válida: el panel se dibuja estampado «sin control».</div>';
     return;
   }
-  const rho = spearman(cs.map((c) => c.elegido.dg_mejor), cs.map((c) => c.atomos_pesados));
-  const hayCristal = est.conCristal > 0;
-  let h = '';
-  if (est.estampa) h += '<div class="aviso-control"><b>SIN CONTROL.</b> Está declarado que este conjunto '
-    + 'no trae caja nula, ni señuelo, ni redocking. Los ΔG de abajo no se comparan contra nada.</div>';
-  h += '<p class="nota" style="margin:0 0 8px">'
-    + (rho === null ? 'Menos de tres corridas: no se calcula la correlación con el tamaño.'
-      : `<b>ΔG × átomos pesados de este mismo conjunto: ρ de Spearman = ${rho.toFixed(2)}</b> (n = ${cs.length}). `
-      + (Math.abs(rho) >= 0.5 ? 'Buena parte de este orden es tamaño molecular, no afinidad.'
-        : 'El orden no se explica sobre todo por el tamaño.'))
-    + (hayCristal ? '' : ' · Ninguna corrida trae RMSD contra el cristal: <b>no hay control positivo de caja</b> en este conjunto.')
-    + '</p>';
-  h += '<div class="desborde"><table><thead><tr>'
-    + '<th style="text-align:left">ligando</th><th style="text-align:left">papel</th>'
-    + '<th>ΔG del cluster elegido</th><th>población</th><th>clusters</th>'
-    + (hayCristal ? '<th>RMSD al cristal</th>' : '') + '<th>átomos pesados</th>'
-    + '<th style="text-align:left">archivo</th></tr></thead><tbody>';
-  for (const c of cs) {
-    const e = c.elegido;
-    const pc = Math.round(e.frac * 100);
-    const flojo = e.sin_poblacion || e.frac < (campana.parametros.frac_min || 0.1);
-    const cl = c.clusters.find((x) => x.rank === e.rank) || {};
-    const papel = Object.keys(PAPELES).includes(c.control) ? PAPELES[c.control]
-      : (c.control === 'ninguno' ? '<span class="n">no es control</span>' : '—');
-    h += '<tr>'
-      + `<th style="text-align:left">${esc(c.ligando)}</th>`
-      + `<td style="text-align:left">${papel}</td>`
-      + `<td${flojo ? ' class="mal"' : ''}>${n2(e.dg_mejor)}</td>`
-      + `<td${flojo ? ' class="mal"' : ''} title="cluster ${e.rank} de ${c.clusters.length}">`
-      + `${e.n} de ${c.n_poses} (${pc} %)`
-      + (flojo ? ' · <b>no llega al umbral</b>' : '')
-      + (e.distinto_del_rank1 ? ' · el ranking de AutoDock habría elegido el cluster 1' : '') + '</td>'
-      + `<td>${c.clusters.length}</td>`
-      + (hayCristal ? `<td>${cl.rmsd_cristal_mejor != null ? n2(cl.rmsd_cristal_mejor) : '—'}</td>` : '')
-      + `<td>${c.atomos_pesados}</td>`
-      + `<td style="text-align:left"><code title="SHA-256 ${esc(c.sha256)}">${esc(c.archivo)}</code></td>`
-      + '</tr>';
-  }
-  h += '</tbody></table></div>';
-  h += '<p class="nota" style="margin:10px 0 0">En rojo, las corridas donde ningún cluster llega al '
-    + Math.round((campana.parametros.frac_min || 0.1) * 100) + ' % de las corridas: su ΔG mínimo es una pose que apareció suelta, no un resultado.</p>';
-  $('campanaRanking').innerHTML = h;
+  panel('campanaRanking', () => {
+    const rho = spearman(cs.map((c) => c.elegido.dg.v), cs.map((c) => c.atomos_pesados.v));
+    const hayCristal = est.conCristal > 0;
+    const h = campana.horizonte;
+    let s = '';
+    if (est.estampa) s += '<div class="aviso-control"><b>SIN CONTROL.</b> Está declarado que este conjunto '
+      + 'no trae caja nula, ni señuelo, ni redocking. Los ΔG de abajo no se comparan contra nada.</div>';
+    // (punto 5 y 7) el alcance va pegado al número agregado, no en una nota aparte
+    s += `<p class="nota" style="margin:0 0 8px"><b>${cs.length} corridas rankeadas</b>, de `
+      + `${h.archivos_vistos} archivos vistos y ${h.archivos_leidos} leídos`
+      + (noLeidos.length ? ` · <b class="mal">${noLeidos.length} no leídos, abajo</b>` : '') + '. '
+      + (rho === null ? 'Menos de tres corridas: no se calcula la correlación con el tamaño.'
+        : `<b>ΔG × átomos pesados de este mismo conjunto: ρ de Spearman = `
+          + num(propio(rho, `ρ de Spearman entre el ΔG del cluster elegido y los átomos pesados, `
+            + `sobre las ${cs.length} corridas rankeadas de esta pantalla`,
+            'calculado en el visor con los valores de la tabla de abajo')) + `</b> (n = ${cs.length}). `
+          + (Math.abs(rho) >= 0.5 ? 'Buena parte de este orden es tamaño molecular, no afinidad.'
+            : 'El orden no se explica sobre todo por el tamaño.'))
+      + (hayCristal ? '' : ' · Ninguna corrida trae RMSD contra el cristal: <b>no hay control positivo de caja</b> en este conjunto.')
+      + '</p>';
+    s += '<div class="desborde"><table><thead><tr>'
+      + '<th style="text-align:left">ligando</th><th style="text-align:left">papel</th>'
+      + '<th>ΔG del cluster elegido</th><th>población</th><th>clusters</th>'
+      + (hayCristal ? '<th>RMSD al cristal</th>' : '') + '<th>átomos pesados</th>'
+      + '<th style="text-align:left">archivo</th></tr></thead><tbody>';
+    for (const c of cs) {
+      const e = c.elegido;
+      const flojo = e.sin_poblacion || !c.clusters.find((x) => x.rank === e.rank).pasa_umbral;
+      const cl = c.clusters.find((x) => x.rank === e.rank) || {};
+      const papel = Object.keys(PAPELES).includes(c.control) ? esc(PAPELES[c.control])
+        : (c.control === 'ninguno' ? '<span class="aclara">no es control</span>' : '—');
+      s += '<tr>'
+        + `<th style="text-align:left">${esc(c.ligando)}</th>`
+        + `<td style="text-align:left">${papel}</td>`
+        + `<td${flojo ? ' class="mal"' : ''}>${num(e.dg)}</td>`
+        + `<td${flojo ? ' class="mal"' : ''}>${num(e.poblacion, 0)} de ${num(c.n_poses, 0)} `
+        + `(${num({ ...e.frac, v: e.frac.v * 100 }, 0, ' %')})`
+        + (flojo ? ' · <b>no llega al umbral</b>' : '')
+        + (e.distinto_del_rank1 ? ' · el ranking de AutoDock habría elegido el cluster 1' : '') + '</td>'
+        + `<td>${c.clusters.length}</td>`
+        + (hayCristal ? `<td>${cl.rmsd_cristal_mejor ? num(cl.rmsd_cristal_mejor) : '<span class="aclara">no trae</span>'}</td>` : '')
+        + `<td>${num(c.atomos_pesados, 0)}</td>`
+        + `<td style="text-align:left"><code title="SHA-256 ${esc(c.sha256)}\n${esc((c.identidad && c.identidad.verificado || []).join('\n'))}">${esc(c.archivo_corto || c.archivo)}</code></td>`
+        + '</tr>';
+    }
+    // (punto 6) los no leídos van en la misma tabla, sin números, no desaparecen
+    for (const c of noLeidos) {
+      s += `<tr><th style="text-align:left">${esc(c.ligando)}</th>`
+        + '<td style="text-align:left" colspan="6"><b class="mal">NO LEÍDO</b> · ' + esc(c.motivo)
+        + ' · no se le asigna ningún valor</td>'
+        + `<td style="text-align:left"><code>${esc(c.archivo_corto || c.archivo)}</code></td></tr>`;
+    }
+    s += '</tbody></table></div>';
+    s += '<p class="nota" style="margin:10px 0 0">En rojo, las corridas donde ningún cluster llega al '
+      + Math.round((campana.parametros.frac_min || 0.1) * 100) + ' % de las corridas: su ΔG mínimo es una pose '
+      + 'que apareció suelta, no un resultado. Cada número de esta tabla trae, al pasarle el mouse, la '
+      + 'expresión que lo produjo y el archivo del que salió.</p>';
+    return s;
+  });
 }
 
 // ── la huella de contactos, de primera clase ──
 function pintarMapaCampana() {
-  const cs = campana.corridas.filter((c) => c.contactos);
+  const cs = campana.corridas.filter((c) => c.leido && c.contactos);
   $('campanaBajarMapa').disabled = !cs.length;
   if (!cs.length) {
     $('campanaMapa').innerHTML = '<p class="vacio">El JSON no trae huella de contactos: se exportó sin receptor. '
       + 'Volvé a correr el exportador con <code>--receptor</code>.</p>';
     return;
   }
-  const num = (et) => { const m = /(\d+)/.exec(et); return m ? +m[1] : 0; };
-  const cols = new Map();
-  for (const c of cs) c.contactos.residuos.forEach((r, i) => cols.set(r, (cols.get(r) || 0) + c.contactos.frac[i]));
-  const columnas = [...cols.keys()].sort((a, b) => num(a) - num(b));
-  const tinta = '#1d5f80';
-  const comunes = new Set(columnas.filter((r) => cs.every((c) => c.contactos.residuos.includes(r))));
-  let h = '';
-  const distinto = cs.filter((c) => c.contactos.receptor_coincide === false);
-  if (distinto.length) h += '<div class="aviso-control"><b>El receptor no es el que declaran los archivos.</b> '
-    + `${distinto.length} de ${cs.length} corridas declaran <code>${esc(distinto[0].contactos.receptor_declarado)}</code> `
-    + `y la huella se midió contra <code>${esc(distinto[0].contactos.receptor_usado)}</code>. `
-    + 'Los contactos de abajo valen sólo si son las mismas coordenadas con otra caja; eso no está verificado acá.</div>';
-  h += '<div class="desborde"><table><thead><tr><th></th>'
-    + columnas.map((r) => `<th class="${cs.length > 1 && comunes.has(r) ? 'cat' : ''}"><span>${esc(r)}</span></th>`).join('')
-    + '</tr></thead><tbody>';
-  for (const c of cs) {
-    const f = new Map(c.contactos.residuos.map((r, i) => [r, c.contactos.frac[i]]));
-    h += `<tr><th style="text-align:left">${esc(c.ligando)} <span class="n">· cl ${c.elegido ? c.elegido.rank : '—'} · ${c.contactos.n_poses} poses</span></th>`
-      + columnas.map((r) => {
-        const v = f.get(r);
-        if (v === undefined) return '<td></td>';
-        const a = Math.pow(v, 0.7);
-        const tipos = Object.entries(c.contactos.tipos[c.contactos.residuos.indexOf(r)] || {})
-          .map(([t, n]) => `${t} (${n})`).join(', ');
-        const tit = `${c.ligando} · ${r}\n${Math.round(v * 100)} % de ${c.contactos.n_poses} poses\n${tipos}\n${c.archivo}`;
-        return `<td class="c" style="background:color-mix(in oklab, ${tinta} ${Math.round(a * 100)}%, var(--lienzo))" title="${esc(tit)}"></td>`;
-      }).join('') + '</tr>';
-  }
-  h += '</tbody></table></div>';
-  h += '<div class="escala"><span>contacto en</span>'
-    + [0, .25, .5, .75, 1].map((v) => `<i style="background:color-mix(in oklab, ${tinta} ${Math.round(Math.pow(v, .7) * 100)}%, var(--lienzo))"></i>`).join('')
-    + '<span>0 → 100 % de las poses del cluster</span>'
-    + (cs.length > 1 && comunes.size ? `<span>· en rojo, los ${comunes.size} residuos que tocan todos los ligandos</span>` : '')
-    + '</div>';
-  $('campanaMapa').innerHTML = h;
+  panel('campanaMapa', () => {
+    const numRes2 = (et) => { const m = /(\d+)/.exec(et); return m ? +m[1] : 0; };
+    const cols = new Set();
+    for (const c of cs) c.contactos.residuos.forEach((r) => cols.add(r));
+    const columnas = [...cols].sort((a, b) => numRes2(a) - numRes2(b));
+    const tinta = '#1d5f80';
+    const comunes = new Set(columnas.filter((r) => cs.every((c) => c.contactos.residuos.includes(r))));
+    let h = '';
+    const distinto = cs.filter((c) => c.contactos.receptor_coincide === false);
+    if (distinto.length) h += '<div class="aviso-control"><b>El receptor no es el que declaran los archivos.</b> '
+      + `${distinto.length} de ${cs.length} corridas declaran <code>${esc(distinto[0].contactos.receptor_declarado)}</code> `
+      + `y la huella se midió contra <code>${esc(distinto[0].contactos.receptor_usado)}</code>. `
+      + `Motivo declarado al exportar: «${esc(distinto[0].contactos.receptor_distinto_motivo || 'ninguno')}»</div>`;
+    h += `<p class="nota" style="margin:0 0 8px">${cs.length} de ${campana.horizonte.archivos_vistos} archivos `
+      + 'con huella. La intensidad es en qué fracción de las poses del cluster elegido aparece el contacto; '
+      + 'cada celda dice, al pasarle el mouse, cuántas poses de cuántas y de qué archivo salió.</p>';
+    h += '<div class="desborde"><table><thead><tr><th></th>'
+      + columnas.map((r) => `<th class="${cs.length > 1 && comunes.has(r) ? 'cat' : ''}"><span>${esc(r)}</span></th>`).join('')
+      + '</tr></thead><tbody>';
+    for (const c of cs) {
+      const f = new Map(c.contactos.residuos.map((r, i) => [r, c.contactos.frac[i]]));
+      h += `<tr><th style="text-align:left">${esc(c.ligando)} <span class="n">· cl ${c.elegido ? c.elegido.rank : '—'} · ${c.contactos.n_poses} poses</span></th>`
+        + columnas.map((r) => {
+          const x = f.get(r);
+          if (x === undefined) return '<td></td>';
+          if (!x || !x.expr || !x.de) throw new ValorSinRespaldo(`el contacto ${c.ligando} × ${r} llegó sin expresión`);
+          const a = Math.pow(x.v, 0.7);
+          const tipos = Object.entries(c.contactos.tipos[c.contactos.residuos.indexOf(r)] || {})
+            .map(([tp, n]) => `${tp} (${n})`).join(', ');
+          const tit = `${x.expr}\n${tipos}\n← ${x.de}`;
+          return `<td class="c" style="background:color-mix(in oklab, ${tinta} ${Math.round(a * 100)}%, var(--lienzo))" title="${esc(tit)}"></td>`;
+        }).join('') + '</tr>';
+    }
+    h += '</tbody></table></div>';
+    h += '<div class="escala"><span>contacto en</span>'
+      + [0, .25, .5, .75, 1].map((v) => `<i style="background:color-mix(in oklab, ${tinta} ${Math.round(Math.pow(v, .7) * 100)}%, var(--lienzo))"></i>`).join('')
+      + '<span>0 → 100 % de las poses del cluster</span>'
+      + (cs.length > 1 && comunes.size ? `<span>· en rojo, los ${comunes.size} residuos que tocan todos los ligandos</span>` : '')
+      + '</div>';
+    return h;
+  });
 }
 
 // ── cajas y controles: una «nula» que hace contactos es otro bolsillo ──
 function pintarCajasCampana() {
-  const cs = campana.corridas;
+  const cs = campana.corridas.filter((c) => c.leido);
   const clave = (c) => JSON.stringify([c.receptor_declarado, c.caja.centro, c.caja.tam, c.caja.espaciado]);
   const grupos = new Map();
   for (const c of cs) {
@@ -2609,14 +2683,14 @@ function pintarCajasCampana() {
     const g = grupos.get(k); g.corridas.push(c); g.papeles.add(c.control || 'sin declarar');
   }
   let h = '<div class="desborde"><table><thead><tr>'
-    + '<th style="text-align:left">receptor declarado</th><th style="text-align:left">centro de la caja</th>'
+    + '<th style="text-align:left">receptor declarado adentro</th><th style="text-align:left">centro de la caja</th>'
     + '<th style="text-align:left">tamaño</th><th>espaciado</th><th>corridas</th><th style="text-align:left">papel</th>'
     + '</tr></thead><tbody>';
   for (const g of grupos.values()) {
     // Una caja rotulada «nula» en la que las poses igual tocan la proteína no es «ningún
-    // sitio»: es otro bolsillo. El veredicto sale del dato, no de la etiqueta.
-    // Se miran las corridas DE LA NULA, no las del grupo: en una caja compartida con
-    // corridas normales, los contactos de las otras no dicen nada sobre el control.
+    // sitio»: es otro bolsillo. El veredicto sale del dato, no de la etiqueta. Se miran las
+    // corridas DE LA NULA, no las del grupo: en una caja compartida con corridas normales,
+    // los contactos de las otras no dicen nada sobre el control.
     const nulas = g.corridas.filter((c) => c.control === 'nula');
     const tocan = nulas.filter((c) => c.contactos && c.contactos.residuos.length);
     const papel = [...g.papeles].map((p) => PAPELES[p] || p).join(', ')
@@ -2628,37 +2702,46 @@ function pintarCajasCampana() {
         : '');
     h += '<tr>'
       + `<th style="text-align:left">${esc(g.receptor || '—')}</th>`
-      + `<td style="text-align:left">${g.caja.centro ? g.caja.centro.map((v) => v.toFixed(2)).join(', ') : '—'}</td>`
+      + `<td style="text-align:left" title="${esc(g.caja.de || '')}">${g.caja.centro ? g.caja.centro.map((v) => v.toFixed(2)).join(', ') : '—'}</td>`
       + `<td style="text-align:left">${g.caja.tam ? g.caja.tam.map((v) => v.toFixed(1)).join(' × ') + ' Å' : '—'}</td>`
       + `<td>${g.caja.espaciado ?? '—'}</td><td>${g.corridas.length}</td>`
       + `<td style="text-align:left">${papel}</td></tr>`;
   }
   h += '</tbody></table></div>';
+  h += '<p class="nota" style="margin:10px 0 0">El receptor y la caja salen de lo que cada <code>.dlg</code> '
+    + 'declara adentro —<code>Receptor name:</code>, <code>Grid center</code>, <code>Grid size</code>—, no del '
+    + 'nombre del archivo ni de la carpeta.</p>';
   $('campanaCajas').innerHTML = h;
 }
 
-// ── los dos CSV: lo que la pantalla muestra, con su archivo de origen al lado ──
+// ── los dos CSV: lo que la pantalla muestra, con su expresión y su archivo al lado ──
 function csvRankingCampana() {
   const cs = filasRanking();
-  const hayCristal = cs.some((c) => c.clusters.some((x) => x.rmsd_cristal_mejor != null));
-  const cab = ['ligando', 'papel', 'dG_cluster_elegido', 'cluster', 'poblacion', 'corridas', 'fraccion',
-    'pasa_umbral', 'n_clusters', ...(hayCristal ? ['rmsd_cristal'] : []), 'atomos_pesados', 'archivo', 'sha256'];
+  const hayCristal = cs.some((c) => c.clusters.some((x) => x.rmsd_cristal_mejor));
+  const cab = ['ligando', 'papel', 'dG_cluster_elegido', 'dG_expresion', 'cluster', 'poblacion', 'corridas',
+    'fraccion', 'pasa_umbral', 'n_clusters', ...(hayCristal ? ['rmsd_cristal'] : []),
+    'atomos_pesados', 'leido', 'archivo', 'sha256'];
+  const q = (s) => '"' + String(s).replace(/"/g, '""') + '"';
   const filas = cs.map((c) => {
     const e = c.elegido, cl = c.clusters.find((x) => x.rank === e.rank) || {};
-    return [c.ligando, c.control || 'sin declarar', e.dg_mejor.toFixed(2), e.rank, e.n, c.n_poses,
-      e.frac.toFixed(3), e.sin_poblacion ? 'no' : 'si', c.clusters.length,
-      ...(hayCristal ? [cl.rmsd_cristal_mejor != null ? cl.rmsd_cristal_mejor.toFixed(2) : ''] : []),
-      c.atomos_pesados, c.archivo, c.sha256].join(',');
+    return [c.ligando, c.control, e.dg.v.toFixed(2), q(e.dg.expr), e.rank, e.poblacion.v, c.n_poses.v,
+      e.frac.v.toFixed(3), cl.pasa_umbral ? 'si' : 'no', c.clusters.length,
+      ...(hayCristal ? [cl.rmsd_cristal_mejor ? cl.rmsd_cristal_mejor.v.toFixed(2) : ''] : []),
+      c.atomos_pesados.v, 'si', c.archivo, c.sha256].join(',');
   });
-  return [cab.join(','), ...filas].join('\n');
+  // (punto 6) los no leídos también salen en el CSV, sin valores
+  const vacios = hayCristal ? 11 : 10;
+  const noLeidas = campana.corridas.filter((c) => !c.leido).map((c) =>
+    [c.ligando, '', ...Array(vacios - 2).fill(''), q('NO LEÍDO: ' + c.motivo), 'no', c.archivo, c.sha256 || ''].join(','));
+  return [cab.join(','), ...filas, ...noLeidas].join('\n');
 }
 function csvMapaCampana() {
-  const cs = campana.corridas.filter((c) => c.contactos);
-  const num = (et) => { const m = /(\d+)/.exec(et); return m ? +m[1] : 0; };
-  const columnas = [...new Set(cs.flatMap((c) => c.contactos.residuos))].sort((a, b) => num(a) - num(b));
+  const cs = campana.corridas.filter((c) => c.leido && c.contactos);
+  const numRes2 = (et) => { const m = /(\d+)/.exec(et); return m ? +m[1] : 0; };
+  const columnas = [...new Set(cs.flatMap((c) => c.contactos.residuos))].sort((a, b) => numRes2(a) - numRes2(b));
   const cab = ['ligando', 'cluster', 'poses_usadas', 'archivo', ...columnas].join(',');
   return [cab, ...cs.map((c) => {
-    const f = new Map(c.contactos.residuos.map((r, i) => [r, c.contactos.frac[i]]));
+    const f = new Map(c.contactos.residuos.map((r, i) => [r, c.contactos.frac[i].v]));
     return [c.ligando, c.elegido ? c.elegido.rank : '', c.contactos.n_poses, c.archivo,
       ...columnas.map((r) => (f.get(r) ?? 0).toFixed(3))].join(',');
   })].join('\n');
@@ -2670,6 +2753,30 @@ const bajar = (nombre, txt) => {
 };
 $('campanaBajarRanking').addEventListener('click', () => bajar('ranking_campana.csv', csvRankingCampana()));
 $('campanaBajarMapa').addEventListener('click', () => bajar('huella_contactos_campana.csv', csvMapaCampana()));
+
+// ── (punto 3 de la P.D. 2) el commit del código que generó esta pantalla ──
+// No se escribe a mano en ningún lado: lo inyecta c9-sellar.mjs en alfa/version.json antes
+// de publicar, y c9-sello.mjs falla si lo sellado quedó viejo respecto de los archivos.
+(async () => {
+  const e = $('sello');
+  try {
+    const r = await fetch('version.json', { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const s = await r.json();
+    e.textContent = s.commit + (s.arbol_sucio ? ' · sin sellar' : '');
+    e.classList.toggle('mal', !!s.arbol_sucio);
+    e.title = (s.arbol_sucio ? 'ATENCIÓN: ' + s.aviso + '\n\n' : '')
+      + `commit ${s.commit_largo}\nrama ${s.rama}\ncommit del ${new Date(s.fecha_del_commit).toLocaleString()}`
+      + `\nsellado ${new Date(s.sellado_en).toLocaleString()}\n\n`
+      + s.archivos.map((a) => `${a.archivo}\n  ${a.sha256}`).join('\n');
+  } catch (err) {
+    // Fallar ruidoso (punto 8): sin sello, la pantalla lo dice en vez de quedarse callada.
+    e.textContent = 'sin sello';
+    e.classList.add('mal');
+    e.title = 'no se pudo leer version.json (' + err.message + '): esta pantalla no puede decir '
+      + 'de qué commit salió. Corré docs/validacion/arnes/c9-sellar.mjs antes de publicar.';
+  }
+})();
 
 // ───────────────── portada: se va en cuanto el usuario arranca ─────────────────
 function cerrarPortada() { const e = $('portada'); if (e) e.hidden = true; }
