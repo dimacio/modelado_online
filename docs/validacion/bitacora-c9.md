@@ -73,3 +73,8 @@
   probado sobre el corpus dev (exportación limpia 4/4). Smoke HTTP de los assets
   publicados (página, JSON dev y receptor, todos 200, JSON válido). `c9-logica.mjs`
   ampliado con C9.3 (todo número con title/origen y expresión a la vista): **10/10 OK**.
+
+- **2026-12-30 (ronda 7)** — Reproducción desde un **clon limpio** de la rama
+  (`git clone -b deepseek/visor-campana`): estático OK, lógica OK, exportador 4/4,
+  huecos OK, identidad OK, manifest OK. Demuestra la compuerta 1 para todo lo
+  commiteable; los .dlg (409 MB) siguen por carpeta-argumento como en C7.

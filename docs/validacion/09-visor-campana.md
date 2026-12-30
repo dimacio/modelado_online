@@ -122,3 +122,11 @@ criterio.
 4. Un cambio de criterio se registra acá antes de correr.
 5. Todo lo nuevo vive en `beta/`; nada pasa a `app/` sin pasar por este
    documento.
+
+## 7. Verificaciones previas (no reemplazan a C9.1–C9.5)
+
+Hechas con el corpus fixture y el código real, antes de la corrida de neocortex;
+registro completo en `bitacora-c9.md`: exportador 1553/1553 sintéticos en 9,2 s /
+28,4 MB; test diferencial Python-vs-JS idéntico (4/4); test funcional headless de la
+pestaña 10/10 (incluye C9.3 y C9.4 en los dos sentidos); chequeo estático 23/23;
+smoke HTTP 200/200/200; suite completa reproducida desde un CLON LIMPIO de la rama.
