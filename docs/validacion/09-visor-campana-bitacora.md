@@ -317,3 +317,33 @@ La lección: *cuando una rama parece haber perdido algo, antes de reponerlo a ma
 mirar de qué commit parte.* Reponer el contenido con `git show` deja el archivo bien y la
 historia mal; `0ecaac0` no era ancestro y `git log` sobre el archivo no mostraba de dónde
 salía. Se arregló con un merge de verdad.
+
+## 2026-12-30 · La fusión a `main` fue un avance rápido, y eso casi esconde el trabajo
+
+`main` era ancestro de la rama, así que git podía resolver la fusión sin commit: un
+*fast-forward* y listo. Habría sido más limpio en el grafo y peor para lo que este
+proyecto necesita, porque el pedido era **«un commit que diga qué se tomó de cada
+rama»**, y un avance rápido no deja ningún commit donde escribirlo.
+
+Se forzó `--no-ff`. El commit de fusión es ahora el único lugar del repositorio donde
+está escrito, junto, que la base de la página vino de un linaje y el sello, el veredicto
+de la caja nula y las compuertas del otro. Sin él, reconstruirlo exigiría leer la
+historia entera de dos ramas.
+
+La lección general: *la forma más limpia del grafo y la más informativa para quien
+venga después no son la misma, y acá gana la segunda.*
+
+## 2026-12-30 · Las compuertas se corrieron sobre la rama, no sobre lo que se publica
+
+Antes de empujar a `main` las suites estaban en verde, pero **sobre
+`claude/campana-completa`**. Lo que se publica es el árbol fusionado, que no es el mismo
+objeto: una fusión puede resolver un conflicto de una manera que ninguna de las dos
+ramas tenía.
+
+Acá no había conflictos —`main` era ancestro— así que el árbol fusionado y la punta de
+la rama coinciden. Pero eso hubo que **verificarlo**, no suponerlo: las compuertas se
+volvieron a correr dentro de un worktree parado en el commit de fusión, y recién después
+se empujó. Dio 22 de 22 otra vez.
+
+Si alguna vez hay conflictos de verdad, esto deja de ser una formalidad: *el verde que
+vale es el del árbol que se publica.*
