@@ -2872,10 +2872,28 @@ function campLlenarSelector() {
 }
 function campPintarHorizonte() {
   const m = camp.datos.meta;
+  // El denominador es el de la CAMPAÑA, y no se achica por lo que se haya podido bajar.
+  // Una tajada que no bajó se nombra acá mismo: si el horizonte dijera «N de lo que
+  // llegó», un informe parcial se leería como completo. Eso es la compuerta 5.
+  const tj = camp.tajadas || null;
+  const noLeidas = tj ? tj.entradas.filter((e) => e.estado !== 'leida') : [];
   $('campHorizonte').textContent =
     `${m.n_leidos} de ${m.m_esperados} ${m.fuente_declarada || 'archivos leídos'}`
+    + (tj ? ` · ${tj.entradas.length - noLeidas.length} de ${tj.entradas.length} tajadas leídas` : '')
     + ` · exportado ${m.fecha}` + ` · exportador ${m.commit_exportador || 'sin sellar'}`
     + ` · visor ${m.visor_commit || 'sin sellar'}`;
+  const avisoTajadas = $('campTajadasFaltan');
+  if (avisoTajadas) avisoTajadas.remove();
+  if (noLeidas.length) {
+    const d = document.createElement('div');
+    d.id = 'campTajadasFaltan'; d.className = 'aviso campAviso';
+    d.textContent = 'NO SE LEYERON ' + noLeidas.length + ' de ' + tj.entradas.length
+      + ' tajadas, y el denominador de arriba NO se achicó por eso: sigue siendo el de la '
+      + 'campaña entera. Faltan: '
+      + noLeidas.map((e) => e.blanco + ' (' + e.archivo + ': ' + e.motivo + ')').join('; ')
+      + '. Lo que se ve abajo es de las tajadas que sí se leyeron y de ninguna otra.';
+    $('campHorizonte').insertAdjacentElement('afterend', d);
+  }
   // un JSON derivado de una tabla no se puede regenerar desde el insumo: que se lea
   // en pantalla, al lado de los números, y no sólo adentro del archivo
   const avisoViejo = $('campDerivado');
@@ -2887,6 +2905,71 @@ function campPintarHorizonte() {
     $('campHorizonte').insertAdjacentElement('afterend', d);
   }
 }
+// ── (compuerta 8) identidad, no existencia: la tajada que baja tiene que ser la que
+// el índice declara. Una que baja con otro contenido se marca NO LEÍDA igual.
+async function campSha256(buf) {
+  if (!(crypto && crypto.subtle)) return null;   // sin contexto seguro no se puede: se dice
+  const h = await crypto.subtle.digest('SHA-256', buf);
+  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+// ── la campaña partida por blanco ──
+// El índice es chico y no trae ni un ΔG; las tajadas son los resultados. Se bajan todas
+// las que estén: la que no esté se nombra y NO reduce el denominador.
+async function campCargarIndice(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('no está ' + url);
+  const ind = await r.json();
+  if (!ind || !Array.isArray(ind.blancos)) throw new Error('el índice no trae la lista de blancos');
+  const carpeta = url.replace(/[^/]+$/, '');
+  const entradas = [];
+  const ligandos = [];
+  for (const b of ind.blancos) {
+    const e = { blanco: b.blanco, archivo: b.archivo, estado: 'no_leida', motivo: '', n: 0 };
+    entradas.push(e);
+    try {
+      const rt = await fetch(carpeta + b.archivo);
+      if (!rt.ok) { e.motivo = 'HTTP ' + rt.status; continue; }
+      const buf = await rt.arrayBuffer();
+      if (b.sha256) {
+        const h = await campSha256(buf);
+        if (h === null) {
+          e.motivo = 'no se pudo verificar el sha256 en este navegador (hace falta '
+                   + 'contexto seguro): la tajada no se usa sin verificar identidad';
+          continue;
+        }
+        if (h !== b.sha256) {
+          e.motivo = 'el sha256 no es el que declara el índice (esperaba '
+                   + b.sha256.slice(0, 12) + '…, bajó ' + h.slice(0, 12) + '…)';
+          continue;
+        }
+      }
+      const t = JSON.parse(new TextDecoder().decode(buf));
+      if (!t || !Array.isArray(t.ligandos)) { e.motivo = 'la tajada no trae la lista de ligandos'; continue; }
+      ligandos.push(...t.ligandos);
+      e.estado = 'leida'; e.n = t.ligandos.length;
+    } catch (err) { e.motivo = String(err && err.message || err); }
+  }
+  const leidas = entradas.filter((x) => x.estado === 'leida');
+  if (!leidas.length) throw new Error('ninguna tajada se pudo leer');
+  camp.tajadas = { indice: ind, entradas, carpeta };
+  camp.datos = {
+    // El horizonte sale del ÍNDICE, no de lo que se pudo bajar.
+    meta: Object.assign({}, ind.meta, {
+      n_leidos: ligandos.length,
+      m_esperados: (ind.horizonte && ind.horizonte.m_esperados) ?? ind.meta?.m_esperados,
+      fuente_declarada: 'corridas de ' + leidas.length + ' de ' + entradas.length
+        + ' tajadas por blanco',
+    }),
+    ligandos,
+  };
+  campPintarHorizonte();
+  campLlenarSelector();
+  campEstado('Campaña partida por blanco: ' + leidas.length + ' de ' + entradas.length
+    + ' tajadas leídas, ' + ligandos.length + ' corridas.',
+    leidas.length !== entradas.length);
+}
+
 async function campCargarJSON(url) {
   const r = await fetch(url);
   if (!r.ok) throw new Error('no está ' + url);
@@ -2899,6 +2982,9 @@ async function campCargarJSON(url) {
 async function campAbrir() {
   if (camp.abierto) return;
   camp.abierto = true;
+  // Primero el índice de la campaña partida por blanco; si no está, el JSON entero.
+  try { await campCargarIndice('datos-campana/indice.json'); return; }
+  catch (eIdx) { /* sin índice: se intenta el archivo entero */ }
   try { await campCargarJSON('datos-campana/campana.json'); }
   catch (e) {
     // si los ligandos ya estan, el JSON se leyo bien y lo que fallo es el pintado:

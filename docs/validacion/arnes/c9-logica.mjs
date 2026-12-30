@@ -39,24 +39,36 @@ const fetchStub = async (url) => {
 // createElement tiene que servir para las dos cosas: contar las bajadas de CSV (el <a>
 // que se crea y se clickea) y dejar construir los botones del panel vacío, que son
 // elementos de verdad con addEventListener, style y appendChild.
+const creados = [];
+// Los avisos que la página inserta (el del fixture, el de las tajadas que faltan) no
+// viven en el mapa de $(): se crean con createElement y se insertan. Se guardan acá
+// para poder leerlos, que es lo que un visitante vería.
+const creadoPorId = (id) => creados.find((e) => e.id === id);
 const stubCreado = () => {
   const el = stubEl();
+  creados.push(el);
   el.click = () => { entorno._csvClicks += 1; };
   Object.defineProperty(el, 'href', { set(v) { entorno._csvHref = v; }, configurable: true });
   Object.defineProperty(el, 'download', { set(v) { entorno._csvDownload = v; }, configurable: true });
   return el;
 };
-const entorno = { $, fetch: fetchStub, leerPDBQT, analizar,
+// El fetch se puede cambiar en caliente: las pruebas del particionado sirven un
+// índice sintético (con una tajada que falta y otra con el hash cambiado) sin
+// escribir nada en el repositorio.
+let fetchImpl = fetchStub;
+const fetchDyn = (u) => fetchImpl(u);
+const entorno = { $, fetch: fetchDyn, leerPDBQT, analizar,
   document: { createElement: stubCreado },
   URL: { createObjectURL: () => 'blob:x', revokeObjectURL: () => {} },
   Blob: class {}, window: globalThis, _csvClicks: 0 };
 globalThis.window = globalThis;
 
 const fn = new Function('$', 'fetch', 'leerPDBQT', 'analizar', 'document', 'URL', 'Blob', 'window',
-  bloque + '\n; return { camp, campPintar, campRho, campNulo, campPintarMapa, campValor, campAbrir, campCargarJSON, campAvisoFixture };');
+  bloque + '\n; return { camp, campPintar, campRho, campNulo, campPintarMapa, campValor, campAbrir, campCargarJSON, campAvisoFixture, campCargarIndice };');
 const api = fn(entorno.$, entorno.fetch, entorno.leerPDBQT, entorno.analizar,
                entorno.document, entorno.URL, entorno.Blob, entorno.window);
-const { camp, campPintar, campRho, campPintarMapa, campAbrir, campCargarJSON, campAvisoFixture } = api;
+const { camp, campPintar, campRho, campPintarMapa, campAbrir, campCargarJSON,
+        campAvisoFixture, campCargarIndice } = api;
 
 let fallos = 0;
 const ok = (nombre, cond, detalle) => {
@@ -184,5 +196,97 @@ campPintar();
      cl.slice(-320));
 }
 
-console.log(fallos ? 'LOGICA FALLA' : 'LOGICA OK');
+
+// ─────────────────────────────────────────────────────────────────────────────
+// La campaña partida por blanco: una tajada que no baja NO achica el denominador.
+//
+// Es la compuerta 5 en el caso que más fácil la rompe: si el horizonte dijera «N de
+// lo que llegó», una campaña a la que le faltó media tajada se leería como completa.
+// Y es la compuerta 8 encima: la tajada que baja tiene que SER la que el índice
+// declara, no solamente existir.
+// ─────────────────────────────────────────────────────────────────────────────
+{
+  const enc = new TextEncoder();
+  const sha = async (buf) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))]
+    .map((b) => b.toString(16).padStart(2, '0')).join('');
+
+  const corrida = (n, rec, cond, dg) => ({
+    nombre: n, receptor: rec, condicion: cond, archivo: `${n}_${cond}.dlg`,
+    n_poses: 50, n_pesados: 20,
+    clusters: [{ rank: 1, n: 30, mejor_dg: dg, media_dg: dg + 0.3 }],
+    elegido: { rank: 1, n: 30, mejor_dg: dg }, caja: { centro: [1, 2, 3] },
+  });
+  const tajadaDe = (blanco, rec) => JSON.stringify({
+    meta: { m_esperados: 1553, n_leidos: 2 },
+    ligandos: [corrida('comp02', rec, 'enfocada', -8.5), corrida('comp02', rec, 'nula', -5.1)],
+  });
+
+  const buenaA = tajadaDe('7LBR', '7LBR_PLpro_cat_receptor');
+  const buenaB = tajadaDe('7QCH', '7QCH_PLpro_cat_receptor');
+  const buenaC = tajadaDe('6WX4', '6WX4_PLpro_cat_receptor');
+  const indice = {
+    formato: 'campana-particionada/1', meta: { m_esperados: 1553, fecha: 'hoy' },
+    horizonte: { m_esperados: 1553, n_en_tajadas: 6 },
+    blancos: [
+      { blanco: '7LBR', archivo: 'tajada-7lbr.json', sha256: await sha(enc.encode(buenaA)) },
+      // ésta no va a estar (404)
+      { blanco: '7QCH', archivo: 'tajada-7qch.json', sha256: await sha(enc.encode(buenaB)) },
+      // ésta va a estar, pero con otro contenido del que declara el índice
+      { blanco: '6WX4', archivo: 'tajada-6wx4.json', sha256: 'f'.repeat(64) },
+    ],
+  };
+  const servidor = {
+    'datos-campana/indice.json': JSON.stringify(indice),
+    'datos-campana/tajada-7lbr.json': buenaA,
+    'datos-campana/tajada-6wx4.json': buenaC,
+  };
+  fetchImpl = async (url) => {
+    const cuerpo = servidor[url];
+    if (cuerpo === undefined) return { ok: false, status: 404 };
+    return { ok: true, status: 200, json: async () => JSON.parse(cuerpo),
+             arrayBuffer: async () => enc.encode(cuerpo).buffer };
+  };
+
+  await campCargarIndice('datos-campana/indice.json');
+
+  ok('P5 · partido por blanco: sólo entran las corridas de las tajadas que se leyeron',
+     camp.datos.ligandos.length === 2, camp.datos.ligandos.length);
+  ok('P5 · el denominador NO se achica: sigue siendo el de la campaña entera',
+     camp.datos.meta.m_esperados === 1553, camp.datos.meta.m_esperados);
+  const hz = String(elems.get('campHorizonte').textContent || '');
+  ok('P5 · el horizonte dice cuántas tajadas se leyeron de cuántas',
+     /1 de 3 tajadas le/.test(hz), hz);
+  ok('P5 · y sigue mostrando el M de la campaña al lado',
+     hz.includes('1553'), hz);
+
+  const avisoEl = creadoPorId('campTajadasFaltan');
+  ok('P6 · cuando falta una tajada, la página inserta el aviso', !!avisoEl,
+     creados.map((e) => e.id).join(', '));
+  const aviso = String((avisoEl && avisoEl.textContent) || '');
+  ok('P6 · las tajadas que no se leyeron se nombran, una por una',
+     aviso.includes('7QCH') && aviso.includes('6WX4'), aviso.slice(0, 200));
+  ok('P6 · y dice el motivo de cada una: la que no está y la que no da el hash',
+     /HTTP 404/.test(aviso) && /sha256 no es el que declara/.test(aviso), aviso.slice(0, 300));
+  ok('P6 · dice explícitamente que el denominador no se achicó por eso',
+     /NO se achicó/.test(aviso), aviso.slice(0, 200));
+  ok('P8 · la tajada con el contenido cambiado NO se usa',
+     !camp.datos.ligandos.some((l) => /6WX4/i.test(l.receptor || '')),
+     camp.datos.ligandos.map((l) => l.receptor).join(', '));
+  ok('P8 · se verifica identidad y no existencia: la de 6WX4 bajó y se descartó igual',
+     camp.tajadas.entradas.find((e) => e.blanco === '6WX4').estado !== 'leida',
+     JSON.stringify(camp.tajadas.entradas.find((e) => e.blanco === '6WX4')));
+
+  // y si NINGUNA tajada se puede leer, no se da por cargada una campaña vacía
+  fetchImpl = async (url) => (url.endsWith('indice.json')
+    ? { ok: true, json: async () => indice }
+    : { ok: false, status: 404 });
+  let tiro = null;
+  try { await campCargarIndice('datos-campana/indice.json'); } catch (e) { tiro = e; }
+  ok('P6 · si ninguna tajada se puede leer, falla en vez de mostrar una campaña vacía',
+     tiro !== null && /ninguna tajada/.test(String(tiro.message)), String(tiro && tiro.message));
+
+  fetchImpl = fetchStub;
+}
+
+console.log(fallos ? `LOGICA FALLA (${fallos})` : 'LOGICA OK');
 process.exit(fallos ? 1 : 0);
