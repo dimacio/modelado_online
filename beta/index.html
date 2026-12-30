@@ -96,7 +96,7 @@ th{font:700 .56rem var(--pix);text-transform:uppercase;color:var(--tenue);backgr
 .pestanas{display:flex;gap:4px;margin-bottom:0;padding-left:4px}
 .pestanas button{margin-bottom:-2px;position:relative;z-index:2;background:var(--raya)}
 .pestanas button.activa{background:var(--panel);border-bottom-color:var(--panel);padding-bottom:9px}
-#panel-descriptores,#panel-docking,#panel-complejo{border-top:2px solid var(--tinta);padding-top:16px}
+#panel-descriptores,#panel-docking,#panel-complejo,#panel-campana{border-top:2px solid var(--tinta);padding-top:16px}
 #panel-complejo{display:flex;flex-direction:column;gap:16px}
 #cajaComplejo{position:relative}
 #visorComplejo{width:100%;height:100%;cursor:grab}
@@ -197,6 +197,24 @@ th{font:700 .56rem var(--pix);text-transform:uppercase;color:var(--tenue);backgr
 
 /* ayuda */
 #panel-ayuda{border-top:2px solid var(--tinta);padding-top:16px}
+/* ── Campaña (C9): visor de campaña ── */
+.campGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.campGrid section{border:1px solid var(--raya);border-radius:10px;padding:12px}
+.campGrid h4{margin:0 0 8px;font-size:.95rem}
+.campNum{font:1.15rem var(--mono);color:var(--tinta)}
+.campExpr{font:.72rem var(--mono);color:var(--tenue);display:block;margin-top:2px}
+.campNum[title]{cursor:help;border-bottom:1px dotted var(--tenue)}
+.campTabla{width:100%;border-collapse:collapse;font:.78rem var(--mono)}
+.campTabla th,.campTabla td{border:1px solid var(--raya);padding:3px 6px;text-align:right}
+.campTabla th{font-weight:500;color:var(--tenue)}
+.campTabla td.bajo{color:var(--tenue);background:var(--papel)}
+.campTabla tr.elegida td{background:var(--celeste)}
+.campTabla td.l,.campTabla th.l{text-align:left}
+#campMapa table{border-collapse:collapse;font:.72rem var(--mono);margin-top:12px}
+#campMapa th,#campMapa td{border:1px solid var(--raya);padding:3px 7px;text-align:center}
+#campMapa th{font-weight:500;color:var(--tenue)}
+#campMapa td{min-width:26px;background:var(--celeste)}
+.campAviso{color:var(--alerta);font-weight:600}
 .ayuda{font:.84rem/1.65 var(--sans);color:var(--tinta)}
 .ayuda p{margin:0 0 12px}
 .ayuda p:last-child{margin-bottom:0}
@@ -236,6 +254,7 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
     <button data-p="descriptores" class="activa">Descriptores</button>
     <button data-p="docking">Docking</button>
     <button data-p="complejo">Complejo</button>
+    <button data-p="campana">Campaña</button>
     <button data-p="ayuda">Ayuda</button>
   </nav>
 
@@ -461,6 +480,29 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
     </div>
   </div>
 
+  <div id="panel-campana" hidden>
+    <p class="lead">Visor de campaña: muchos ligandos, muchas cajas, muchos blancos, una sola
+    vista. Cada panel dice contra qué se compara. Los números salen del JSON exportado
+    (resultado derivado de los <code>.dlg</code>); al pasar el mouse sobre un número se ve
+    su expresión y el archivo del que salió.</p>
+    <div class="estado" id="campEstado">Cargando campaña…</div>
+    <p class="mono" id="campHorizonte"></p>
+    <label style="display:flex;gap:8px;align-items:center">Ligando
+      <select id="campLig" style="flex:1"></select>
+      <input type="file" id="campArchivo" accept=".json" style="display:none">
+      <button id="campCargarPropio">Cargar otro JSON</button>
+    </label>
+    <div class="campGrid">
+      <section id="campElegida"><h4>Pose elegida (población ≥ umbral, menor ΔG)</h4><p class="vacio">—</p></section>
+      <section id="campControl"><h4>Control: caja nula / señuelo y redocking</h4><p class="vacio">—</p></section>
+      <section id="campClusters"><h4>Clusters de la corrida</h4><p class="vacio">—</p></section>
+      <section id="campTamano"><h4>¿Cuánto del orden es tamaño?</h4><p class="vacio">—</p></section>
+    </div>
+    <section style="margin-top:14px">
+      <h4>Huella de contactos (ligando × residuo, sobre la pose elegida)</h4>
+      <div id="campMapa"><p class="vacio">—</p></div>
+    </section>
+  </div>
   <div id="panel-ayuda" hidden>
     <div class="columnas-res">
       <div class="pila">
@@ -1131,8 +1173,10 @@ $('pestanas').addEventListener('click', (e) => {
   $('panel-descriptores').hidden = b.dataset.p !== 'descriptores';
   $('panel-docking').hidden = b.dataset.p !== 'docking';
   $('panel-complejo').hidden = b.dataset.p !== 'complejo';
+  $('panel-campana').hidden = b.dataset.p !== 'campana';
   $('panel-ayuda').hidden = b.dataset.p !== 'ayuda';
   if (b.dataset.p === 'complejo') mostrarComplejo();
+  if (b.dataset.p === 'campana') campAbrir();
   if (b.dataset.p === 'docking' && !dockingPreparado) {
     dockingPreparado = true;
     prepararDocking().catch((err) => dockEstado('No se pudo preparar el docking: ' + err, true));
@@ -2344,6 +2388,181 @@ $('copiarEnlace').addEventListener('click', async (e) => {
     e.target.textContent = 'Copiado';
     setTimeout(() => { e.target.textContent = 'Copiar enlace'; }, 1800);
   } catch { e.target.textContent = 'Copialo a mano'; }
+});
+
+// ───────────────────── Campaña (C9): visor de campaña ─────────────────────
+// Consume el JSON exportado (arquitectura b de docs/validacion/09-visor-campana.md).
+// Reglas en pantalla: horizonte siempre visible (P.D. 5); ningún panel de energía sin
+// su control (C9.4); todo número con expresión y origen (P.D. 2, C9.3).
+const camp = { datos: null, receptores: {}, abierto: false, actual: -1 };
+const campEstado = (t, err) => { const e = $('campEstado'); e.textContent = t; e.classList.toggle('error', !!err); };
+const campNum = (v) => {
+  if (v === null || v === undefined) return '<span class="campExpr">—</span>';
+  const tit = `${v.nombre} = ${v.expresion} · ${v.origen.archivo}` +
+    (v.origen.corrida ? ` (corrida ${v.origen.corrida})` : '') +
+    (v.origen.cluster ? ` (cluster ${v.origen.cluster})` : '');
+  return `<span class="campNum" title="${tit.replace(/"/g, '&quot;')}">${(+v.numero).toFixed(2)}</span>` +
+         `<span class="campExpr">${v.expresion}</span>`;
+};
+const campValor = (lig, nombre) => (lig.valores || []).find((v) => v.nombre === nombre) || null;
+const campNulo = (lig) => {
+  const mismo = (camp.datos.ligandos || []).filter((x) => x.nombre === lig.nombre && x.condicion !== lig.condicion);
+  return mismo.find((x) => String(x.condicion).toLowerCase().includes('nul'))
+      || mismo.find((x) => String(x.condicion).toLowerCase().includes('senu'))
+      || mismo[0] || null;
+};
+const campRho = () => {
+  const pares = (camp.datos.ligandos || []).map((l) => {
+    const v = campValor(l, 'dg_elegido');
+    return (v && l.n_pesados) ? [v.numero, l.n_pesados, l.nombre] : null;
+  }).filter(Boolean);
+  if (pares.length < 2) return null;
+  const n = pares.length, mx = pares.reduce((s, p) => s + p[0], 0) / n, my = pares.reduce((s, p) => s + p[1], 0) / n;
+  let num = 0, dx = 0, dy = 0;
+  for (const [x, y] of pares) { num += (x - mx) * (y - my); dx += (x - mx) ** 2; dy += (y - my) ** 2; }
+  return { rho: num / Math.sqrt(dx * dy), n, pares };
+};
+async function campReceptor(nombre) {
+  const clave = (nombre || '').replace(/^.*[\\/]/, '').replace(/\.(pdbqt|pdb)$/i, '').toLowerCase();
+  const archivo = (camp.datos.meta.receptores || {})[clave];
+  if (!archivo) return null;
+  if (camp.receptores[archivo]) return camp.receptores[archivo];
+  const r = await fetch('datos-campana/' + archivo);
+  if (!r.ok) return null;
+  camp.receptores[archivo] = await r.text();
+  return camp.receptores[archivo];
+}
+function campPintar() {
+  const lig = (camp.datos.ligandos || [])[camp.actual];
+  if (!lig) return;
+  const umbral = camp.datos.meta.umbrales.poblacion_min;
+  const nulo = campNulo(lig);
+  const elegido = lig.elegido;
+  let html = '';
+  if (elegido && elegido.rank) {
+    const dg = campValor(lig, 'dg_elegido'), pob = campValor(lig, 'poblacion_elegido');
+    html = `<p>Cluster <b>${elegido.rank}</b> · ${elegido.n} de ${lig.n_poses} corridas
+      (${(100 * elegido.n / lig.n_poses).toFixed(0)} %${elegido.sin_poblacion ? ' <b>— bajo el umbral del ' + Math.round(100 * umbral) + ' %</b>' : ''})
+      ${elegido.distinto_del_rank1 ? ' · <b>no es el cluster 1 del ranking de AutoDock</b>' : ''}</p>
+      <p>ΔG elegido: ${campNum(dg)}</p>
+      <p>Población: ${campNum(pob)}</p>
+      <p class="campExpr">origen: ${lig.archivo}</p>`;
+  } else html = '<p class="campAviso">Sin cluster elegible (ninguna corrida leída o sin poses).</p>';
+  $('campElegida').innerHTML = '<h4>Pose elegida (población ≥ umbral, menor ΔG)</h4>' + html;
+  html = '';
+  if (nulo) {
+    const dgNulo = campValor(nulo, 'dg_elegido');
+    const dgReal = campValor(lig, 'dg_elegido');
+    const margen = (dgReal && dgNulo) ? {
+      nombre: 'margen_real_nulo', numero: dgReal.numero - dgNulo.numero,
+      expresion: `ΔG(real) − ΔG(nulo) = ${dgReal.expresion} − ${dgNulo.expresion}`,
+      origen: dgReal.origen } : null;
+    html = `<p>Condición actual: <b>${lig.condicion || '—'}</b> · control: <b>${nulo.condicion}</b> (${nulo.archivo})</p>
+      <p>ΔG control (nulo/señuelo): ${campNum(dgNulo)}</p>
+      <p>Margen real − nulo: ${campNum(margen)}</p>`;
+  } else {
+    html = '<p class="campAviso">Sin control nulo/señuelo para este ligando en el JSON: '
+         + 'el panel de energía no se muestra (C9.4).</p>';
+    $('campElegida').innerHTML = '<h4>Pose elegida</h4><p class="campAviso">Sin control de caja: '
+      + 'este ΔG no se muestra solo (C9.4).</p>';
+  }
+  if (lig.rmsd_elegida != null) {
+    const v = { nombre: 'rmsd_redocking', numero: lig.rmsd_elegida,
+      expresion: 'columna Reference RMSD de la RMSD TABLE del .dlg, sin recalcular',
+      origen: { archivo: lig.archivo, corrida: null, cluster: lig.elegido ? lig.elegido.rank : null } };
+    html += `<p>Redocking (control positivo de la caja): ${campNum(v)}</p>`;
+  } else html += '<p class="campExpr">Sin RMSD de redocking en esta corrida.</p>';
+  $('campControl').innerHTML = '<h4>Control: caja nula / señuelo y redocking</h4>' + html;
+  const total = lig.n_poses;
+  html = '<table class="campTabla"><tr><th class="l">cluster</th><th>corridas</th><th>%</th>'
+       + '<th>ΔG mejor</th><th>ΔG medio</th></tr>';
+  for (const c of lig.clusters) {
+    const pct = 100 * c.n / total, bajo = pct < 100 * umbral;
+    const esElegido = elegido && c.rank === elegido.rank;
+    const tit = `cluster ${c.rank} · corridas ${c.runs.join(',')} · ${lig.archivo}`;
+    html += `<tr class="${esElegido ? 'elegida' : ''}" title="${tit}">
+      <td class="l">${c.rank}${bajo ? ' <span title="bajo el umbral de población">⚠</span>' : ''}${esElegido ? ' ✓' : ''}</td>
+      <td>${c.n}</td><td>${pct.toFixed(0)}</td><td>${c.mejor_dg.toFixed(2)}</td><td>${c.media_dg.toFixed(2)}</td></tr>`;
+  }
+  html += '</table><p class="campExpr">reagrupado a ' + camp.datos.meta.umbrales.cluster_rmsd
+        + ' Å; umbral de población ' + Math.round(100 * umbral) + ' % (pre-declarado, ver umbrales-c9.json).</p>';
+  $('campClusters').innerHTML = '<h4>Clusters de la corrida</h4>' + html;
+  const rho = campRho();
+  html = rho
+    ? `<p class="campNum">ρ(ΔG elegido, átomos pesados) = ${rho.rho.toFixed(3)}</p>
+       <p class="campExpr">Pearson sobre los ${rho.n} ligandos con pose elegida de este JSON; negativo = el score premia a los grandes.</p>
+       <table class="campTabla"><tr><th class="l">ligando</th><th>ΔG</th><th>pesados</th></tr>`
+      + rho.pares.map((p) => `<tr><td class="l">${p[2]}</td><td>${p[0].toFixed(2)}</td><td>${p[1]}</td></tr>`).join('')
+      + '</table>'
+    : '<p class="campExpr">Hacen falta al menos dos ligandos con pose elegida.</p>';
+  $('campTamano').innerHTML = '<h4>¿Cuánto del orden es tamaño?</h4>' + html;
+  campPintarMapa(lig);
+}
+async function campPintarMapa(lig) {
+  const mapa = $('campMapa');
+  if (!lig.pose_elegida) { mapa.innerHTML = '<p class="campAviso">Sin pose elegida: no hay mapa de contactos.</p>'; return; }
+  const recTxt = await campReceptor(lig.receptor);
+  if (!recTxt) { mapa.innerHTML = '<p class="campAviso">Receptor no disponible en el JSON: mapa no respaldado.</p>'; return; }
+  const inter = analizar(leerPDBQT(recTxt), leerPDBQT(lig.pose_elegida));
+  const cuenta = new Map();
+  for (const i of inter) {
+    const k = i.residuo;
+    if (!cuenta.has(k)) cuenta.set(k, { n: 0, tipos: {} });
+    const e = cuenta.get(k); e.n += 1; e.tipos[i.tipo] = (e.tipos[i.tipo] || 0) + 1;
+  }
+  const orden = [...cuenta.keys()].sort((a, b) => cuenta.get(b).n - cuenta.get(a).n);
+  if (!orden.length) { mapa.innerHTML = '<p class="campExpr">La pose elegida no toca ningún residuo del receptor (puede ser la caja nula: es el punto del control).</p>'; return; }
+  let html = '<table><tr><th class="l">residuo</th><th>contactos</th><th>tipos</th></tr>';
+  for (const r of orden) {
+    const e = cuenta.get(r);
+    html += `<tr><td class="l">${r}</td><td>${e.n}</td><td class="l">${Object.entries(e.tipos)
+      .map(([t, n]) => `${t} ×${n}`).join(', ')}</td></tr>`;
+  }
+  html += '</table><p class="campExpr">Contactos medidos con el motor de C8 (mismos criterios geométricos) sobre la pose elegida.</p>';
+  mapa.innerHTML = html;
+}
+function campLlenarSelector() {
+  const sel = $('campLig');
+  sel.innerHTML = '';
+  (camp.datos.ligandos || []).forEach((l, i) => {
+    const o = document.createElement('option');
+    o.value = i;
+    o.textContent = `${l.receptor} · ${l.condicion || '—'} · ${l.nombre} (${l.archivo})`;
+    sel.appendChild(o);
+  });
+  camp.actual = 0;
+  sel.onchange = () => { camp.actual = +sel.value; campPintar(); };
+  campPintar();
+}
+function campPintarHorizonte() {
+  const m = camp.datos.meta;
+  $('campHorizonte').textContent = `${m.n_leidos} de ${m.m_esperados} archivos leídos`
+    + ` · exportado ${m.fecha}` + ` · exportador ${m.commit_exportador || 'sin sellar'}`
+    + ` · visor ${m.visor_commit || 'sin sellar'}`;
+}
+async function campCargarJSON(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('no está ' + url);
+  camp.datos = await r.json();
+  if (!camp.datos.meta || !Array.isArray(camp.datos.ligandos)) throw new Error('JSON sin la estructura de campaña');
+  campPintarHorizonte();
+  campLlenarSelector();
+  campEstado('Campaña cargada.');
+}
+async function campAbrir() {
+  if (camp.abierto) return;
+  camp.abierto = true;
+  try { await campCargarJSON('datos-campana/campana-dev.json'); }
+  catch (e) { campEstado('Campaña de desarrollo no disponible: ' + e + '. Usá "Cargar otro JSON".', true); }
+}
+$('campCargarPropio').addEventListener('click', () => $('campArchivo').click());
+$('campArchivo').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    camp.datos = JSON.parse(await f.text());
+    campPintarHorizonte(); campLlenarSelector();
+    campEstado('JSON cargado: ' + f.name);
+  } catch (err) { campEstado('JSON inválido: ' + err, true); }
 });
 
 pintarSerie();

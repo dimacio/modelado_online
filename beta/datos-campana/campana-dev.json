@@ -1,0 +1,589 @@
+{
+ "meta": {
+  "fecha": "2026-12-30T15:48:19.652541+00:00",
+  "n_leidos": 4,
+  "m_esperados": 4,
+  "commit_exportador": null,
+  "visor_commit": null,
+  "umbrales": {
+   "poblacion_min": 0.1,
+   "cluster_rmsd": 1.0
+  },
+  "receptores": {
+   "7lbr_plpro_cat_receptor": "receptor-dev.pdbqt",
+   "7lbr_plpro_nula_receptor": "receptor-dev.pdbqt"
+  }
+ },
+ "archivos": [
+  {
+   "ruta": "x77_enfocada.dlg",
+   "estado": "leido",
+   "motivo": null,
+   "n_corridas_declarado": 3,
+   "n_poses": 3,
+   "sha256": "86f31df30f088de33722840f5f8807bc485b481bf18bb2aa574e170a17f3e72d"
+  },
+  {
+   "ruta": "x77_nula.dlg",
+   "estado": "leido",
+   "motivo": null,
+   "n_corridas_declarado": 3,
+   "n_poses": 3,
+   "sha256": "750506dc93bce60a45475f6294dc1b668bed90ac1d80a48cc1d0587d9dd9c80e"
+  },
+  {
+   "ruta": "xt7_enfocada.dlg",
+   "estado": "leido",
+   "motivo": null,
+   "n_corridas_declarado": 3,
+   "n_poses": 3,
+   "sha256": "4d96bfd25dd93295b8a58bca67612734c5d7697dc18f4a5848576c141a2c0d5b"
+  },
+  {
+   "ruta": "xt7_nula.dlg",
+   "estado": "leido",
+   "motivo": null,
+   "n_corridas_declarado": 3,
+   "n_poses": 3,
+   "sha256": "61b8e85e3d33ca77c1fd61d8cffe7742d814c048fba7a150b8043644aa23ad03"
+  }
+ ],
+ "ligandos": [
+  {
+   "nombre": "X77",
+   "archivo": "x77_enfocada.dlg",
+   "receptor": "7LBR_PLpro_cat_receptor",
+   "receptor_archivo": "receptor-dev.pdbqt",
+   "condicion": "enfocada",
+   "caja": {
+    "centro": [
+     -3.437,
+     11.612,
+     33.014
+    ],
+    "tam": [
+     28.5,
+     28.5,
+     28.5
+    ],
+    "espaciado": 0.375
+   },
+   "n_corridas_declarado": 3,
+   "n_poses": 3,
+   "clusters": [
+    {
+     "rank": 1,
+     "n": 1,
+     "runs": [
+      1
+     ],
+     "mejor_dg": -7.5,
+     "media_dg": -7.5
+    },
+    {
+     "rank": 2,
+     "n": 1,
+     "runs": [
+      2
+     ],
+     "mejor_dg": -7.1,
+     "media_dg": -7.1
+    },
+    {
+     "rank": 3,
+     "n": 1,
+     "runs": [
+      3
+     ],
+     "mejor_dg": -6.9,
+     "media_dg": -6.9
+    }
+   ],
+   "elegido": {
+    "rank": 1,
+    "n": 1,
+    "mejor_dg": -7.5,
+    "sin_poblacion": false,
+    "distinto_del_rank1": false
+   },
+   "pose_elegida": "USER    Run = 1\nEstimated Free Energy of Binding = -7.5 kcal/mol\nATOM    1   C1 LIG A   1       0.000   0.000   0.000  1.00  0.00           C\nATOM    2   C2 LIG A   1       1.200   0.000   0.000  1.00  0.00           C\nATOM    3   C3 LIG A   1       0.000   1.200   0.000  1.00  0.00           C\nATOM    4   O4 LIG A   1       0.800   3.450   0.000  1.00  0.00          OA",
+   "n_pesados": 4,
+   "rmsd_elegida": 0.85,
+   "valores": [
+    {
+     "nombre": "dg_cluster_1",
+     "numero": -7.5,
+     "expresion": "min(dG) de las 1 corridas del cluster 1",
+     "origen": {
+      "archivo": "x77_enfocada.dlg",
+      "corrida": null,
+      "cluster": 1
+     }
+    },
+    {
+     "nombre": "dg_cluster_2",
+     "numero": -7.1,
+     "expresion": "min(dG) de las 1 corridas del cluster 2",
+     "origen": {
+      "archivo": "x77_enfocada.dlg",
+      "corrida": null,
+      "cluster": 2
+     }
+    },
+    {
+     "nombre": "dg_cluster_3",
+     "numero": -6.9,
+     "expresion": "min(dG) de las 1 corridas del cluster 3",
+     "origen": {
+      "archivo": "x77_enfocada.dlg",
+      "corrida": null,
+      "cluster": 3
+     }
+    },
+    {
+     "nombre": "dg_elegido",
+     "numero": -7.5,
+     "expresion": "min(dG) entre clusters con poblacion >= 0.1",
+     "origen": {
+      "archivo": "x77_enfocada.dlg",
+      "corrida": null,
+      "cluster": 1
+     }
+    },
+    {
+     "nombre": "poblacion_elegido",
+     "numero": 0.3333333333333333,
+     "expresion": "n_corridas_cluster / n_corridas_totales (1/3)",
+     "origen": {
+      "archivo": "x77_enfocada.dlg",
+      "corrida": null,
+      "cluster": 1
+     }
+    },
+    {
+     "nombre": "rmsd_referencia_corrida",
+     "numero": 0.85,
+     "expresion": "columna Reference RMSD de la RMSD TABLE del .dlg, sin recalcular",
+     "origen": {
+      "archivo": "x77_enfocada.dlg",
+      "corrida": 1,
+      "cluster": 1
+     }
+    },
+    {
+     "nombre": "rmsd_referencia_corrida",
+     "numero": 0.9,
+     "expresion": "columna Reference RMSD de la RMSD TABLE del .dlg, sin recalcular",
+     "origen": {
+      "archivo": "x77_enfocada.dlg",
+      "corrida": 2,
+      "cluster": 2
+     }
+    },
+    {
+     "nombre": "rmsd_referencia_corrida",
+     "numero": 0.95,
+     "expresion": "columna Reference RMSD de la RMSD TABLE del .dlg, sin recalcular",
+     "origen": {
+      "archivo": "x77_enfocada.dlg",
+      "corrida": 3,
+      "cluster": 3
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "X77",
+   "archivo": "x77_nula.dlg",
+   "receptor": "7LBR_PLpro_nula_receptor",
+   "receptor_archivo": "receptor-dev.pdbqt",
+   "condicion": "nula",
+   "caja": {
+    "centro": [
+     3.437,
+     -11.612,
+     -33.014
+    ],
+    "tam": [
+     28.5,
+     28.5,
+     28.5
+    ],
+    "espaciado": 0.375
+   },
+   "n_corridas_declarado": 3,
+   "n_poses": 3,
+   "clusters": [
+    {
+     "rank": 1,
+     "n": 1,
+     "runs": [
+      1
+     ],
+     "mejor_dg": -5.2,
+     "media_dg": -5.2
+    },
+    {
+     "rank": 2,
+     "n": 1,
+     "runs": [
+      2
+     ],
+     "mejor_dg": -5.1,
+     "media_dg": -5.1
+    },
+    {
+     "rank": 3,
+     "n": 1,
+     "runs": [
+      3
+     ],
+     "mejor_dg": -5.0,
+     "media_dg": -5.0
+    }
+   ],
+   "elegido": {
+    "rank": 1,
+    "n": 1,
+    "mejor_dg": -5.2,
+    "sin_poblacion": false,
+    "distinto_del_rank1": false
+   },
+   "pose_elegida": "USER    Run = 1\nEstimated Free Energy of Binding = -5.2 kcal/mol\nATOM    1   C1 LIG A   1      20.000  20.000  20.000  1.00  0.00           C\nATOM    2   C2 LIG A   1      21.200  20.000  20.000  1.00  0.00           C\nATOM    3   C3 LIG A   1      20.000  21.200  20.000  1.00  0.00           C\nATOM    4   O4 LIG A   1      20.800  23.450  20.000  1.00  0.00          OA",
+   "n_pesados": 4,
+   "rmsd_elegida": 0.85,
+   "valores": [
+    {
+     "nombre": "dg_cluster_1",
+     "numero": -5.2,
+     "expresion": "min(dG) de las 1 corridas del cluster 1",
+     "origen": {
+      "archivo": "x77_nula.dlg",
+      "corrida": null,
+      "cluster": 1
+     }
+    },
+    {
+     "nombre": "dg_cluster_2",
+     "numero": -5.1,
+     "expresion": "min(dG) de las 1 corridas del cluster 2",
+     "origen": {
+      "archivo": "x77_nula.dlg",
+      "corrida": null,
+      "cluster": 2
+     }
+    },
+    {
+     "nombre": "dg_cluster_3",
+     "numero": -5.0,
+     "expresion": "min(dG) de las 1 corridas del cluster 3",
+     "origen": {
+      "archivo": "x77_nula.dlg",
+      "corrida": null,
+      "cluster": 3
+     }
+    },
+    {
+     "nombre": "dg_elegido",
+     "numero": -5.2,
+     "expresion": "min(dG) entre clusters con poblacion >= 0.1",
+     "origen": {
+      "archivo": "x77_nula.dlg",
+      "corrida": null,
+      "cluster": 1
+     }
+    },
+    {
+     "nombre": "poblacion_elegido",
+     "numero": 0.3333333333333333,
+     "expresion": "n_corridas_cluster / n_corridas_totales (1/3)",
+     "origen": {
+      "archivo": "x77_nula.dlg",
+      "corrida": null,
+      "cluster": 1
+     }
+    },
+    {
+     "nombre": "rmsd_referencia_corrida",
+     "numero": 0.85,
+     "expresion": "columna Reference RMSD de la RMSD TABLE del .dlg, sin recalcular",
+     "origen": {
+      "archivo": "x77_nula.dlg",
+      "corrida": 1,
+      "cluster": 1
+     }
+    },
+    {
+     "nombre": "rmsd_referencia_corrida",
+     "numero": 0.9,
+     "expresion": "columna Reference RMSD de la RMSD TABLE del .dlg, sin recalcular",
+     "origen": {
+      "archivo": "x77_nula.dlg",
+      "corrida": 2,
+      "cluster": 2
+     }
+    },
+    {
+     "nombre": "rmsd_referencia_corrida",
+     "numero": 0.95,
+     "expresion": "columna Reference RMSD de la RMSD TABLE del .dlg, sin recalcular",
+     "origen": {
+      "archivo": "x77_nula.dlg",
+      "corrida": 3,
+      "cluster": 3
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "XT7",
+   "archivo": "xt7_enfocada.dlg",
+   "receptor": "7LBR_PLpro_cat_receptor",
+   "receptor_archivo": "receptor-dev.pdbqt",
+   "condicion": "enfocada",
+   "caja": {
+    "centro": [
+     -3.437,
+     11.612,
+     33.014
+    ],
+    "tam": [
+     28.5,
+     28.5,
+     28.5
+    ],
+    "espaciado": 0.375
+   },
+   "n_corridas_declarado": 3,
+   "n_poses": 3,
+   "clusters": [
+    {
+     "rank": 1,
+     "n": 2,
+     "runs": [
+      1,
+      2
+     ],
+     "mejor_dg": -8.23,
+     "media_dg": -8.165
+    },
+    {
+     "rank": 2,
+     "n": 1,
+     "runs": [
+      3
+     ],
+     "mejor_dg": 0.42,
+     "media_dg": 0.42
+    }
+   ],
+   "elegido": {
+    "rank": 1,
+    "n": 2,
+    "mejor_dg": -8.23,
+    "sin_poblacion": false,
+    "distinto_del_rank1": false
+   },
+   "pose_elegida": "USER    Run = 1\nEstimated Free Energy of Binding = -8.23 kcal/mol\nATOM    1   C1 LIG A   1       0.000   0.000   0.000  1.00  0.00           C\nATOM    2   C2 LIG A   1       1.200   0.000   0.000  1.00  0.00           C\nATOM    3   C3 LIG A   1       0.000   1.200   0.000  1.00  0.00           C\nATOM    4   O4 LIG A   1       0.800   3.450   0.000  1.00  0.00          OA",
+   "n_pesados": 4,
+   "rmsd_elegida": 0.85,
+   "valores": [
+    {
+     "nombre": "dg_cluster_1",
+     "numero": -8.23,
+     "expresion": "min(dG) de las 2 corridas del cluster 1",
+     "origen": {
+      "archivo": "xt7_enfocada.dlg",
+      "corrida": null,
+      "cluster": 1
+     }
+    },
+    {
+     "nombre": "dg_cluster_2",
+     "numero": 0.42,
+     "expresion": "min(dG) de las 1 corridas del cluster 2",
+     "origen": {
+      "archivo": "xt7_enfocada.dlg",
+      "corrida": null,
+      "cluster": 2
+     }
+    },
+    {
+     "nombre": "dg_elegido",
+     "numero": -8.23,
+     "expresion": "min(dG) entre clusters con poblacion >= 0.1",
+     "origen": {
+      "archivo": "xt7_enfocada.dlg",
+      "corrida": null,
+      "cluster": 1
+     }
+    },
+    {
+     "nombre": "poblacion_elegido",
+     "numero": 0.6666666666666666,
+     "expresion": "n_corridas_cluster / n_corridas_totales (2/3)",
+     "origen": {
+      "archivo": "xt7_enfocada.dlg",
+      "corrida": null,
+      "cluster": 1
+     }
+    },
+    {
+     "nombre": "rmsd_referencia_corrida",
+     "numero": 0.85,
+     "expresion": "columna Reference RMSD de la RMSD TABLE del .dlg, sin recalcular",
+     "origen": {
+      "archivo": "xt7_enfocada.dlg",
+      "corrida": 1,
+      "cluster": 1
+     }
+    },
+    {
+     "nombre": "rmsd_referencia_corrida",
+     "numero": 0.9,
+     "expresion": "columna Reference RMSD de la RMSD TABLE del .dlg, sin recalcular",
+     "origen": {
+      "archivo": "xt7_enfocada.dlg",
+      "corrida": 2,
+      "cluster": 1
+     }
+    },
+    {
+     "nombre": "rmsd_referencia_corrida",
+     "numero": 0.95,
+     "expresion": "columna Reference RMSD de la RMSD TABLE del .dlg, sin recalcular",
+     "origen": {
+      "archivo": "xt7_enfocada.dlg",
+      "corrida": 3,
+      "cluster": 2
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "XT7",
+   "archivo": "xt7_nula.dlg",
+   "receptor": "7LBR_PLpro_nula_receptor",
+   "receptor_archivo": "receptor-dev.pdbqt",
+   "condicion": "nula",
+   "caja": {
+    "centro": [
+     3.437,
+     -11.612,
+     -33.014
+    ],
+    "tam": [
+     28.5,
+     28.5,
+     28.5
+    ],
+    "espaciado": 0.375
+   },
+   "n_corridas_declarado": 3,
+   "n_poses": 3,
+   "clusters": [
+    {
+     "rank": 1,
+     "n": 2,
+     "runs": [
+      1,
+      2
+     ],
+     "mejor_dg": -5.9,
+     "media_dg": -5.85
+    },
+    {
+     "rank": 2,
+     "n": 1,
+     "runs": [
+      3
+     ],
+     "mejor_dg": -5.7,
+     "media_dg": -5.7
+    }
+   ],
+   "elegido": {
+    "rank": 1,
+    "n": 2,
+    "mejor_dg": -5.9,
+    "sin_poblacion": false,
+    "distinto_del_rank1": false
+   },
+   "pose_elegida": "USER    Run = 1\nEstimated Free Energy of Binding = -5.9 kcal/mol\nATOM    1   C1 LIG A   1      20.000  20.000  20.000  1.00  0.00           C\nATOM    2   C2 LIG A   1      21.200  20.000  20.000  1.00  0.00           C\nATOM    3   C3 LIG A   1      20.000  21.200  20.000  1.00  0.00           C\nATOM    4   O4 LIG A   1      20.800  23.450  20.000  1.00  0.00          OA",
+   "n_pesados": 4,
+   "rmsd_elegida": 0.85,
+   "valores": [
+    {
+     "nombre": "dg_cluster_1",
+     "numero": -5.9,
+     "expresion": "min(dG) de las 2 corridas del cluster 1",
+     "origen": {
+      "archivo": "xt7_nula.dlg",
+      "corrida": null,
+      "cluster": 1
+     }
+    },
+    {
+     "nombre": "dg_cluster_2",
+     "numero": -5.7,
+     "expresion": "min(dG) de las 1 corridas del cluster 2",
+     "origen": {
+      "archivo": "xt7_nula.dlg",
+      "corrida": null,
+      "cluster": 2
+     }
+    },
+    {
+     "nombre": "dg_elegido",
+     "numero": -5.9,
+     "expresion": "min(dG) entre clusters con poblacion >= 0.1",
+     "origen": {
+      "archivo": "xt7_nula.dlg",
+      "corrida": null,
+      "cluster": 1
+     }
+    },
+    {
+     "nombre": "poblacion_elegido",
+     "numero": 0.6666666666666666,
+     "expresion": "n_corridas_cluster / n_corridas_totales (2/3)",
+     "origen": {
+      "archivo": "xt7_nula.dlg",
+      "corrida": null,
+      "cluster": 1
+     }
+    },
+    {
+     "nombre": "rmsd_referencia_corrida",
+     "numero": 0.85,
+     "expresion": "columna Reference RMSD de la RMSD TABLE del .dlg, sin recalcular",
+     "origen": {
+      "archivo": "xt7_nula.dlg",
+      "corrida": 1,
+      "cluster": 1
+     }
+    },
+    {
+     "nombre": "rmsd_referencia_corrida",
+     "numero": 0.9,
+     "expresion": "columna Reference RMSD de la RMSD TABLE del .dlg, sin recalcular",
+     "origen": {
+      "archivo": "xt7_nula.dlg",
+      "corrida": 2,
+      "cluster": 1
+     }
+    },
+    {
+     "nombre": "rmsd_referencia_corrida",
+     "numero": 0.95,
+     "expresion": "columna Reference RMSD de la RMSD TABLE del .dlg, sin recalcular",
+     "origen": {
+      "archivo": "xt7_nula.dlg",
+      "corrida": 3,
+      "cluster": 2
+     }
+    }
+   ]
+  }
+ ]
+}

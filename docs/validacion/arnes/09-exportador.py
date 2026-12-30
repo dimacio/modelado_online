@@ -214,6 +214,16 @@ def procesar_archivo(ruta_rel, esperado, umbrales, txt):
                 f'declara {meta["nrun"]} (P.D. 8: identidad no verificada)')
     clusters = agrupar(r['poses'], umbrales['cluster_rmsd'])
     elegido = cluster_elegido(clusters, n_poses)
+    # pose elegida: el miembro de menor dG del cluster elegido, en PDBQT
+    pose_elegida, n_pesados, rmsd_elegida = None, None, None
+    if elegido is not None:
+        miembros = [p for p in r['poses'] if p.get('cluster') == elegido['rank']]
+        mejor = min(miembros, key=lambda p: p['dg'] if p['dg'] is not None else 0)
+        pose_elegida = '\n'.join(mejor['lineas'])
+        n_pesados = sum(1 for l in mejor['lineas']
+                        if re.match(r'^(ATOM|HETATM)', l)
+                        and (l[77:79].strip() or l[12:14].strip()).upper() not in ('H', 'HD'))
+        rmsd_elegida = mejor.get('rmsdRef')
     valores = []
     for c in clusters:
         valores.append(valor(f'dg_cluster_{c["rank"]}', c['mejor'],
@@ -236,12 +246,17 @@ def procesar_archivo(ruta_rel, esperado, umbrales, txt):
         'nombre': esperado.get('ligando', os.path.basename(ruta_rel)),
         'archivo': ruta_rel,
         'receptor': meta['receptor'],
+        'receptor_archivo': esperado.get('receptor_archivo'),
+        'condicion': esperado.get('condicion'),
         'caja': {'centro': meta['centro'], 'tam': meta['tam'], 'espaciado': meta['espaciado']},
         'n_corridas_declarado': meta['nrun'],
         'n_poses': n_poses,
         'clusters': [{'rank': c['rank'], 'n': c['n'], 'runs': c['runs'],
                       'mejor_dg': c['mejor'], 'media_dg': c['media']} for c in clusters],
         'elegido': elegido,
+        'pose_elegida': pose_elegida,
+        'n_pesados': n_pesados,
+        'rmsd_elegida': rmsd_elegida,
         'valores': valores,
     }
 
@@ -293,6 +308,9 @@ def main():
                                  'sha256': hashlib.sha256(open(ruta, 'rb').read()).hexdigest()})
                 continue
             sha = hashlib.sha256(open(ruta, 'rb').read()).hexdigest()
+            if esperado.get('sha256') and esperado['sha256'] != sha:
+                abortar(f'{rel}: identidad rota — el hash del archivo no coincide con el '
+                        f'manifest ({sha[:12]}… vs {esperado["sha256"][:12]}…) (P.D. 8/10)')
             try:
                 txt = open(ruta, encoding='utf-8', errors='replace').read()
             except OSError as e:
@@ -316,6 +334,8 @@ def main():
             'commit_exportador': None,   # solo scripts/sellar.sh lo escribe (P.D. 3)
             'visor_commit': None,
             'umbrales': {k: umbrales[k] for k in ('poblacion_min', 'cluster_rmsd')},
+            'receptores': {normalizar(e.get('receptor', '')): e.get('receptor_archivo')
+                           for e in esperados.values() if e.get('receptor_archivo')},
         },
         'archivos': archivos,
         'ligandos': ligandos,
