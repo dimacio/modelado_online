@@ -10,7 +10,10 @@ import crypto from 'crypto';
 import { fileURLToPath } from 'node:url';
 
 const dir = fileURLToPath(new URL('../../../beta/datos-campana/', import.meta.url));
-const real = dir + '/campana.json';
+// Criterio issue #5: los resultados viven en el lado privado (Drive / repo privado).
+// La compuerta se corre apuntando al JSON real con su ruta; el default es el lugar
+// público (donde NO debe estar el resultado real, así que ahí falla como corresponde).
+const real = process.argv[2] || (dir + '/campana.json');
 const dev = dir + '/campana-dev.json';
 let fallos = 0;
 const ok = (nombre, cond, detalle) => {

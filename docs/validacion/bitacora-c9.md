@@ -106,3 +106,19 @@
   "100 de 1553"). El horizonte ahora lleva `esperado_total` del manifest (compuerta H1
   corregida en mi lado). La compuerta de publicación sigue en rojo como corresponde:
   faltan 1453 archivos.
+
+- **2026-12-30 (18:00)** — Aviso EOL del issue #5, verificado en mi rama: los blobs
+  commiteados de los .dlg coinciden byte a byte con los sha256 del manifest (A5I, comp02,
+  tsc35: IGUAL) y el blob de campana.json es idéntico al archivo de trabajo
+  (69a7a972…): la renormalización NO me mordió (los insumos entraron con core.autocrlf
+  false y LF). Igual apliqué el criterio: `*.dlg` y `*.pdbqt` quedaron `-text` en
+  .gitattributes, y los resultados e insumos reales SALIERON del repo público — viven en
+  el Drive (`md_colab/c9-datos-privados-ds/`, LEEME con sha256: campana sellado
+  69a7a972…, receptor, manifest, etiquetas; los 100 .dlg ya estaban en
+  `md_colab/ciega_7lbr_dlg/`). El repo público queda con el código y los hashes.
+- **2026-12-30 (18:00)** — Constructor de manifiesto desde el REGISTRO DE LANZAMIENTO
+  (`09-manifest.py --registro --centroides`): la condición sale del registro apareado por
+  CONTENIDO (ligando + grid center declarados adentro, tol 0,011 Å); la caja nula se
+  deriva de la GEOMETRÍA (2×centroide − centro activo) sin mirar el nombre del receptor.
+  Test `09-test-registro.py` sobre .dlg reales + un nulo espejado fabricado: REGISTRO_OK
+  (7/7), y el exportador acepta ese manifest. Un .dlg sin lanzamiento ABORTA nombrándolo.
