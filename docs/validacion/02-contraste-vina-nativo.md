@@ -1,3 +1,7 @@
+
+> **Nota de renombre (2026-12-30):** la herramienta se llama ahora **ChEtool**. Este
+> documento la llama QuEtool porque así se llamaba cuando se corrió la validación; los
+> datos, números y archivos quedan sin cambios.
 # Paso 2 — Vina nativo como contraste
 
 > **Nota de renombre (30 de diciembre de 2026).** La herramienta pasó a llamarse

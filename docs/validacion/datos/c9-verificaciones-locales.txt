@@ -1,0 +1,21 @@
+﻿SUITE LOCAL C9 — commit 7d1152152a0b3ccd1cd9b4349b1db4aa4adc07bd — 2026-12-30T13:32Z
+
+== 1. estatico ==
+ESTATICO OK
+== 2. logica (codigo real, headless) ==
+LOGICA OK
+== 3. auditoria ==
+AUDITORIA OK: toda ruta citada en 09-visor-campana.md existe en el repo.
+== 4. exportador + compuertas ==
+exportado: 4 leídos de 4 archivos -> /tmp/c9-suite-estado.json
+OK A: huerfano.dlg contado, nombrado, sin valores derivados.
+OK B: vacio.dlg aborta ruidoso, sin salteo silencioso ni relleno.
+OK 1: receptor cambiado aborta nombrando archivo y campo.
+OK 2: renombrado engañoso -> no_leido con motivo, sin atribución por nombre.
+OK 3: hash roto aborta nombrando el archivo.
+== 5. diferencial (JS vs Python) ==
+DIFERENCIAL OK: 4 archivos, clusters/elegido/RMSD idénticos entre el port Python y el algoritmo JS de la app.
+== 6. manifest ==
+manifest con 4 entradas -> /tmp/c9-suite-manifest.json (receptor/centro/n_corridas leídos del contenido, no de los nombres)
+exportado: 4 leídos de 4 archivos -> /tmp/c9-suite-estado2.json
+FIN_SUITE

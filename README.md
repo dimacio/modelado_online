@@ -64,6 +64,16 @@ en cada celda cuenta en cuántas poses del cluster aparece el contacto —lo que
 contacto sostenido de uno que salió una sola vez—, con CSV para bajar. Validado en
 [`docs/validacion/08-mapa-contactos.md`](docs/validacion/08-mapa-contactos.md).
 
+**En la rama `deepseek/visor-campana` (en desarrollo, sin validar todavía contra la
+campaña real):** una pestaña **Campaña** que visualiza una campaña entera de docking desde
+un JSON compacto exportado de los `.dlg` (arquitectura b, con trazabilidad completa:
+cada número lleva su expresión y su archivo de origen). Muestra la pose elegida por
+población (≥ 10 %) y menor ΔG, el **control nulo/señuelo siempre al lado** —ningún panel
+de energía se muestra sin su control—, el RMSD de redocking como control positivo, la
+correlación ΔG × átomos pesados, y el mapa de contactos de C8 por ligando. Criterios
+pre-registrados en [`docs/validacion/09-visor-campana.md`](docs/validacion/09-visor-campana.md);
+datos de desarrollo (fixture) en `alfa/datos-campana/`, marcados como tales.
+
 Las mediciones están en `docs/verificacion-navegador.md`; la validación completa contra el
 TP, paso a paso y con sus datos crudos, está en [`docs/validacion/`](docs/validacion/00-protocolo.md).
 

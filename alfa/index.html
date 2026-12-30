@@ -96,7 +96,7 @@ th{font:700 .56rem var(--pix);text-transform:uppercase;color:var(--tenue);backgr
 .pestanas{display:flex;gap:4px;margin-bottom:0;padding-left:4px}
 .pestanas button{margin-bottom:-2px;position:relative;z-index:2;background:var(--raya)}
 .pestanas button.activa{background:var(--panel);border-bottom-color:var(--panel);padding-bottom:9px}
-#panel-descriptores,#panel-docking,#panel-complejo{border-top:2px solid var(--tinta);padding-top:16px}
+#panel-descriptores,#panel-docking,#panel-complejo,#panel-campana{border-top:2px solid var(--tinta);padding-top:16px}
 #panel-complejo{display:flex;flex-direction:column;gap:16px}
 #cajaComplejo{position:relative}
 #visorComplejo{width:100%;height:100%;cursor:grab}
@@ -133,32 +133,22 @@ th{font:700 .56rem var(--pix);text-transform:uppercase;color:var(--tenue);backgr
 
 /* Mapa de contactos: matriz ligando x residuo. Misma tinta que el resto; la
    intensidad es la frecuencia del contacto dentro del cluster. */
-.mapa table{border-collapse:separate;border-spacing:2px;font:.72rem var(--mono)}
-.mapa th{font-weight:500;color:var(--tenue);padding:0}
-.mapa thead th{height:74px;vertical-align:bottom;width:22px}
-.mapa thead th span{writing-mode:vertical-rl;transform:rotate(180deg);
+#mapaContactos table{border-collapse:separate;border-spacing:2px;font:.72rem var(--mono)}
+#mapaContactos th{font-weight:500;color:var(--tenue);padding:0}
+#mapaContactos thead th{height:74px;vertical-align:bottom;width:22px}
+#mapaContactos thead th span{writing-mode:vertical-rl;transform:rotate(180deg);
   display:inline-block;white-space:nowrap;padding-bottom:3px}
-.mapa thead th.cat span{color:var(--alerta);font-weight:600}
-.mapa tbody th{text-align:left;padding-right:9px;white-space:nowrap;
+#mapaContactos thead th.cat span{color:var(--alerta);font-weight:600}
+#mapaContactos tbody th{text-align:left;padding-right:9px;white-space:nowrap;
   position:sticky;left:0;background:var(--panel);color:var(--tinta);z-index:1}
-.mapa tbody th .n{color:var(--tenue)}
-.mapa td{width:22px;height:22px;padding:0;border:1px solid var(--raya);
+#mapaContactos tbody th .n{color:var(--tenue)}
+#mapaContactos td{width:22px;height:22px;padding:0;border:1px solid var(--raya);
   background:var(--lienzo)}
-.mapa td.c{border-color:transparent;cursor:help}
-.mapa td.c:hover{outline:2px solid var(--tinta);outline-offset:-1px}
-.mapa .escala{display:flex;align-items:center;gap:7px;margin-top:11px;
+#mapaContactos td.c{border-color:transparent;cursor:help}
+#mapaContactos td.c:hover{outline:2px solid var(--tinta);outline-offset:-1px}
+#mapaContactos .escala{display:flex;align-items:center;gap:7px;margin-top:11px;
   font:.72rem var(--mono);color:var(--tenue);flex-wrap:wrap}
-.mapa .escala i{width:22px;height:11px;display:block;border:1px solid var(--raya)}
-/* Visor de campaña: el aviso que aparece cuando falta el control de un panel, y el
-   rojo con el que se marca un cluster que no llega al umbral de población. */
-.aviso-control{border:2px solid var(--alerta);background:var(--lienzo);padding:10px 12px;
-  margin:0 0 12px;font-size:.8rem;line-height:1.5}
-.aviso-control code{font:.95em var(--mono);background:var(--panel);padding:1px 5px;border:1px solid var(--suave)}
-td.mal,b.mal{color:var(--alerta);font-weight:600}
-/* Todo numero de la pantalla trae su expresion y su origen: el subrayado punteado
-   avisa que pasandole el mouse se ve de donde salio. */
-.valor{border-bottom:1px dotted var(--tenue);cursor:help}
-#campanaRanking .escala,#campanaRanking .nota{margin-top:10px}
+#mapaContactos .escala i{width:22px;height:11px;display:block;border:1px solid var(--raya)}
 #caja3d{position:relative}
 #visor3d{width:100%;height:100%;cursor:grab}
 .taller{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;padding:9px 11px;
@@ -207,6 +197,32 @@ td.mal,b.mal{color:var(--alerta);font-weight:600}
 
 /* ayuda */
 #panel-ayuda{border-top:2px solid var(--tinta);padding-top:16px}
+#panel-campana.soltaAca{outline:3px dashed var(--celeste3);outline-offset:-6px}
+#panel-quimioteca,#panel-cajas,#panel-sitio,#panel-poses,#panel-candidatos{border-top:2px solid var(--tinta);padding-top:16px;display:flex;flex-direction:column;gap:16px}
+.sello{font-size:.42em;font-weight:400;vertical-align:middle;color:var(--tenue);
+  border:1px solid var(--borde);border-radius:6px;padding:2px 7px;margin-left:10px;white-space:nowrap;font-family:ui-monospace,monospace}
+.sello.mal{color:#b00020;border-color:#b00020}
+.marco-vista{border:2px solid var(--tinta);background:var(--papel);min-height:72vh}
+.marco-vista iframe{display:block;width:100%;height:72vh;border:0}
+.marco-vista:empty::after{content:"Cargando la vista…";display:block;padding:24px;color:var(--tenue)}
+/* ── Campaña (C9): visor de campaña ── */
+.campGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.campGrid section{border:1px solid var(--raya);border-radius:10px;padding:12px}
+.campGrid h4{margin:0 0 8px;font-size:.95rem}
+.campNum{font:1.15rem var(--mono);color:var(--tinta)}
+.campExpr{font:.72rem var(--mono);color:var(--tenue);display:block;margin-top:2px}
+.campNum[title]{cursor:help;border-bottom:1px dotted var(--tenue)}
+.campTabla{width:100%;border-collapse:collapse;font:.78rem var(--mono)}
+.campTabla th,.campTabla td{border:1px solid var(--raya);padding:3px 6px;text-align:right}
+.campTabla th{font-weight:500;color:var(--tenue)}
+.campTabla td.bajo{color:var(--tenue);background:var(--papel)}
+.campTabla tr.elegida td{background:var(--celeste)}
+.campTabla td.l,.campTabla th.l{text-align:left}
+#campMapa table{border-collapse:collapse;font:.72rem var(--mono);margin-top:12px}
+#campMapa th,#campMapa td{border:1px solid var(--raya);padding:3px 7px;text-align:center}
+#campMapa th{font-weight:500;color:var(--tenue)}
+#campMapa td{min-width:26px;background:var(--celeste)}
+.campAviso{color:var(--alerta);font-weight:600}
 .ayuda{font:.84rem/1.65 var(--sans);color:var(--tinta)}
 .ayuda p{margin:0 0 12px}
 .ayuda p:last-child{margin-bottom:0}
@@ -234,9 +250,6 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
 .compartir-txt p:nth-last-child(2){margin-top:14px}
 .compartir .ig{margin-top:14px;color:var(--tenue);font-size:.8rem}
 .compartir code{word-break:break-all}
-.sello{font-size:.42em;font-weight:400;vertical-align:middle;color:var(--tenue);
-  border:1px solid var(--borde);border-radius:6px;padding:2px 7px;margin-left:10px;white-space:nowrap;font-family:ui-monospace,monospace}
-.sello.mal{color:#b00020;border-color:#b00020}
 @media (max-width:620px){.compartir{grid-template-columns:1fr}.compartir .qr{width:min(220px,100%)}}
 </style>
 </head>
@@ -250,6 +263,11 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
     <button data-p="docking">Docking</button>
     <button data-p="complejo">Complejo</button>
     <button data-p="campana">Campaña</button>
+    <button data-p="quimioteca">Quimioteca</button>
+    <button data-p="cajas">Cajas</button>
+    <button data-p="sitio">Sitio</button>
+    <button data-p="poses">Poses</button>
+    <button data-p="candidatos">Candidatos</button>
     <button data-p="ayuda">Ayuda</button>
   </nav>
 
@@ -266,16 +284,18 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
             <h3>Modelado molecular, entero en el navegador</h3>
             <p class="lead">ChEtool alfa reemplaza la cadena HyperChem + MGLTools de los trabajos prácticos de QSAR y
             docking: geometría, descriptores y docking de AutoDock Vina, todo en esta pestaña. No hay nada que
-            instalar, no hace falta licencia y lo que calculás no se sube a ningún lado. Pensada para completar el
-            TP de la serie NNRTI de punta a punta, y para retomarlo donde lo dejaste: cada etapa se descarga como
-            archivo y se vuelve a cargar.</p>
+            instalar, no hace falta licencia y lo que calculás no se sube a ningún lado. Pensada para llevar una campaña de
+            docking de punta a punta y para retomarla donde la dejaste: cada etapa se descarga como archivo y
+            se vuelve a cargar.</p>
             <ol class="pasos">
-              <li><b>Elegí la estructura</b> en <em>Estructura de la serie del TP</em> —los diez NNRTI, T50 de
-                  control y EFZ-Br de diseño— o dibujala / pegá un SMILES.</li>
+              <li><b>Elegí la estructura</b> en <em>Estructura de la quimioteca</em> —las cabezas de serie de
+                  las tres familias, los dos pasos de la ruta sintética y GRL-0617 como referencia— o dibujala
+                  / pegá un SMILES.</li>
               <li><b>Calculá</b> y salen la geometría 3D y nueve descriptores; cada cálculo se suma a la tabla
                   <em>Serie</em>, que se descarga como CSV y se recarga con <em>Cargar CSV</em>.</li>
-              <li><b>Dockeá</b> contra el receptor <em>2B6A</em>: la caja del TP queda cargada sola. Guardá el
-                  <em>PDBQT de poses</em> y la <em>salida completa</em> para el informe.</li>
+              <li><b>Dockeá</b> contra los dos blancos de la campaña, que vienen con su caja:
+                  <em>PL<sup>PRO</sup> 7LBR</em> (cubo de 28,5 Å sobre Tyr264) y <em>3CL<sup>PRO</sup> 6W63</em>
+                  (18 × 21 × 23,25 Å). Guardá el <em>PDBQT de poses</em> y la <em>salida completa</em>.</li>
               <li><b>Mirá el complejo</b>: la pose dentro de la proteína y sus interacciones, medidas y listadas,
                   con su CSV para la tabla de la Sección V.</li>
             </ol>
@@ -284,7 +304,7 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
               <button id="portadaEjemplo">Probar con un ejemplo</button>
               <button id="portadaAyuda">Cómo se usa</button>
             </div>
-            <p class="portada-pie">Versión en prueba. Si algo no anda o falta, contalo: de eso se trata un canal alfa.</p>
+            <p class="portada-pie">Versión en prueba. Si algo no anda o falta, contalo: de eso se trata el beta test.</p>
           </div>
         </div>
       </div>
@@ -351,8 +371,10 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
       <div class="tarjeta">
         <label>Receptor</label>
         <select id="receptor">
+          <option value="datos/PLpro_7LBR.pdbqt" selected>PLpro de SARS-CoV-2 (7LBR) — campaña</option>
+          <option value="datos/3CLpro_6W63.pdbqt">3CLpro de SARS-CoV-2 (6W63) — campaña</option>
           <option value="datos/receptor-proteasa-hiv-4LL3.pdbqt">Proteasa de HIV (4LL3) — ejemplo</option>
-          <option value="datos/2B6A_receptor.pdbqt">Transcriptasa reversa de HIV-1 (2B6A) — TP</option>
+          <option value="datos/2B6A_receptor.pdbqt">Transcriptasa reversa de HIV-1 (2B6A) — ejemplo</option>
           <option value="">Subir un .pdbqt propio…</option>
         </select>
         <input type="file" id="receptorArchivo" accept=".pdbqt" hidden>
@@ -446,7 +468,7 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
           <button id="mapaCluster" class="activa">Todo el cluster</button>
           <span class="pie3d" id="pieMapa"></span>
         </div>
-        <div id="mapaContactos" class="mapa"><p class="vacio">Cargá uno o más <code>.dlg</code> y el receptor, y apretá «Calcular el mapa».</p></div>
+        <div id="mapaContactos"><p class="vacio">Cargá uno o más <code>.dlg</code> y el receptor, y apretá «Calcular el mapa».</p></div>
         <div class="acciones" style="margin-top:12px">
           <button id="copiarMapa" disabled>Copiar como CSV</button>
           <button id="bajarMapa" disabled>Descargar CSV</button>
@@ -475,50 +497,72 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
     </div>
   </div>
 
-  <!-- ── Campaña: muchos ligandos, muchas cajas, muchos blancos ──
-       La pestaña Complejo mira archivos sueltos. Esta mira una campaña entera, exportada
-       antes a un JSON con c9-exportar-campana.mjs. Cada panel tiene que poder contestar
-       «¿contra qué se compara esto?» sin salir de la pantalla: por eso la población va
-       siempre pegada a la energía, el ranking no se dibuja sin su control declarado, y la
-       huella de contactos está arriba y no al final. -->
   <div id="panel-campana" hidden>
+    <p class="lead">Visor de campaña: muchos ligandos, muchas cajas, muchos blancos, una sola
+    vista. Cada panel dice contra qué se compara. Los números salen del JSON exportado
+    (resultado derivado de los <code>.dlg</code>); al pasar el mouse sobre un número se ve
+    su expresión y el archivo del que salió.</p>
+    <div class="estado" id="campEstado">Cargando campaña…</div>
+    <p class="mono" id="campHorizonte"></p>
+    <label style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Filtrar
+      <select id="campBlanco" style="min-width:150px"></select>
+      <select id="campCondicion" style="min-width:120px"></select>
+      <input id="campBuscar" placeholder="buscar ligando…" style="min-width:140px">
+      <select id="campLig" style="flex:1"></select>
+      <button id="campCSV">Bajar CSV</button>
+      <input type="file" id="campArchivo" accept=".json" style="display:none">
+      <button id="campCargarPropio">Cargar otro JSON</button>
+      <span class="pista" style="color:var(--tenue);font-size:.78rem">o arrastrá el archivo acá</span>
+    </label>
+    <div class="campGrid">
+      <section id="campElegida"><h4>Pose elegida (población ≥ umbral, menor ΔG)</h4><p class="vacio">—</p></section>
+      <section id="campControl"><h4>Control: caja nula / señuelo y redocking</h4><p class="vacio">—</p></section>
+      <section id="campClusters"><h4>Clusters de la corrida</h4><p class="vacio">—</p></section>
+      <section id="campTamano"><h4>¿Cuánto del orden es tamaño?</h4><p class="vacio">—</p></section>
+    </div>
+    <section style="margin-top:14px">
+      <h4>Huella de contactos (ligando × residuo, sobre la pose elegida)</h4>
+      <div id="campMapa"><p class="vacio">—</p></div>
+    </section>
+  </div>
+  <div id="panel-quimioteca" hidden>
     <div class="tarjeta">
-      <h2>La campaña</h2>
-      <label for="campanaArchivo">Archivo JSON de campaña</label>
-      <input type="file" id="campanaArchivo" accept=".json">
-      <div class="acciones" style="margin-top:8px">
-        <button id="campanaEjemplo">Cargar la campaña de ejemplo</button>
-      </div>
-      <p class="nota" style="margin:6px 0 0">La de ejemplo es la caja ciega de PL<sup>PRO</sup> (7LBR) de la quimioteca: 100 <code>.dlg</code> de AutoDock-GPU, 98 de 100 corridas y 2 de 1000. Lo genera <code>docs/validacion/arnes/c9-exportar-campana.mjs</code> a partir de los <code>.dlg</code>, una vez por campaña. El JSON <b>no trae coordenadas</b>: para ver una pose en 3D se abre su <code>.dlg</code> en la pestaña Complejo. Todo se lee en tu computadora.</p>
-      <div class="estado" id="campanaEstado"></div>
-      <div id="campanaProcedencia"></div>
+      <h2>Quimioteca</h2>
+      <p class="bajada">Los 78 compuestos con su nombre, su familia y su estructura. Es la vista que ordenó la nomenclatura cuando los códigos internos dejaron de alcanzar.</p>
     </div>
+    <div class="marco-vista" id="v-quimioteca" data-src="vistas/nombres.html"></div>
+  </div>
 
-    <div class="tarjeta" style="margin-top:14px">
-      <h2>Huella de contactos</h2>
-      <p class="nota" style="margin:0 0 10px">Ligando × residuo, de las poses del cluster elegido. Es el observable que <b>no sigue al tamaño de la molécula</b>: mide geometría, no score. Por eso está acá arriba y no al final. La intensidad es en qué fracción de las poses del cluster aparece el contacto.</p>
-      <div id="campanaMapa" class="mapa"><p class="vacio">Cargá un JSON de campaña.</p></div>
-      <div class="acciones" style="margin-top:10px">
-        <button id="campanaBajarMapa" disabled>Descargar CSV de la huella</button>
-      </div>
+  <div id="panel-cajas" hidden>
+    <div class="tarjeta">
+      <h2>Cajas de docking</h2>
+      <p class="bajada">Dónde cae cada caja sobre el receptor, y a qué distancia del sitio catalítico. Es la vista con la que se descartó 7QCH como receptor productivo.</p>
     </div>
+    <div class="marco-vista" id="v-cajas" data-src="vistas/cajas.html"></div>
+  </div>
 
-    <div class="tarjeta" style="margin-top:14px">
-      <h2>Ranking por ΔG</h2>
-      <p class="nota" style="margin:0 0 10px">El ΔG es el del <b>cluster elegido</b>: el de menor energía entre los que tienen al menos el 10 % de las corridas, no el mínimo a secas. La población va al lado, siempre. Un cluster por debajo del umbral se marca como tal, porque un ΔG bajo que apareció una vez no es un resultado.</p>
-      <div id="campanaRanking"><p class="vacio">Cargá un JSON de campaña.</p></div>
-      <div class="acciones" style="margin-top:10px">
-        <button id="campanaBajarRanking" disabled>Descargar CSV del ranking</button>
-      </div>
+  <div id="panel-sitio" hidden>
+    <div class="tarjeta">
+      <h2>Mapeo del sitio</h2>
+      <p class="bajada">El bolsillo residuo por residuo. Es la vista que mostró que el surco BL2 de 7QCH está cerrado respecto de 7LBR.</p>
     </div>
+    <div class="marco-vista" id="v-sitio" data-src="vistas/sitio.html"></div>
+  </div>
 
-    <div class="tarjeta" style="margin-top:14px">
-      <h2>Cajas y controles</h2>
-      <p class="nota" style="margin:0 0 10px">Cada caja con su centro y su tamaño, leídos del propio <code>.dlg</code>. Una caja rotulada «nula» que igual hace contactos con la proteína <b>es otro bolsillo</b>, no «ningún sitio»: acá se la nombra por lo que es.</p>
-      <div id="campanaCajas"><p class="vacio">Cargá un JSON de campaña.</p></div>
+  <div id="panel-poses" hidden>
+    <div class="tarjeta">
+      <h2>Poses y clusters</h2>
+      <p class="bajada">Las 50 corridas de cada ligando reagrupadas a 1,0 Å. Es la vista que hizo visible por qué el criterio de pose no puede ser el mínimo global suelto.</p>
     </div>
+    <div class="marco-vista" id="v-poses" data-src="vistas/poses.html"></div>
+  </div>
 
-    <p class="nota">Lo que esta pestaña muestra sale de un <b>resultado derivado</b> —el JSON—, no de los <code>.dlg</code> en vivo. Por eso cada fila trae el nombre del archivo del que salió y su SHA-256: cualquier número de esta pantalla se puede reabrir en la pestaña Complejo y recalcular ahí. Los criterios de aceptación están en <code>docs/validacion/09-visor-campana.md</code>.</p>
+  <div id="panel-candidatos" hidden>
+    <div class="tarjeta">
+      <h2>Candidatos</h2>
+      <p class="bajada">Los compuestos que pasaron cada filtro y el motivo de los que no. Es la vista del cierre de la campaña de MD.</p>
+    </div>
+    <div class="marco-vista" id="v-candidatos" data-src="vistas/candidatos.html"></div>
   </div>
 
   <div id="panel-ayuda" hidden>
@@ -563,8 +607,9 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
             <ol>
               <li>El ligando sale del SMILES de la primera pestaña: se le agregan hidrógenos a pH 7,4 y se
                   convierte a PDBQT con su árbol de torsiones.</li>
-              <li>Elegí el receptor (4LL3 de ejemplo, 2B6A del TP con su caja precargada) o subí un
-                  <code>.pdbqt</code> propio.</li>
+              <li>Elegí el receptor. <em>PL<sup>PRO</sup> 7LBR</em> y <em>3CL<sup>PRO</sup> 6W63</em> son los
+                  blancos de la campaña y traen la caja que se corrió; 4LL3 y 2B6A quedan como ejemplos.
+                  También podés subir un <code>.pdbqt</code> propio.</li>
               <li>La <em>caja</em> define dónde busca Vina: centro y tamaño en ångström. Si no sabés el centro,
                   usá el centroide del ligando cristalográfico.</li>
               <li><em>Exhaustiveness</em> es cuánto insiste la búsqueda: 8 es el valor por defecto de Vina,
@@ -578,28 +623,15 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
                   <em>Distancias</em> prende las etiquetas y <em>Encuadrar</em> vuelve a centrar en el ligando.</li>
               <li>La tabla de interacciones se baja como CSV.</li>
             </ol>
-            <h4>Campaña</h4>
+            <h4>Llevar una campaña sin instalar nada</h4>
             <ol>
-              <li>Mira una campaña entera —muchos ligandos, muchas cajas, muchos blancos— en vez de
-                  archivos sueltos. Se carga el JSON que exporta <code>c9-exportar-campana.mjs</code>,
-                  o se aprieta «Cargar la campaña de ejemplo».</li>
-              <li>El ΔG que se muestra es el del cluster que elige el criterio del proyecto, y
-                  <b>la población va siempre al lado</b>: en rojo cuando ningún cluster llega al 10 %
-                  de las corridas, porque entonces el mínimo de energía es una pose suelta.</li>
-              <li><b>El ranking no se dibuja si el conjunto no declara su control.</b> Al lado va la
-                  correlación entre ΔG y átomos pesados, para ver cuánto del orden es tamaño.</li>
-              <li>Cada fila dice de qué <code>.dlg</code> salió: ese archivo se abre en «Complejo» y
-                  los números se recalculan ahí.</li>
-            </ol>
-            <h4>Terminar el TP de forma remota</h4>
-            <ol>
-              <li>Elegí la estructura en <em>Estructura de la serie del TP</em> (los diez NNRTI, más T50 de
-                  control y EFZ-Br de diseño) y apretá <em>Calcular</em>. La tabla <em>Serie</em> se descarga
+              <li>Elegí la estructura en <em>Estructura de la quimioteca</em> (las tres familias, la ruta
+                  sintética y GRL-0617) y apretá <em>Calcular</em>. La tabla <em>Serie</em> se descarga
                   como CSV y se puede volver a <em>Cargar CSV</em> otro día: los archivos son el estado, nada
-                  se guarda en la nube.</li>
-              <li>En <em>Docking</em>, elegí el receptor <em>2B6A</em>: la caja del TP queda cargada sola.
-                  Al terminar, descargá el <em>PDBQT de poses</em> y la <em>salida completa</em> (parámetros y
-                  log de Vina) para el informe.</li>
+                  se guarda en la nube. Eso es lo que da continuidad entre la máquina de casa y neocortex.</li>
+              <li>En <em>Docking</em>, <em>PL<sup>PRO</sup> 7LBR</em> queda elegido con su caja. Al terminar,
+                  descargá el <em>PDBQT de poses</em> y la <em>salida completa</em> (parámetros y log de Vina):
+                  esos dos archivos son el insumo que después las compuertas verifican.</li>
               <li>En <em>Complejo</em>, cargá las poses descargadas (o usá las del último docking) y bajá el
                   <em>CSV de interacciones</em>. Para seguir en otra máquina alcanza con el CSV de descriptores
                   y los PDBQT de poses.</li>
@@ -705,18 +737,14 @@ const BASE_OCC = 'https://cdn.jsdelivr.net/npm/@peterspackman/occjs@0.9.7/dist/'
 const AU2D = 2.541746473, HA2EV = 27.211386;
 
 const EJEMPLOS = [
-  ['GFA (3DLE)',            'O=C(COc1ccc(Cl)cc1C(=O)c1ccccc1)Nc1ccccc1'],
-  ['EFZ — efavirenz',       'O=C1Nc2ccc(Cl)cc2[C@@](C#CC2CC2)(C(F)(F)F)O1'],
-  ['TBO — 8-Cl-TIBO',       'CC(C)=CCN1Cc2c(Cl)ccc3[nH]c(=S)n(c23)C[C@@H]1C'],
-  ['TNK — emivirina',       'CC(C)c1c(Cc2ccccc2)n(COCc2ccccc2)c(=O)[nH]c1=O'],
-  ['NVP — nevirapina',      'Cc1ccnc2c1NC(=O)c1cccnc1N2C1CC1'],
-  ['HBQ (2OPP)',            'CC[C@H]1C(=O)Nc2ccc(F)cc2N1C(=O)OC(C)C'],
-  ['QNO47b',                'COC(=O)N[C@@H]1C(=O)Nc2ccc(Cl)cc2[C@]1(C#CC1CC1)C(F)(F)F'],
-  ['U05 (1RTH)',            'CCN1c2cc([N+](=O)[O-])ccc2N(C)C(=O)c2cccnc21'],
-  ['ZZE — lersivirina',     'CCc1nn(CCO)c(CC)c1Oc1cc(C#N)cc(C#N)c1'],
-  ['QNO47c',                'CC(=O)N[C@@H]1C(=O)Nc2ccc(Cl)cc2[C@]1(C#CC1CC1)C(F)(F)F'],
-  ['T50 — control (cristal 2B6A)', 'Cc1cccc2c1nc(-c1c(F)cccc1F)n2Cc1c(F)cccc1F'],
-  ['EFZ-Br — compuesto de diseño', 'O=C1Nc2ccc(Br)cc2[C@@](C#CC2CC2)(C(F)(F)F)O1'],
+  ["GRL-0617 — referencia de PLpro", "Cc1ccc(N)cc1C(=O)N[C@H](C)c1cccc2ccccc12"],  // C20H20N2O
+  ["tdz01 — tiosemicarbazona de partida", "Clc1cccc(/C=N/NC(=S)N)c1"],  // C8H8ClN3S
+  ["tdz01 — tiadiazol aromatizado", "CC(=O)Nc1nnc(-c2cccc(Cl)c2)s1"],  // C10H8ClN3OS
+  ["andamiaje tiadiazolina (Aridoss 2008)", "COc1cccc(c1)C1SC(NC(C)=O)=NN1C(C)=O"],  // C13H15N3O3S
+  ["tdz03 — candidato de 7LBR", "Cc1ccccc1C(=O)Nc1nnc(-c2cccc(Cl)c2)s1"],  // C16H12ClN3OS
+  ["fenotiazina — cabeza de serie", "O=C(CCl)N1c2ccccc2Sc2ccc(Cl)cc21"],  // C14H9Cl2NOS
+  ["quinoxalinona — cabeza de serie", "O=C1Nc2ccccc2N(C(C)=O)C1"],  // C10H10N2O2
+  ["quinoxalina-tiona", "S=C1Nc2ccccc2NC1"],  // C8H8N2S
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -734,7 +762,7 @@ function leerError(e) {
 window.__geo = () => geo;   // para inspección y pruebas
 
 $('ejemplos').innerHTML =
-  '<label for="serieTP" style="font:700 .62rem var(--pix);text-transform:uppercase;color:var(--tenue)">Estructura de la serie del TP</label>' +
+  '<label for="serieTP" style="font:700 .62rem var(--pix);text-transform:uppercase;color:var(--tenue)">Estructura de la quimioteca</label>' +
   '<select id="serieTP"><option value="">— elegí una —</option>' +
   EJEMPLOS.map(([n], i) => `<option value="${i}">${n}</option>`).join('') +
   '</select>';
@@ -989,7 +1017,7 @@ $('serieArchivo').addEventListener('change', async (e) => {
     const esperadas = ['smiles', 'mw', 'clogP', 'mr', 'tpsa', 'asa', 'dipolo', 'homo', 'lumo', 'gap'];
     const cab = parsearCSVLinea(lineas[0]).map((s) => s.trim());
     const idx = esperadas.map((k) => cab.indexOf(k));
-    if (idx.some((i) => i < 0)) throw new Error('el encabezado no es el CSV de la Serie de ChEtool alfa');
+    if (idx.some((i) => i < 0)) throw new Error('el encabezado no es el CSV de la Serie de BetaTools');
     const filas = lineas.slice(1).map((l) => parsearCSVLinea(l));
     const nueva = filas.map((fs) => {
       const r = { smiles: fs[idx[0]].trim() };
@@ -1196,17 +1224,88 @@ $('alDibujo').addEventListener('click', () => {
   } catch (e) { estado('SMILES inválido: ' + e, true); }
 });
 
+// ─────────────────── vistas de la campaña (montaje perezoso) ───────────────────
+// Cada vista es una página entera de 0,2 a 0,6 MB. Se montan al tocar su pestaña
+// y no antes: montarlas todas al abrir costaria 1,6 MB que casi nadie mira.
+const vistasPuestas = new Set();
+function montarVista(p) {
+  const caja = $('v-' + p);
+  if (!caja || vistasPuestas.has(p)) return;
+  const src = caja.dataset.src;
+  if (!src) return;
+  vistasPuestas.add(p);
+  // Las vistas no viajan en este repositorio: son resultados de la campaña y
+  // viven en el Drive del proyecto. Acá va el código que las muestra. Si el
+  // archivo no está, se dice; no se deja un marco vacío.
+  fetch(src, { method: 'HEAD' })
+    .then((r) => { if (!r.ok) throw new Error(String(r.status)); poner(); })
+    .catch(() => faltaVista(caja, src, p));
+  function poner() {
+    const marco = document.createElement('iframe');
+    marco.src = src;
+    marco.loading = 'lazy';
+    marco.title = p;
+    caja.appendChild(marco);
+  }
+}
+
+// ── la vista que falta: qué archivo espera y un botón para cargarlo ──
+// Nada de marcos en blanco: el hueco se nombra y se ofrece la forma de llenarlo
+// con el archivo de quien lo tenga, sin que nada salga de la máquina.
+function faltaVista(caja, src, p) {
+  caja.innerHTML = '';
+  const aviso = document.createElement('p');
+  aviso.className = 'campAviso';
+  aviso.style.cssText = 'padding:24px 24px 0';
+  aviso.innerHTML = 'Esta vista no está en esta copia. Espera el archivo <code>' + src
+    + '</code> al lado de esta página. No viaja en el repositorio porque es un resultado '
+    + 'de la campaña sin publicar y el repositorio es público: vive en el Drive del '
+    + 'proyecto. Copialo ahí y aparece sola, o cargalo acá desde tu máquina.';
+  caja.appendChild(aviso);
+  const fila = document.createElement('p');
+  fila.style.cssText = 'padding:0 24px 24px';
+  const elegir = document.createElement('input');
+  elegir.type = 'file';
+  elegir.accept = '.html,.htm';
+  elegir.style.display = 'none';
+  const boton = document.createElement('button');
+  boton.textContent = 'Cargar ' + src.replace(/^vistas\//, '');
+  boton.addEventListener('click', () => elegir.click());
+  elegir.addEventListener('change', async () => {
+    const f = elegir.files[0];
+    if (!f) return;
+    if (!/\.html?$/i.test(f.name)) {
+      aviso.textContent = '«' + f.name + '» no es un .html: esta vista es una página entera.';
+      return;
+    }
+    const url = URL.createObjectURL(new Blob([await f.text()], { type: 'text/html' }));
+    caja.innerHTML = '';
+    const marco = document.createElement('iframe');
+    marco.src = url; marco.title = p + ' (cargada a mano: ' + f.name + ')';
+    caja.appendChild(marco);
+    const pie = document.createElement('p');
+    pie.className = 'campAviso';
+    pie.style.cssText = 'padding:8px 24px;margin:0';
+    pie.textContent = 'Vista cargada a mano desde «' + f.name + '». No es la del repositorio: '
+      + 'nadie verificó de qué corrida salió.';
+    caja.appendChild(pie);
+  });
+  fila.appendChild(boton); fila.appendChild(elegir);
+  caja.appendChild(fila);
+}
+
 // ───────────────────────────── pestañas ─────────────────────────────
 let dockingPreparado = false;
 $('pestanas').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   [...$('pestanas').children].forEach((x) => x.classList.toggle('activa', x === b));
-  $('panel-descriptores').hidden = b.dataset.p !== 'descriptores';
-  $('panel-docking').hidden = b.dataset.p !== 'docking';
-  $('panel-complejo').hidden = b.dataset.p !== 'complejo';
-  $('panel-campana').hidden = b.dataset.p !== 'campana';
-  $('panel-ayuda').hidden = b.dataset.p !== 'ayuda';
+  [...$('pestanas').children].forEach((x) => {
+    const panel = $('panel-' + x.dataset.p);
+    if (panel) panel.hidden = x !== b;
+  });
+  montarVista(b.dataset.p);
   if (b.dataset.p === 'complejo') mostrarComplejo();
+  if (b.dataset.p === 'campana') campAbrir();
   if (b.dataset.p === 'docking' && !dockingPreparado) {
     dockingPreparado = true;
     prepararDocking().catch((err) => dockEstado('No se pudo preparar el docking: ' + err, true));
@@ -1225,8 +1324,13 @@ function cargarScript(src) {
   });
 }
 
-// caja sugerida por receptor: al elegir 2B6A quedan los parámetros del TP
+// caja sugerida por receptor: los dos de ejemplo traen la suya; un receptor propio se configura a mano
 const CAJA_POR_RECEPTOR = {
+  // 7LBR: caja «cat» de la campaña, centrada sobre Tyr264, cubo de 28,5 A de lado.
+  // La otra caja del proyecto es BL2 (centroide de XT7): cx 1.873, cy 12.823, cz 35.790.
+  'datos/PLpro_7LBR.pdbqt': { cx: -3.437, cy: 11.612, cz: 33.014, sx: 28.5, sy: 28.5, sz: 28.5, ex: 8 },
+  // 6W63: del gridbox de la campana (npts 48x56x62, spacing 0.375 -> 18 x 21 x 23,25 A)
+  'datos/3CLpro_6W63.pdbqt': { cx: -19.343, cy: 18.299, cz: -27.242, sx: 18, sy: 21, sz: 23.25, ex: 8 },
   'datos/receptor-proteasa-hiv-4LL3.pdbqt': { cx: -9.815, cy: 15.200, cz: 26.964, sx: 20, sy: 20, sz: 20, ex: 8 },
   'datos/2B6A_receptor.pdbqt': { cx: 145.876, cy: -24.851, cz: 74.796, sx: 31, sy: 31, sz: 31, ex: 10 },
 };
@@ -1239,6 +1343,9 @@ function aplicarCaja(v) {
 }
 
 async function prepararDocking() {
+  // la caja va primero: aunque Vina no pueda arrancar, los campos tienen que
+  // mostrar la caja del receptor elegido y no la del anterior
+  aplicarCaja($('receptor').value);
   if (!self.crossOriginIsolated) {
     $('panel-docking').querySelector('.columnas').insertAdjacentHTML('beforebegin',
       '<div class="aviso">El docking necesita las cabeceras COOP y COEP, que habilitan <code>SharedArrayBuffer</code>. ' +
@@ -1258,7 +1365,6 @@ async function prepararDocking() {
   OB = mod;
   dockEstado('Cargando Vina…');
   WEBINA = (await import('./lib/Webina/vina.1.0.5.js')).default;
-  aplicarCaja($('receptor').value);
   receptorTxt = await (await fetch($('receptor').value)).text();
   $('receptorEstado').textContent = `Receptor cargado: ${receptorTxt.split('\n').length} líneas.`;
   $('dockear').disabled = false;
@@ -1372,7 +1478,7 @@ $('bajarSalida').addEventListener('click', () => {
     exhaustiveness: $('ex').value, energy_range: 3, cpu: $('cpu').value,
   };
   const txt = [
-    '# ChEtool alfa — corrida de docking',
+    '# BetaTools — corrida de docking',
     `# Receptor: ${$('receptor').value || 'subido'}`,
     `# Ligando (SMILES): ${$('smiles').value.trim() || '—'}`,
     '# Parámetros:',
@@ -2250,7 +2356,7 @@ async function mostrarComplejo() {
   if (!posesC.length && ultimaPose) cargarPoses(ultimaPose, 'del último docking');
   if (!posesC.length) { cEstado('Todavía no hay poses.'); return; }
   if (!receptorTxt) {
-    try { receptorTxt = await (await fetch($('receptor').value || 'datos/receptor-proteasa-hiv-4LL3.pdbqt')).text(); }
+    try { receptorTxt = await (await fetch($('receptor').value || 'datos/PLpro_7LBR.pdbqt')).text(); }
     catch { cEstado('No se pudo cargar el receptor.', true); return; }
   }
   if (claveRender !== `${conjActual}|${+$('poseSel').value}|${modoVista}`) repintar();
@@ -2382,398 +2488,6 @@ window.__complejo = () => ({   // para inspección y pruebas
 });
 
 
-// ───────────────────────────── campaña ─────────────────────────────
-// El visor de campaña lee el JSON que exporta c9-exportar-campana.mjs: muchos ligandos,
-// muchas cajas, muchos blancos, con sus clusters y su huella de contactos ya calculados.
-//
-// Reglas que gobiernan lo que se dibuja. Están acá, en el código, y no sólo en la
-// documentación, porque son lo que distingue un visor de campañas de un visor de archivos:
-//
-//   1. La población del cluster va SIEMPRE pegada al ΔG, y un cluster por debajo del
-//      umbral se marca como tal.
-//   2. El ranking NO se dibuja mientras el conjunto no declare su control: una caja nula,
-//      un señuelo, un redocking, o la declaración explícita de que no hay ninguno (y en
-//      ese caso el panel sale estampado «sin control»).
-//   3. Al lado del ranking va la correlación de Spearman entre ΔG y átomos pesados del
-//      mismo conjunto, para que se vea cuánto del orden es tamaño molecular.
-//   4. (punto 2 de la P.D. 2) Ningún número se dibuja suelto: todo valor que llega a la
-//      pantalla es {v, expr, de}, y si le falta la expresión o el origen el panel NO
-//      RENDERIZA y dice qué campo falta. Eso es lo que hace num().
-//   5. (punto 5) El horizonte —cuántos archivos se leyeron de cuántos— está siempre a la
-//      vista, no sólo cuando falla alguno.
-//   6. (punto 6) Un archivo que no se pudo leer aparece igual, marcado NO LEÍDO, y cuenta
-//      en el denominador. Nunca se saltea ni se rellena con cero.
-let campana = null;
-const PAPELES = { nula: 'caja nula', senuelo: 'señuelo', redocking: 'redocking contra el cristal' };
-const cmpEstado = (t, err) => { const e = $('campanaEstado'); e.textContent = t; e.classList.toggle('error', !!err); };
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-
-// (punto 2) La única forma de poner un número en la pantalla. Si el valor no trae su
-// expresión y su origen, tira: el panel que lo llamó no se dibuja.
-class ValorSinRespaldo extends Error {}
-function num(x, dec = 2, sufijo = '') {
-  if (x === null || x === undefined || typeof x !== 'object')
-    throw new ValorSinRespaldo(`se quiso dibujar un número suelto (${JSON.stringify(x)}): `
-      + 'todo valor tiene que ser {v, expr, de}');
-  if (x.v === undefined || x.v === null) throw new ValorSinRespaldo('un valor llegó sin v');
-  if (!x.expr) throw new ValorSinRespaldo(`el valor ${x.v} llegó sin expresión`);
-  if (!x.de) throw new ValorSinRespaldo(`el valor ${x.v} llegó sin origen`);
-  const txt = typeof x.v === 'number' ? x.v.toFixed(dec) : String(x.v);
-  return `<span class="valor" title="${esc(x.expr)}\n← ${esc(x.de)}">${txt}${sufijo}</span>`;
-}
-// Para los valores que el visor calcula él mismo: tiene que decir de dónde salen igual.
-const propio = (v, expr, de) => ({ v, expr, de });
-
-// Envuelve el dibujo de un panel: si adentro falta una expresión, el panel queda vacío y
-// con el motivo a la vista, en vez de mostrar un número sin respaldo.
-function panel(id, dibujar) {
-  try { $(id).innerHTML = dibujar(); return true; }
-  catch (e) {
-    if (!(e instanceof ValorSinRespaldo)) throw e;
-    $(id).innerHTML = `<div class="aviso-control"><b>Este panel no se dibuja.</b> ${esc(e.message)}. `
-      + 'Un número sin su expresión y su origen no se muestra: volvé a exportar la campaña con '
-      + '<code>c9-exportar-campana.mjs</code>.</div>';
-    return false;
-  }
-}
-
-async function usarCampana(d, de, t0) {
-  if (!d || !String(d.esquema || '').startsWith('chetool-campana/'))
-    throw new Error('no parece un JSON de campaña de ChEtool (falta el esquema "chetool-campana/…")');
-  if (d.esquema !== 'chetool-campana/2')
-    throw new Error(`esquema ${d.esquema}: este visor lee chetool-campana/2, donde cada número trae `
-      + 'su expresión y su origen. Reexportá la campaña.');
-  if (!Array.isArray(d.corridas) || !d.corridas.length) throw new Error('el JSON no trae corridas');
-  if (!d.horizonte) throw new Error('el JSON no declara su horizonte (cuántos archivos vio)');
-  if (t0 === undefined) t0 = performance.now();
-  campana = d;
-  pintarCampana();
-  const ms = Math.round(performance.now() - t0);
-  const mem = performance.memory ? ` · heap ${(performance.memory.usedJSHeapSize / 1e6).toFixed(0)} MB` : '';
-  const h = d.horizonte;
-  cmpEstado(`${h.archivos_leidos} de ${h.archivos_vistos} archivos leídos · ${de} · leído y dibujado en ${ms} ms${mem}`);
-}
-
-// El archivo de ejemplo NO viaja con este repositorio: son 100 corridas reales de la caja
-// ciega de PLᴾᴿᴼ 7LBR, resultados todavía sin publicar, y el repositorio es público
-// (issue #5, 2026-12-30). Quien tiene acceso lo pone al lado y el botón lo encuentra;
-// quien no, lee acá dónde vive y con qué sha256 verificarlo. Lo que no hace el botón es
-// fingir que el archivo no existe o que la pestaña está rota.
-const EJEMPLO = {
-  archivo: 'campana-ciega7lbr.json',
-  sha256: '25859e0aa1e70bf47a76c6a570b6af458296eaeab12b13021f1880afbc1f9541',
-  bytes: 4443808,
-  vive: 'el Drive del proyecto, en quimioteca/md_colab/',
-  que_es: '100 corridas de la caja ciega de PLᴾᴿᴼ 7LBR, exportadas de sus .dlg',
-};
-$('campanaEjemplo').addEventListener('click', async () => {
-  cmpEstado('buscando la campaña de ejemplo…');
-  const t0 = performance.now();            // se mide desde el clic: bajar, parsear y dibujar
-  let r = null;
-  try { r = await fetch('datos/' + EJEMPLO.archivo); } catch { r = null; }
-  if (!r || !r.ok) {
-    campana = null;
-    cmpEstado(`La campaña de ejemplo no está en este repositorio: ${EJEMPLO.que_es}, `
-      + `resultados sin publicar, y el repositorio es público. Vive en ${EJEMPLO.vive} `
-      + `(${EJEMPLO.archivo}, ${EJEMPLO.bytes.toLocaleString('es-AR')} bytes, sha256 `
-      + `${EJEMPLO.sha256.slice(0, 16)}…). Si lo tenés, cargalo con «Elegir archivo» acá al lado.`, true);
-    return;
-  }
-  try {
-    await usarCampana(await r.json(), EJEMPLO.archivo, t0);
-  } catch (err) { campana = null; cmpEstado('No se pudo leer la campaña de ejemplo: ' + err.message, true); }
-});
-
-$('campanaArchivo').addEventListener('change', async (e) => {
-  const f = e.target.files[0]; if (!f) return;
-  cmpEstado('leyendo ' + f.name + '…');
-  try {
-    const t0 = performance.now();
-    await usarCampana(JSON.parse(await f.text()), f.name, t0);
-  } catch (err) { campana = null; cmpEstado('No se pudo leer: ' + err.message, true); }
-});
-
-function pintarCampana() {
-  pintarProcedencia();
-  pintarMapaCampana();
-  pintarRankingCampana();
-  pintarCajasCampana();
-}
-
-// ── procedencia: de dónde salió cada número, y desde dónde mira este informe ──
-function pintarProcedencia() {
-  const d = campana, h = d.horizonte, p = d.parametros || {}, x = d.exportador || {};
-  const noLeidos = d.corridas.filter((c) => !c.leido);
-  const filas = [
-    ['esquema', esc(d.esquema)],
-    ['generado', esc(d.generado)],
-    ['commit del código que lo generó', x.commit
-      ? `<code>${esc(x.commit)}</code>${x.arbol_sucio ? ' <b class="mal">· con cambios sin commitear</b>' : ''}`
-      : '<b class="mal">no declarado</b>'],
-    ['exportador', esc(x.script || '—')],
-    ['lector (SHA-256)', x.lector ? `${esc(x.lector.archivo)} · <code>${esc(x.lector.sha256.slice(0, 12))}…</code>` : '—'],
-    ['carpeta de origen', esc(h.carpeta)],
-    ['horizonte', `<b>${h.archivos_leidos} de ${h.archivos_vistos} archivos leídos</b> · ${esc(h.alcance)}`],
-    ['receptor de los contactos', d.receptor ? `${esc(d.receptor.archivo)} · ${d.receptor.atomos} átomos` : 'ninguno: el JSON no trae huella de contactos'],
-    ['parámetros', `reagrupamiento ${p.rmstol} Å · umbral de población ${Math.round((p.frac_min || 0) * 100)} % · `
-      + `hasta ${p.tope_poses_contactos} poses por huella · pre-declarados en <code>${esc(p.umbrales_predeclarados || '—')}</code>`],
-    ['archivos no leídos', noLeidos.length ? `<b class="mal">${noLeidos.length}</b>` : '0'],
-  ];
-  let hh = '<div class="desborde" style="margin-top:12px"><table><tbody>'
-    + filas.map(([k, v]) => `<tr><th style="text-align:left">${esc(k)}</th><td style="text-align:left">${v}</td></tr>`).join('')
-    + '</tbody></table></div>';
-  // (punto 6) los huecos se nombran uno por uno, no se resumen en un número
-  if (noLeidos.length) hh += '<p class="nota" style="margin:8px 0 0"><b>No leídos:</b> '
-    + noLeidos.map((c) => `<code>${esc(c.archivo_corto || c.archivo)}</code> (${esc(c.motivo)})`).join(', ')
-    + '. Cuentan en el denominador de todo lo que sigue y no se rellenan con ningún valor.</p>';
-  $('campanaProcedencia').innerHTML = hh;
-}
-
-// ── el control del conjunto: sin esto el ranking no se dibuja (C9.4) ──
-function estadoControl(cs) {
-  const sinDeclarar = cs.filter((c) => c.control === undefined || c.control === null);
-  const reales = cs.filter((c) => Object.keys(PAPELES).includes(c.control));
-  const conCristal = cs.filter((c) => (c.clusters || []).some((x) => x.rmsd_cristal_mejor));
-  if (sinDeclarar.length) return { puede: false, sinDeclarar: sinDeclarar.length, conCristal: conCristal.length };
-  return { puede: true, estampa: !reales.length, reales, conCristal: conCristal.length };
-}
-
-// ── Spearman: cuánto del orden por ΔG es, en realidad, tamaño molecular ──
-function rangos(v) {
-  const orden = v.map((x, i) => [x, i]).sort((a, b) => a[0] - b[0]);
-  const r = new Array(v.length);
-  for (let i = 0; i < orden.length;) {
-    let j = i; while (j + 1 < orden.length && orden[j + 1][0] === orden[i][0]) j++;
-    const medio = (i + j) / 2 + 1;                 // rango promedio para los empates
-    for (let k = i; k <= j; k++) r[orden[k][1]] = medio;
-    i = j + 1;
-  }
-  return r;
-}
-function spearman(xs, ys) {
-  const n = xs.length; if (n < 3) return null;
-  const a = rangos(xs), b = rangos(ys);
-  const ma = (n + 1) / 2;
-  let sab = 0, sa = 0, sb = 0;
-  for (let i = 0; i < n; i++) { const u = a[i] - ma, v = b[i] - ma; sab += u * v; sa += u * u; sb += v * v; }
-  return (sa && sb) ? sab / Math.sqrt(sa * sb) : null;
-}
-
-// ── ranking por ΔG, con su control, su población y su correlación con el tamaño ──
-function filasRanking() {
-  return campana.corridas.filter((c) => c.leido && c.elegido)
-    .slice().sort((a, b) => a.elegido.dg.v - b.elegido.dg.v);
-}
-function pintarRankingCampana() {
-  const cs = filasRanking();
-  const noLeidos = campana.corridas.filter((c) => !c.leido);
-  const est = estadoControl(cs);
-  $('campanaBajarRanking').disabled = !est.puede;
-  if (!est.puede) {
-    $('campanaRanking').innerHTML = '<div class="aviso-control"><b>No se dibuja el ranking.</b> '
-      + `${est.sinDeclarar} de ${cs.length} corridas no declaran contra qué se comparan. `
-      + 'Un ranking de ΔG sin su control no se puede leer: la pregunta «¿este ΔG es mejor que qué?» '
-      + 'queda sin responder, y en esta campaña la caja rotulada «nula» resultó ser otro bolsillo.'
-      + '<br>Agregale al exportador un archivo <code>--etiquetas</code> que diga, por ligando, si es '
-      + '<code>nula</code>, <code>senuelo</code>, <code>redocking</code> o <code>ninguno</code>. '
-      + '<code>ninguno</code> es una declaración válida: el panel se dibuja estampado «sin control».</div>';
-    return;
-  }
-  panel('campanaRanking', () => {
-    const rho = spearman(cs.map((c) => c.elegido.dg.v), cs.map((c) => c.atomos_pesados.v));
-    const hayCristal = est.conCristal > 0;
-    const h = campana.horizonte;
-    let s = '';
-    if (est.estampa) s += '<div class="aviso-control"><b>SIN CONTROL.</b> Está declarado que este conjunto '
-      + 'no trae caja nula, ni señuelo, ni redocking. Los ΔG de abajo no se comparan contra nada.</div>';
-    // (punto 5 y 7) el alcance va pegado al número agregado, no en una nota aparte
-    s += `<p class="nota" style="margin:0 0 8px"><b>${cs.length} corridas rankeadas</b>, de `
-      + `${h.archivos_vistos} archivos vistos y ${h.archivos_leidos} leídos`
-      + (noLeidos.length ? ` · <b class="mal">${noLeidos.length} no leídos, abajo</b>` : '') + '. '
-      + (rho === null ? 'Menos de tres corridas: no se calcula la correlación con el tamaño.'
-        : `<b>ΔG × átomos pesados de este mismo conjunto: ρ de Spearman = `
-          + num(propio(rho, `ρ de Spearman entre el ΔG del cluster elegido y los átomos pesados, `
-            + `sobre las ${cs.length} corridas rankeadas de esta pantalla`,
-            'calculado en el visor con los valores de la tabla de abajo')) + `</b> (n = ${cs.length}). `
-          + (Math.abs(rho) >= 0.5 ? 'Buena parte de este orden es tamaño molecular, no afinidad.'
-            : 'El orden no se explica sobre todo por el tamaño.'))
-      + (hayCristal ? '' : ' · Ninguna corrida trae RMSD contra el cristal: <b>no hay control positivo de caja</b> en este conjunto.')
-      + '</p>';
-    s += '<div class="desborde"><table><thead><tr>'
-      + '<th style="text-align:left">ligando</th><th style="text-align:left">papel</th>'
-      + '<th>ΔG del cluster elegido</th><th>población</th><th>clusters</th>'
-      + (hayCristal ? '<th>RMSD al cristal</th>' : '') + '<th>átomos pesados</th>'
-      + '<th style="text-align:left">archivo</th></tr></thead><tbody>';
-    for (const c of cs) {
-      const e = c.elegido;
-      const flojo = e.sin_poblacion || !c.clusters.find((x) => x.rank === e.rank).pasa_umbral;
-      const cl = c.clusters.find((x) => x.rank === e.rank) || {};
-      const papel = Object.keys(PAPELES).includes(c.control) ? esc(PAPELES[c.control])
-        : (c.control === 'ninguno' ? '<span class="aclara">no es control</span>' : '—');
-      s += '<tr>'
-        + `<th style="text-align:left">${esc(c.ligando)}</th>`
-        + `<td style="text-align:left">${papel}</td>`
-        + `<td${flojo ? ' class="mal"' : ''}>${num(e.dg)}</td>`
-        + `<td${flojo ? ' class="mal"' : ''}>${num(e.poblacion, 0)} de ${num(c.n_poses, 0)} `
-        + `(${num({ ...e.frac, v: e.frac.v * 100 }, 0, ' %')})`
-        + (flojo ? ' · <b>no llega al umbral</b>' : '')
-        + (e.distinto_del_rank1 ? ' · el ranking de AutoDock habría elegido el cluster 1' : '') + '</td>'
-        + `<td>${c.clusters.length}</td>`
-        + (hayCristal ? `<td>${cl.rmsd_cristal_mejor ? num(cl.rmsd_cristal_mejor) : '<span class="aclara">no trae</span>'}</td>` : '')
-        + `<td>${num(c.atomos_pesados, 0)}</td>`
-        + `<td style="text-align:left"><code title="SHA-256 ${esc(c.sha256)}\n${esc((c.identidad && c.identidad.verificado || []).join('\n'))}">${esc(c.archivo_corto || c.archivo)}</code></td>`
-        + '</tr>';
-    }
-    // (punto 6) los no leídos van en la misma tabla, sin números, no desaparecen
-    for (const c of noLeidos) {
-      s += `<tr><th style="text-align:left">${esc(c.ligando)}</th>`
-        + '<td style="text-align:left" colspan="6"><b class="mal">NO LEÍDO</b> · ' + esc(c.motivo)
-        + ' · no se le asigna ningún valor</td>'
-        + `<td style="text-align:left"><code>${esc(c.archivo_corto || c.archivo)}</code></td></tr>`;
-    }
-    s += '</tbody></table></div>';
-    s += '<p class="nota" style="margin:10px 0 0">En rojo, las corridas donde ningún cluster llega al '
-      + Math.round((campana.parametros.frac_min || 0.1) * 100) + ' % de las corridas: su ΔG mínimo es una pose '
-      + 'que apareció suelta, no un resultado. Cada número de esta tabla trae, al pasarle el mouse, la '
-      + 'expresión que lo produjo y el archivo del que salió.</p>';
-    return s;
-  });
-}
-
-// ── la huella de contactos, de primera clase ──
-function pintarMapaCampana() {
-  const cs = campana.corridas.filter((c) => c.leido && c.contactos);
-  $('campanaBajarMapa').disabled = !cs.length;
-  if (!cs.length) {
-    $('campanaMapa').innerHTML = '<p class="vacio">El JSON no trae huella de contactos: se exportó sin receptor. '
-      + 'Volvé a correr el exportador con <code>--receptor</code>.</p>';
-    return;
-  }
-  panel('campanaMapa', () => {
-    const numRes2 = (et) => { const m = /(\d+)/.exec(et); return m ? +m[1] : 0; };
-    const cols = new Set();
-    for (const c of cs) c.contactos.residuos.forEach((r) => cols.add(r));
-    const columnas = [...cols].sort((a, b) => numRes2(a) - numRes2(b));
-    const tinta = '#1d5f80';
-    const comunes = new Set(columnas.filter((r) => cs.every((c) => c.contactos.residuos.includes(r))));
-    let h = '';
-    const distinto = cs.filter((c) => c.contactos.receptor_coincide === false);
-    if (distinto.length) h += '<div class="aviso-control"><b>El receptor no es el que declaran los archivos.</b> '
-      + `${distinto.length} de ${cs.length} corridas declaran <code>${esc(distinto[0].contactos.receptor_declarado)}</code> `
-      + `y la huella se midió contra <code>${esc(distinto[0].contactos.receptor_usado)}</code>. `
-      + `Motivo declarado al exportar: «${esc(distinto[0].contactos.receptor_distinto_motivo || 'ninguno')}»</div>`;
-    h += `<p class="nota" style="margin:0 0 8px">${cs.length} de ${campana.horizonte.archivos_vistos} archivos `
-      + 'con huella. La intensidad es en qué fracción de las poses del cluster elegido aparece el contacto; '
-      + 'cada celda dice, al pasarle el mouse, cuántas poses de cuántas y de qué archivo salió.</p>';
-    h += '<div class="desborde"><table><thead><tr><th></th>'
-      + columnas.map((r) => `<th class="${cs.length > 1 && comunes.has(r) ? 'cat' : ''}"><span>${esc(r)}</span></th>`).join('')
-      + '</tr></thead><tbody>';
-    for (const c of cs) {
-      const f = new Map(c.contactos.residuos.map((r, i) => [r, c.contactos.frac[i]]));
-      h += `<tr><th style="text-align:left">${esc(c.ligando)} <span class="n">· cl ${c.elegido ? c.elegido.rank : '—'} · ${c.contactos.n_poses} poses</span></th>`
-        + columnas.map((r) => {
-          const x = f.get(r);
-          if (x === undefined) return '<td></td>';
-          if (!x || !x.expr || !x.de) throw new ValorSinRespaldo(`el contacto ${c.ligando} × ${r} llegó sin expresión`);
-          const a = Math.pow(x.v, 0.7);
-          const tipos = Object.entries(c.contactos.tipos[c.contactos.residuos.indexOf(r)] || {})
-            .map(([tp, n]) => `${tp} (${n})`).join(', ');
-          const tit = `${x.expr}\n${tipos}\n← ${x.de}`;
-          return `<td class="c" style="background:color-mix(in oklab, ${tinta} ${Math.round(a * 100)}%, var(--lienzo))" title="${esc(tit)}"></td>`;
-        }).join('') + '</tr>';
-    }
-    h += '</tbody></table></div>';
-    h += '<div class="escala"><span>contacto en</span>'
-      + [0, .25, .5, .75, 1].map((v) => `<i style="background:color-mix(in oklab, ${tinta} ${Math.round(Math.pow(v, .7) * 100)}%, var(--lienzo))"></i>`).join('')
-      + '<span>0 → 100 % de las poses del cluster</span>'
-      + (cs.length > 1 && comunes.size ? `<span>· en rojo, los ${comunes.size} residuos que tocan todos los ligandos</span>` : '')
-      + '</div>';
-    return h;
-  });
-}
-
-// ── cajas y controles: una «nula» que hace contactos es otro bolsillo ──
-function pintarCajasCampana() {
-  const cs = campana.corridas.filter((c) => c.leido);
-  const clave = (c) => JSON.stringify([c.receptor_declarado, c.caja.centro, c.caja.tam, c.caja.espaciado]);
-  const grupos = new Map();
-  for (const c of cs) {
-    const k = clave(c);
-    if (!grupos.has(k)) grupos.set(k, { receptor: c.receptor_declarado, caja: c.caja, corridas: [], papeles: new Set() });
-    const g = grupos.get(k); g.corridas.push(c); g.papeles.add(c.control || 'sin declarar');
-  }
-  let h = '<div class="desborde"><table><thead><tr>'
-    + '<th style="text-align:left">receptor declarado adentro</th><th style="text-align:left">centro de la caja</th>'
-    + '<th style="text-align:left">tamaño</th><th>espaciado</th><th>corridas</th><th style="text-align:left">papel</th>'
-    + '</tr></thead><tbody>';
-  for (const g of grupos.values()) {
-    // Una caja rotulada «nula» en la que las poses igual tocan la proteína no es «ningún
-    // sitio»: es otro bolsillo. El veredicto sale del dato, no de la etiqueta. Se miran las
-    // corridas DE LA NULA, no las del grupo: en una caja compartida con corridas normales,
-    // los contactos de las otras no dicen nada sobre el control.
-    const nulas = g.corridas.filter((c) => c.control === 'nula');
-    const tocan = nulas.filter((c) => c.contactos && c.contactos.residuos.length);
-    const papel = [...g.papeles].map((p) => PAPELES[p] || p).join(', ')
-      + (nulas.length && tocan.length
-        ? ` → <b class="mal">otro bolsillo</b>: ${tocan.length} de ${nulas.length} corridas de la caja «nula» hacen contacto con la proteína`
-        : '')
-      + (nulas.length && !tocan.length && nulas.every((c) => c.contactos)
-        ? ' → ninguna de sus corridas hace contacto con la proteína'
-        : '');
-    h += '<tr>'
-      + `<th style="text-align:left">${esc(g.receptor || '—')}</th>`
-      + `<td style="text-align:left" title="${esc(g.caja.de || '')}">${g.caja.centro ? g.caja.centro.map((v) => v.toFixed(2)).join(', ') : '—'}</td>`
-      + `<td style="text-align:left">${g.caja.tam ? g.caja.tam.map((v) => v.toFixed(1)).join(' × ') + ' Å' : '—'}</td>`
-      + `<td>${g.caja.espaciado ?? '—'}</td><td>${g.corridas.length}</td>`
-      + `<td style="text-align:left">${papel}</td></tr>`;
-  }
-  h += '</tbody></table></div>';
-  h += '<p class="nota" style="margin:10px 0 0">El receptor y la caja salen de lo que cada <code>.dlg</code> '
-    + 'declara adentro —<code>Receptor name:</code>, <code>Grid center</code>, <code>Grid size</code>—, no del '
-    + 'nombre del archivo ni de la carpeta.</p>';
-  $('campanaCajas').innerHTML = h;
-}
-
-// ── los dos CSV: lo que la pantalla muestra, con su expresión y su archivo al lado ──
-function csvRankingCampana() {
-  const cs = filasRanking();
-  const hayCristal = cs.some((c) => c.clusters.some((x) => x.rmsd_cristal_mejor));
-  const cab = ['ligando', 'papel', 'dG_cluster_elegido', 'dG_expresion', 'cluster', 'poblacion', 'corridas',
-    'fraccion', 'pasa_umbral', 'n_clusters', ...(hayCristal ? ['rmsd_cristal'] : []),
-    'atomos_pesados', 'leido', 'archivo', 'sha256'];
-  const q = (s) => '"' + String(s).replace(/"/g, '""') + '"';
-  const filas = cs.map((c) => {
-    const e = c.elegido, cl = c.clusters.find((x) => x.rank === e.rank) || {};
-    return [c.ligando, c.control, e.dg.v.toFixed(2), q(e.dg.expr), e.rank, e.poblacion.v, c.n_poses.v,
-      e.frac.v.toFixed(3), cl.pasa_umbral ? 'si' : 'no', c.clusters.length,
-      ...(hayCristal ? [cl.rmsd_cristal_mejor ? cl.rmsd_cristal_mejor.v.toFixed(2) : ''] : []),
-      c.atomos_pesados.v, 'si', c.archivo, c.sha256].join(',');
-  });
-  // (punto 6) los no leídos también salen en el CSV, sin valores
-  const vacios = hayCristal ? 11 : 10;
-  const noLeidas = campana.corridas.filter((c) => !c.leido).map((c) =>
-    [c.ligando, '', ...Array(vacios - 2).fill(''), q('NO LEÍDO: ' + c.motivo), 'no', c.archivo, c.sha256 || ''].join(','));
-  return [cab.join(','), ...filas, ...noLeidas].join('\n');
-}
-function csvMapaCampana() {
-  const cs = campana.corridas.filter((c) => c.leido && c.contactos);
-  const numRes2 = (et) => { const m = /(\d+)/.exec(et); return m ? +m[1] : 0; };
-  const columnas = [...new Set(cs.flatMap((c) => c.contactos.residuos))].sort((a, b) => numRes2(a) - numRes2(b));
-  const cab = ['ligando', 'cluster', 'poses_usadas', 'archivo', ...columnas].join(',');
-  return [cab, ...cs.map((c) => {
-    const f = new Map(c.contactos.residuos.map((r, i) => [r, c.contactos.frac[i].v]));
-    return [c.ligando, c.elegido ? c.elegido.rank : '', c.contactos.n_poses, c.archivo,
-      ...columnas.map((r) => (f.get(r) ?? 0).toFixed(3))].join(',');
-  })].join('\n');
-}
-const bajar = (nombre, txt) => {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv' }));
-  a.download = nombre; a.click(); URL.revokeObjectURL(a.href);
-};
-$('campanaBajarRanking').addEventListener('click', () => bajar('ranking_campana.csv', csvRankingCampana()));
-$('campanaBajarMapa').addEventListener('click', () => bajar('huella_contactos_campana.csv', csvMapaCampana()));
-
 // ── (punto 3 de la P.D. 2) el commit del código que generó esta pantalla ──
 // No se escribe a mano en ningún lado: lo inyecta c9-sellar.mjs en alfa/version.json antes
 // de publicar, y c9-sello.mjs falla si lo sellado quedó viejo respecto de los archivos.
@@ -2834,6 +2548,376 @@ $('copiarEnlace').addEventListener('click', async (e) => {
     e.target.textContent = 'Copiado';
     setTimeout(() => { e.target.textContent = 'Copiar enlace'; }, 1800);
   } catch { e.target.textContent = 'Copialo a mano'; }
+});
+
+// ───────────────────── Campaña (C9): visor de campaña ─────────────────────
+// Consume el JSON exportado (arquitectura b de docs/validacion/09-visor-campana.md).
+// Reglas en pantalla: horizonte siempre visible (P.D. 5); ningún panel de energía sin
+// su control (C9.4); todo número con expresión y origen (P.D. 2, C9.3).
+const camp = { datos: null, receptores: {}, abierto: false, actual: -1 };
+window.camp = camp;           // para inspección y pruebas (C9.4 inverso)
+const campEstado = (t, err) => { const e = $('campEstado'); e.textContent = t; e.classList.toggle('error', !!err); };
+const campNum = (v) => {
+  if (v === null || v === undefined) return '<span class="campExpr">—</span>';
+  const tit = `${v.nombre} = ${v.expresion} · ${v.origen.archivo}` +
+    (v.origen.corrida ? ` (corrida ${v.origen.corrida})` : '') +
+    (v.origen.cluster ? ` (cluster ${v.origen.cluster})` : '');
+  return `<span class="campNum" title="${tit.replace(/"/g, '&quot;')}">${(+v.numero).toFixed(2)}</span>` +
+         `<span class="campExpr">${v.expresion}</span>`;
+};
+const campValor = (lig, nombre) => (lig.valores || []).find((v) => v.nombre === nombre) || null;
+const campNulo = (lig) => {
+  const mismo = (camp.datos.ligandos || []).filter((x) => x.nombre === lig.nombre && x.condicion !== lig.condicion);
+  return mismo.find((x) => String(x.condicion).toLowerCase().includes('nul'))
+      || mismo.find((x) => String(x.condicion).toLowerCase().includes('senu'))
+      || mismo[0] || null;
+};
+const campRho = () => {
+  const pares = (camp.datos.ligandos || []).map((l) => {
+    const v = campValor(l, 'dg_elegido');
+    return (v && l.n_pesados) ? [v.numero, l.n_pesados, l.nombre] : null;
+  }).filter(Boolean);
+  if (pares.length < 2) return null;
+  const n = pares.length, mx = pares.reduce((s, p) => s + p[0], 0) / n, my = pares.reduce((s, p) => s + p[1], 0) / n;
+  let num = 0, dx = 0, dy = 0;
+  for (const [x, y] of pares) { num += (x - mx) * (y - my); dx += (x - mx) ** 2; dy += (y - my) ** 2; }
+  if (dx === 0 || dy === 0) return { rho: null, n, pares, degenerado: true };
+  return { rho: num / Math.sqrt(dx * dy), n, pares, degenerado: false };
+};
+async function campReceptor(nombre) {
+  const clave = (nombre || '').replace(/^.*[\\/]/, '').replace(/\.(pdbqt|pdb)$/i, '').toLowerCase();
+  const archivo = (camp.datos.meta.receptores || {})[clave];
+  if (!archivo) return null;
+  if (camp.receptores[archivo]) return camp.receptores[archivo];
+  const r = await fetch('datos-campana/' + archivo);
+  if (!r.ok) return null;
+  camp.receptores[archivo] = await r.text();
+  return camp.receptores[archivo];
+}
+function campPintarCrudo() {
+  const lig = (camp.datos.ligandos || [])[camp.actual];
+  if (!lig) {
+    $('campElegida').innerHTML = '<h4>Pose elegida</h4><p class="vacio">Nada que mostrar con este filtro.</p>';
+    $('campControl').innerHTML = '<h4>Control</h4><p class="vacio">—</p>';
+    $('campClusters').innerHTML = '<h4>Clusters</h4><p class="vacio">—</p>';
+    $('campTamano').innerHTML = '<h4>¿Cuánto del orden es tamaño?</h4><p class="vacio">—</p>';
+    $('campMapa').innerHTML = '<p class="vacio">—</p>';
+    return;
+  }
+  const umbral = camp.datos.meta.umbrales.poblacion_min;
+  const nulo = campNulo(lig);
+  const elegido = lig.elegido;
+  let html = '';
+  if (elegido && elegido.rank) {
+    const dg = campValor(lig, 'dg_elegido'), pob = campValor(lig, 'poblacion_elegido');
+    html = `<p>Cluster <b>${elegido.rank}</b> · ${elegido.n} de ${lig.n_poses} corridas
+      (${(100 * elegido.n / lig.n_poses).toFixed(0)} %${elegido.sin_poblacion ? ' <b>— bajo el umbral del ' + Math.round(100 * umbral) + ' %</b>' : ''})
+      ${elegido.distinto_del_rank1 ? ' · <b>no es el cluster 1 del ranking de AutoDock</b>' : ''}</p>
+      <p>ΔG elegido: ${campNum(dg)}</p>
+      <p>Población: ${campNum(pob)}</p>
+      <p class="campExpr">origen: ${lig.archivo}</p>`;
+  } else html = '<p class="campAviso">Sin cluster elegible (ninguna corrida leída o sin poses).</p>';
+  $('campElegida').innerHTML = '<h4>Pose elegida (población ≥ umbral, menor ΔG)</h4>' + html;
+  html = '';
+  if (nulo) {
+    const dgNulo = campValor(nulo, 'dg_elegido');
+    const dgReal = campValor(lig, 'dg_elegido');
+    const margen = (dgReal && dgNulo) ? {
+      nombre: 'margen_real_nulo', numero: dgReal.numero - dgNulo.numero,
+      expresion: `ΔG(real) − ΔG(nulo) = ${dgReal.expresion} − ${dgNulo.expresion}`,
+      origen: dgReal.origen } : null;
+    html = `<p>Condición actual: <b>${lig.condicion || '—'}</b> · control: <b>${nulo.condicion}</b> (${nulo.archivo})</p>
+      <p>ΔG control (nulo/señuelo): ${campNum(dgNulo)}</p>
+      <p>Margen real − nulo: ${campNum(margen)}</p>`;
+  } else {
+    html = '<p class="campAviso">Sin control nulo/señuelo para este ligando en el JSON: '
+         + 'el panel de energía no se muestra (C9.4).</p>';
+    $('campElegida').innerHTML = '<h4>Pose elegida</h4><p class="campAviso">Sin control de caja: '
+      + 'este ΔG no se muestra solo (C9.4).</p>';
+  }
+  if (lig.rmsd_elegida != null) {
+    const v = { nombre: 'rmsd_redocking', numero: lig.rmsd_elegida,
+      expresion: 'columna Reference RMSD de la RMSD TABLE del .dlg, sin recalcular',
+      origen: { archivo: lig.archivo, corrida: null, cluster: lig.elegido ? lig.elegido.rank : null } };
+    html += `<p>Redocking (control positivo de la caja): ${campNum(v)}</p>`;
+  } else html += '<p class="campExpr">Sin RMSD de redocking en esta corrida.</p>';
+  $('campControl').innerHTML = '<h4>Control: caja nula / señuelo y redocking</h4>' + html;
+  const total = lig.n_poses;
+  html = '<table class="campTabla"><tr><th class="l">cluster</th><th>corridas</th><th>%</th>'
+       + '<th>ΔG mejor</th><th>ΔG medio</th></tr>';
+  for (const c of lig.clusters) {
+    const pct = 100 * c.n / total, bajo = pct < 100 * umbral;
+    const esElegido = elegido && c.rank === elegido.rank;
+    // sin lista de corridas no se rellena con una vacia: se dice que no esta
+    const corridas = Array.isArray(c.runs) ? c.runs.join(',') : 'no están en este archivo';
+    const tit = `cluster ${c.rank} · corridas ${corridas} · ${lig.archivo}`;
+    html += `<tr class="${esElegido ? 'elegida' : ''}" title="${tit}">
+      <td class="l">${c.rank}${bajo ? ' <span title="bajo el umbral de población">⚠</span>' : ''}${esElegido ? ' ✓' : ''}</td>
+      <td>${c.n}</td><td>${pct.toFixed(0)}</td><td>${c.mejor_dg.toFixed(2)}</td><td>${c.media_dg.toFixed(2)}</td></tr>`;
+  }
+  html += '</table><p class="campExpr">reagrupado a ' + camp.datos.meta.umbrales.cluster_rmsd
+        + ' Å; umbral de población ' + Math.round(100 * umbral) + ' % (pre-declarado, ver umbrales-c9.json).</p>';
+  $('campClusters').innerHTML = '<h4>Clusters de la corrida</h4>' + html;
+  const rho = campRho();
+  html = rho
+    ? (rho.degenerado
+        ? '<p class="campAviso">Sin varianza de tamaño en este conjunto: la correlación no existe con todos los ligandos del mismo tamaño.</p>'
+        : `<p class="campNum">ρ(ΔG elegido, átomos pesados) = ${rho.rho.toFixed(3)}</p>
+       <p class="campExpr">Pearson sobre los ${rho.n} ligandos con pose elegida de este JSON; negativo = el score premia a los grandes.</p>`)
+      + `<table class="campTabla"><tr><th class="l">ligando</th><th>ΔG</th><th>pesados</th></tr>`
+      + rho.pares.map((p) => `<tr><td class="l">${p[2]}</td><td>${p[0].toFixed(2)}</td><td>${p[1]}</td></tr>`).join('')
+      + '</table>'
+    : '<p class="campExpr">Hacen falta al menos dos ligandos con pose elegida.</p>';
+  $('campTamano').innerHTML = '<h4>¿Cuánto del orden es tamaño?</h4>' + html;
+  campPintarMapa(lig);
+}
+async function campPintarMapa(lig) {
+  const mapa = $('campMapa');
+  if (!lig.pose_elegida) { mapa.innerHTML = '<p class="campAviso">Sin pose elegida: no hay mapa de contactos.</p>'; return; }
+  const recTxt = await campReceptor(lig.receptor);
+  if (!recTxt) { mapa.innerHTML = '<p class="campAviso">Receptor no disponible en el JSON: mapa no respaldado.</p>'; return; }
+  const inter = analizar(leerPDBQT(recTxt), leerPDBQT(lig.pose_elegida));
+  const cuenta = new Map();
+  for (const i of inter) {
+    const k = i.residuo;
+    if (!cuenta.has(k)) cuenta.set(k, { n: 0, tipos: {} });
+    const e = cuenta.get(k); e.n += 1; e.tipos[i.tipo] = (e.tipos[i.tipo] || 0) + 1;
+  }
+  const orden = [...cuenta.keys()].sort((a, b) => cuenta.get(b).n - cuenta.get(a).n);
+  if (!orden.length) { mapa.innerHTML = '<p class="campExpr">La pose elegida no toca ningún residuo del receptor (puede ser la caja nula: es el punto del control).</p>'; return; }
+  let html = '<table><tr><th class="l">residuo</th><th>contactos</th><th>tipos</th></tr>';
+  for (const r of orden) {
+    const e = cuenta.get(r);
+    html += `<tr><td class="l">${r}</td><td>${e.n}</td><td class="l">${Object.entries(e.tipos)
+      .map(([t, n]) => `${t} ×${n}`).join(', ')}</td></tr>`;
+  }
+  html += '</table><p class="campExpr">Contactos medidos con el motor de C8 (mismos criterios geométricos) sobre la pose elegida.</p>';
+  mapa.innerHTML = html;
+}
+// Un JSON al que le falta un campo no tiene que tirar abajo la vista entera: eso deja
+// la pantalla a medio pintar y el error arriba, lejos del panel que fallo. Aca cada
+// panel que no se pudo pintar dice que le falto, y los demas se pintan igual.
+const CAMP_PANELES = ['campElegida', 'campControl', 'campClusters', 'campTamano', 'campMapa'];
+function campPintar() {
+  const antes = {};
+  CAMP_PANELES.forEach((id) => { const e = $(id); antes[id] = e ? e.innerHTML : null; });
+  try {
+    campPintarCrudo();
+  } catch (e) {
+    const leido = (String(e.message || e).match(/reading '([^']+)'/) || [])[1];
+    // 'toFixed' y amigos son metodos, no campos: lo que falta es el dato de abajo
+    const METODOS = ['toFixed', 'join', 'map', 'length', 'filter', 'forEach', 'slice'];
+    const motivo = !leido ? String(e.message || e)
+      : METODOS.includes(leido)
+        ? 'este archivo no trae un dato que ese panel necesita (falló al usarlo con «'
+          + leido + '»)'
+        : 'a este archivo le falta «' + leido + '»';
+    CAMP_PANELES.forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      // solo los que quedaron sin pintar o a medio pintar
+      if (el.innerHTML === antes[id] || !el.innerHTML.trim()) {
+        const t = el.querySelector('h4');
+        el.innerHTML = (t ? t.outerHTML : '') +
+          '<p class="campAviso">No se pudo mostrar: ' + motivo + '.</p>';
+      }
+    });
+    campEstado('Falta un dato en el archivo: ' + motivo +
+               '. Lo que sí está se muestra igual.', true);
+  }
+}
+
+function campLlenarSelector() {
+  const sel = $('campLig');
+  const datos = camp.datos.ligandos || [];
+  const blancos = [...new Set(datos.map((l) => l.receptor))];
+  const condiciones = [...new Set(datos.map((l) => l.condicion))].filter(Boolean);
+  const bsel = $('campBlanco'), csel = $('campCondicion');
+  bsel.innerHTML = '<option value="">todos los blancos</option>' +
+    blancos.map((b) => `<option>${b}</option>`).join('');
+  csel.innerHTML = '<option value="">todas las cajas</option>' +
+    condiciones.map((c) => `<option>${c}</option>`).join('');
+  const pintar = () => {
+    const q = ($('campBuscar').value || '').toLowerCase();
+    const b = bsel.value, c = csel.value;
+    const idx = datos.map((l, i) => [l, i]).filter(([l]) =>
+      (!b || l.receptor === b) && (!c || l.condicion === c) &&
+      (!q || l.nombre.toLowerCase().includes(q)));
+    sel.innerHTML = '';
+    idx.forEach(([l, i]) => {
+      const o = document.createElement('option');
+      o.value = i;
+      o.textContent = `${l.receptor} · ${l.condicion || '—'} · ${l.nombre} (${l.archivo})`;
+      sel.appendChild(o);
+    });
+    camp.actual = idx.length ? idx[0][1] : -1;
+    campPintar();
+  };
+  bsel.onchange = pintar; csel.onchange = pintar; $('campBuscar').oninput = pintar;
+  sel.onchange = () => { camp.actual = +sel.value; campPintar(); };
+  pintar();
+}
+function campPintarHorizonte() {
+  const m = camp.datos.meta;
+  $('campHorizonte').textContent =
+    `${m.n_leidos} de ${m.m_esperados} ${m.fuente_declarada || 'archivos leídos'}`
+    + ` · exportado ${m.fecha}` + ` · exportador ${m.commit_exportador || 'sin sellar'}`
+    + ` · visor ${m.visor_commit || 'sin sellar'}`;
+  // un JSON derivado de una tabla no se puede regenerar desde el insumo: que se lea
+  // en pantalla, al lado de los números, y no sólo adentro del archivo
+  const avisoViejo = $('campDerivado');
+  if (avisoViejo) avisoViejo.remove();
+  if (m.ADVERTENCIA) {
+    const d = document.createElement('div');
+    d.id = 'campDerivado'; d.className = 'aviso';
+    d.textContent = m.ADVERTENCIA;
+    $('campHorizonte').insertAdjacentElement('afterend', d);
+  }
+}
+async function campCargarJSON(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('no está ' + url);
+  camp.datos = await r.json();
+  if (!camp.datos.meta || !Array.isArray(camp.datos.ligandos)) throw new Error('JSON sin la estructura de campaña');
+  campPintarHorizonte();
+  campLlenarSelector();
+  campEstado('Campaña cargada.');
+}
+async function campAbrir() {
+  if (camp.abierto) return;
+  camp.abierto = true;
+  try { await campCargarJSON('datos-campana/campana.json'); }
+  catch (e) {
+    // si los ligandos ya estan, el JSON se leyo bien y lo que fallo es el pintado:
+    // decir eso, y no "no hay campaña", que manda a buscar un archivo que si esta
+    if (camp.datos && Array.isArray(camp.datos.ligandos) && camp.datos.ligandos.length) {
+      campEstado('La campaña se leyó (' + camp.datos.ligandos.length +
+                 ' corridas) pero falló al mostrarla: ' + e, true);
+      return;
+    }
+    // NO se cae al fixture de desarrollo por su cuenta. El fixture tiene números
+    // inventados y, cargado sin que nadie lo pida, la pantalla mostraría números de
+    // fixture donde el visitante espera la campaña: eso es rellenar un hueco, que es
+    // justo lo que la compuerta 6 prohíbe. Se carga sólo si alguien lo pide, y
+    // cuando se carga lo dice en rojo arriba de todo.
+    campVacio();
+  }
+}
+
+// ── el hueco informado: qué archivo falta, de dónde sale y cómo se carga ──
+// (compuerta 6: un hueco informado vale, un hueco rellenado invalida la corrida)
+function campVacio() {
+  const e = $('campEstado');
+  e.classList.add('error');
+  e.innerHTML =
+    '<p style="margin:0 0 8px"><b>Esta copia no trae la campaña.</b> Esta pestaña espera un '
+    + '<code>campana.json</code> —el JSON que el exportador saca de los <code>.dlg</code>— '
+    + 'en <code>datos-campana/campana.json</code>, al lado de esta página.</p>'
+    + '<p style="margin:0 0 8px">No viaja en el repositorio y no es un olvido: son '
+    + 'resultados de la campaña sin publicar, y el repositorio es público. Viven en el '
+    + 'Drive del proyecto. Quien los tiene, los carga acá desde su máquina; de esta página '
+    + 'no sale nada hacia ningún servidor.</p>'
+    + '<p style="margin:0" id="campVacioBotones"></p>';
+  const p = $('campVacioBotones');
+  const bPropio = document.createElement('button');
+  bPropio.textContent = 'Cargar mi campana.json';
+  bPropio.addEventListener('click', () => $('campArchivo').click());
+  p.appendChild(bPropio);
+  const bFix = document.createElement('button');
+  bFix.style.marginLeft = '8px';
+  bFix.textContent = 'Ver la pestaña con el fixture de desarrollo';
+  bFix.title = 'Números inventados, no son resultados: sirve para ver que la pestaña anda.';
+  bFix.addEventListener('click', async () => {
+    try {
+      await campCargarJSON('datos-campana/campana-dev.json');
+      campAvisoFixture();
+    } catch (err) {
+      campEstado('Tampoco está el fixture (datos-campana/campana-dev.json): ' + err, true);
+    }
+  });
+  p.appendChild(bFix);
+  const nota = document.createElement('span');
+  nota.className = 'pista';
+  nota.style.cssText = 'color:var(--tenue);font-size:.78rem;margin-left:8px';
+  nota.textContent = 'o arrastrá el archivo sobre este panel';
+  p.appendChild(nota);
+}
+
+// El fixture cargado no se disfraza de campaña: el aviso queda arriba, en rojo, y
+// no se va hasta que se cargue un archivo de verdad.
+function campAvisoFixture() {
+  campEstado('FIXTURE DE DESARROLLO: estos números son inventados (4 corridas sintéticas, '
+    + 'ver alfa/datos-campana/LEEME.md). NO son resultados de la campaña y no se pueden '
+    + 'citar como tales. Sirven para ver que la pestaña dibuja.', true);
+}
+$('campCSV').addEventListener('click', () => {
+  const lig = (camp.datos && camp.datos.ligandos) ? camp.datos.ligandos[camp.actual] : null;
+  if (!lig) return;
+  const filas = [['archivo', lig.archivo], ['receptor', lig.receptor], ['condicion', lig.condicion || ''],
+    ['n_corridas', lig.n_poses], ['cluster_elegido', lig.elegido ? lig.elegido.rank : ''],
+    ['poblacion_elegido', lig.elegido ? lig.elegido.n : ''],
+    ['dg_elegido', lig.elegido ? lig.elegido.mejor_dg : ''],
+    ['rmsd_referencia', lig.rmsd_elegida ?? ''], ['n_pesados', lig.n_pesados ?? '']];
+  const dgNulo = campNulo(lig);
+  if (dgNulo) filas.push(['control_' + dgNulo.condicion, (campValor(dgNulo, 'dg_elegido') || {}).numero ?? '']);
+  for (const c of lig.clusters) filas.push(['cluster_' + c.rank, `${c.n} corridas; dG ${c.mejor_dg.toFixed(2)}; media ${c.media_dg.toFixed(2)}`]);
+  const csv = filas.map((f) => f.map((x) => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = (lig.nombre + '_' + (lig.condicion || '') + '.csv').replace(/[^\w.-]+/g, '_');
+  a.click(); URL.revokeObjectURL(a.href);
+});
+$('campCargarPropio').addEventListener('click', () => $('campArchivo').click());
+$('campArchivo').addEventListener('change', (e) => campTomarArchivo(e.target.files[0]));
+
+// un solo camino para el archivo, venga del selector o de arrastrarlo
+async function campTomarArchivo(f) {
+  if (!f) return;
+  if (/\.dlg$/i.test(f.name)) {
+    // un .dlg no es la campaña: decirlo, en vez de fallar con "JSON invalido"
+    campEstado('«' + f.name + '» es un .dlg, no un campana.json. El .dlg es el insumo: ' +
+               'hay que pasarlo por el exportador, que es el que calcula los clusters y ' +
+               'deja cada numero con su expresion.', true);
+    return;
+  }
+  try {
+    const d = JSON.parse(await f.text());
+    if (!d || !Array.isArray(d.ligandos)) {
+      campEstado('«' + f.name + '» es JSON valido pero no tiene la lista «ligandos»: ' +
+                 'no parece una campaña exportada.', true);
+      return;
+    }
+    camp.datos = d;
+    campPintarHorizonte(); campLlenarSelector();
+    campEstado('JSON cargado: ' + f.name);
+  } catch (err) { campEstado('JSON inválido: ' + err, true); }
+}
+
+// arrastrar el archivo sobre el panel
+(function () {
+  const zona = $('panel-campana');
+  if (!zona) return;
+  const frenar = (e) => { e.preventDefault(); e.stopPropagation(); };
+  ['dragenter', 'dragover'].forEach((ev) => zona.addEventListener(ev, (e) => {
+    frenar(e); zona.classList.add('soltaAca');
+  }));
+  ['dragleave', 'drop'].forEach((ev) => zona.addEventListener(ev, (e) => {
+    frenar(e); if (ev === 'dragleave' && zona.contains(e.relatedTarget)) return;
+    zona.classList.remove('soltaAca');
+  }));
+  zona.addEventListener('drop', (e) => {
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    campTomarArchivo(f);
+  });
+})();
+window.__campana = () => ({   // para inspección y pruebas (como window.__complejo)
+  horizonte: $('campHorizonte').textContent,
+  nLigandos: (camp.datos && camp.datos.ligandos) ? camp.datos.ligandos.length : 0,
+  actual: camp.actual,
+  energiaVisible: $('campElegida').textContent.includes('ΔG elegido'),
+  controlVisible: $('campControl').textContent.includes('control:'),
+  sinControlAviso: $('campControl').textContent.includes('C9.4'),
+  mapa: $('campMapa').innerText.slice(0, 200),
 });
 
 pintarSerie();
