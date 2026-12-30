@@ -48,7 +48,9 @@ Las dos salen del mismo repositorio y se publican en el mismo sitio, en carpetas
 el landing de la raíz lleva a cualquiera de las dos. Una funcionalidad nueva se escribe en
 `beta/`, se usa, y recién después se copia a `app/`.
 
-**Lo que hoy tiene ChEtool beta y ChEtool no:** la pestaña Complejo lee los `.dlg` de AutoDock 4 /
+**Lo que hoy tiene ChEtool beta y ChEtool no:** una pestaña **Campaña**, que mira una campaña
+entera de docking —muchos ligandos, muchas cajas, muchos blancos— en vez de archivos sueltos; y la
+pestaña Complejo, que lee los `.dlg` de AutoDock 4 /
 AutoDock-GPU **con sus clusters** —reagrupados a 1,0 Å, no con los 2,0 Å por omisión que trae el archivo—
 (tabla de población, cluster superpuesto, representantes de cada cluster), dibuja la caja de
 docking leída del propio `.dlg`, muestra el **RMSD contra el
@@ -80,6 +82,7 @@ datos crudos y su código en `docs/validacion/datos/` y `docs/validacion/arnes/`
 | C6 | pIC50 = f(ΔGdock) | sin criterio de aprobación (el TP pregunta *si* la relación es significativa) | no robusta entre corridas (R² de 0,02 a 0,44) → **reportado** | `06-regresion-dG.md` |
 | C7 | Lectura de `.dlg` de AutoDock y sus clusters en la pestaña Complejo (ChEtool beta) | leer una campaña entera sin fallas, agrupar igual que el pipeline de docking, no alterar el mapa de interacciones de C5, y andar en un navegador real | 1553/1553 `.dlg`; 1550/1550 iguales al ranking; 12/12 CSV idénticos; 32/32 en Firefox → **ACEPTA** | `07-dlg-clusters.md` |
 | C8 | Mapa de contactos ligando × residuo (ChEtool beta) | que los residuos que salen sean los del sitio donde el proyecto de docking ya ubicó esas poses, y que coincida con un cálculo de distancias independiente | 8/11 residuos en el surco BL2; coincide con el cálculo aparte → **ACEPTA** | `08-mapa-contactos.md` |
+| C9 | Visor de campaña: muchos ligandos, muchas cajas, muchos blancos (ChEtool beta) | leer la campaña sin fallas con poses = corridas declaradas, dar lo mismo que la pestaña Complejo, rastrear cada número hasta su `.dlg`, y no mostrar ningún ranking sin su control | 195/195 archivos y 106 800 poses, 0 fallas; 100/100 sin una diferencia; 17/17 reglas de pantalla → **ACEPTA**, con el control de caja nula y el de redocking **sin respaldo** (no hay material accesible) | `09-visor-campana.md` |
 
 **Cómo se corrió.** El docking usó el mismo motor que la app (Webina 1.0.5, AutoDock Vina
 1.2.3 compilado a WebAssembly) ejecutado desde Node.js con un arnés que replica la

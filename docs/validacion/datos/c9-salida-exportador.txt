@@ -1,0 +1,12 @@
+# C9.1 — exportación de la campaña accesible. 2026-12-30T12:58:31-03:00
+# commit f9db21e · node v24.11.1
+
+$ node docs/validacion/arnes/c9-exportar-campana.mjs beta/index.html <ciega_7lbr_dlg> beta/datos/campana-ciega7lbr.json --receptor 7LBR_PLpro_cat_receptor.pdbqt --etiquetas docs/validacion/datos/c9-etiquetas-ciega7lbr.json
+
+procesados 100 de 100 | fallas 0 | poses != nrun 0
+JSON: beta/datos/campana-ciega7lbr.json (1.48 MB) en 13.0 s
+
+$ node docs/validacion/arnes/c9-exportar-campana.mjs beta/index.html <ciega_7lbr_n1000_dlg> n1000.json
+# (95 .dlg.gz de 1000 corridas; el JSON resultante pesa 12,65 MB y no se versiona)
+procesados 95 de 95 | fallas 0 | poses != nrun 0
+JSON: C:/Users/dimas/AppData/Local/Temp/claude/s/008460648320/scratchpad/c9/n1000.json (12.65 MB) en 19.7 s

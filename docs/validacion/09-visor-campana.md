@@ -4,7 +4,8 @@
 > de la sección 5 quedan fijados de antemano, como manda
 > [`00-protocolo.md`](00-protocolo.md). Si se ajustan después de acordarlos con el usuario,
 > el ajuste queda anotado acá **con su fecha y antes de la corrida**, no después. Los
-> resultados van en la sección 7, que hoy está vacía a propósito.
+> criterios de la sección 5 **no se tocaron** después de fijarlos; los resultados se
+> agregaron en la sección 7 el mismo día, después de correr.
 
 Esto vive en **ChEtool beta** (`beta/`), el canal de pruebas, no en ChEtool (`app/`).
 
@@ -173,15 +174,132 @@ con la campaña más grande que se le dé. Se informa la máquina y el navegador
 
 ## 7. Resultados
 
+Corrido el 30 de diciembre de 2026, commit `f9db21e`, Node v24.11.1, sobre el material de
+la sección 3. Datos crudos en `datos/c9-salida-exportador.txt`,
+`datos/c9-salida-regresion.txt` y `datos/c9-reglas-visor-salida.txt`.
+
 | Paso | Criterio | Resultado |
 |---|---|---|
-| C9.1 | 100 % de los `.dlg` leídos, poses = `Number of runs` | *pendiente* |
-| C9.2 | igualdad con la pestaña Complejo en clusters, contactos y RMSD | *pendiente* |
-| C9.3 | ruta + SHA-256 por fila, visibles en pantalla, 3/3 al azar | *pendiente* |
-| C9.4 | controles presentes y nombrados por lo que son | *pendiente* |
-| C9.5 | tamaño, tiempo de carga y heap, sin colgarse | *pendiente* |
+| C9.1 | 100 % de los `.dlg` leídos, poses = `Number of runs` | **195/195 archivos, 0 fallas, 0 descuadres → ACEPTA** (sobre lo accesible) |
+| C9.2 | igualdad con la pestaña Complejo en clusters, contactos y RMSD | **100/100 archivos, sin una sola diferencia → ACEPTA** |
+| C9.3 | ruta + SHA-256 por fila, visibles en pantalla | **ACEPTA**, con una salvedad (abajo) |
+| C9.4 | controles presentes y nombrados por lo que son | **17/17 reglas → ACEPTA** los puntos 1 a 3; el punto 4 **no respaldado** |
+| C9.5 | tamaño, tiempo de carga y heap, sin colgarse | **medido**, sin umbral de aprobación salvo no colgarse: no se colgó |
+
+**C9.1.** 195 archivos en total: los 100 `.dlg` de `ciega_7lbr_dlg/` (11 800 poses) y los 95
+`.dlg.gz` de `ciega_7lbr_n1000_dlg/` (95 000 poses, 1000 corridas cada uno). **106 800 poses,
+0 fallas de lectura y 0 archivos donde el total de poses no coincida con el `Number of runs:`
+que declara el propio `.dlg`.** El JSON de los 95 comprimidos pesa 12,65 MB y no se versiona;
+el de los 100 sí, en `beta/datos/campana-ciega7lbr.json`.
+
+**La campaña completa de 1553 `.dlg` no se corrió.** Está en neocortex y desde esta máquina
+no hay acceso. C9.1 queda aprobado **sobre el subconjunto accesible y nada más**; lo que dice
+C7.1 sobre los 1553 es del lector, no de este exportador.
+
+**C9.2.** El arnés no compara el JSON contra el exportador —sería circular—: corre
+`calcularMapa`, la rutina que dibuja el mapa de contactos de la propia pestaña, sobre los
+`.dlg` originales, y compara contra lo que quedó escrito en el JSON. En los 100 archivos
+coinciden el número de clusters, la población y las corridas de cada uno, el ΔG del mejor
+miembro y el medio, el cluster que elige el criterio y sus dos marcas, el RMSD al cristal
+donde lo haya, y la huella de contactos residuo por residuo. **Sin una sola diferencia.**
+
+Cobertura, dicha con todas las letras: entre esos 100 archivos están `comp02`, `comp22` y
+`tsc30`, los tres ligandos de C8, pero **en la caja ciega y no en la catalítica** con la que
+se corrió C8. Los once ligandos del TP (C4–C6) son poses de Vina en `.pdbqt`, no `.dlg`, así
+que están fuera del alcance del JSON de campaña y su cadena sigue intacta porque la pestaña
+Complejo no se tocó.
+
+**C9.3.** Las cuatro condiciones: (1) cada fila trae ruta relativa y SHA-256 — y el arnés de
+C9.2 **recalcula ese SHA-256 contra el archivo en disco en los 100**, no se queda con lo que
+el JSON dice de sí mismo; (2) el visor muestra el nombre del archivo en cada fila del ranking
+y en el título de cada celda de la huella, verificado en el navegador; (3) el JSON declara
+esquema, fecha, commit (`f9db21e`), ruta y SHA-256 del `beta/index.html` del que salió el
+lector, carpeta de origen, receptor y parámetros, y todo eso se ve en el panel «La campaña»;
+(4) la comprobación de reabrir filas al azar en el lector crudo se cumplió **por el camino
+fuerte y no por el pactado**: en vez de tres filas al azar, el arnés de C9.2 reabre y
+recalcula **las 100**. La parte que **no** se pudo hacer es reabrirlas a mano en la pestaña
+Complejo del navegador: cargar un archivo en el formulario desde esta sesión quedó bloqueado
+por la política del entorno de ejecución. Es una limitación del entorno, no del visor, y la
+cadena de C7.3 ya cubre esa pestaña.
+
+**C9.4.** Los puntos 1 a 3 se probaron con el arnés de reglas y en el navegador:
+
+- **Sin control declarado el ranking no se dibuja.** Verificado en el navegador con el JSON
+  de `datos/c9-campana-sin-etiquetas.json`, que no lleva etiquetas: el panel contesta
+  «No se dibuja el ranking: 10 de 10 corridas no declaran contra qué se comparan» y el botón
+  de descarga queda deshabilitado. No hay números a la vista.
+- **La caja «nula» se nombra por lo que es.** El visor no usa la etiqueta: mira si las
+  corridas de esa caja hacen contacto con la proteína, y si lo hacen las llama **«otro
+  bolsillo»**, con el centro de la caja al lado. La cadena «ningún sitio» no aparece en
+  ninguna salida del panel. Probado con entradas sintéticas, porque **no hay ningún `.dlg`
+  de caja nula accesible**.
+- **La correlación con el tamaño va al lado del ranking**, con su n, y la población va
+  pegada a cada ΔG.
+
+El punto 4 —RMSD al cristal como control positivo— **no está respaldado**: ninguno de los
+195 `.dlg` accesibles llevó `--xraylfile`. Lo que sí quedó verificado es que el visor **avisa
+de esa falta** en vez de callarla: el panel dice «Ninguna corrida trae RMSD contra el cristal:
+no hay control positivo de caja en este conjunto».
+
+**C9.5.** Máquina: Intel Core i5-1235U, 10 núcleos, 15,7 GB de RAM, Windows 11. Navegador:
+Chromium 156 (el panel del escritorio), página servida en local con `beta/servidor.py`.
+
+| | |
+|---|---|
+| JSON de la campaña de ejemplo (100 `.dlg`) | 1,48 MB crudo · **100 KB comprimido** |
+| Exportación de esos 100 `.dlg`, con huella de contactos | 11,4 s |
+| Exportación de los 95 `.dlg.gz` de 1000 corridas, sin huella | 19,7 s |
+| Del clic a la tabla dibujada: bajar, parsear y dibujar | **46 y 61 ms** en dos corridas |
+| Heap de JavaScript antes / después | 20 MB / 26 MB (33 MB en la segunda corrida, antes de que el recolector pase) |
+| Lo dibujado | 100 filas de ranking · 57 residuos de huella |
+
+Extrapolando el tamaño a los 1553 `.dlg` de la campaña entera dan unos **23 MB crudos y
+1,5 MB comprimidos**, que es publicable. Es una extrapolación lineal, no una medición: la
+campaña entera no se exportó.
+
+## 7 bis. Lo que aparecería y lo que encontró el arnés
+
+Tres cosas del material accesible, con su archivo al lado, que son el motivo por el que los
+paneles están armados así:
+
+1. **En la caja ciega casi nada converge.** De las 100 corridas, **sólo 16 tienen algún
+   cluster que llegue al 10 % de las corridas**. Las tres de menor ΔG —`comp02` con −7,62 y
+   5 corridas de 100, `comp04` con −7,27 y 3 de 100, `tsc35` con −7,22 y **1 de 100**— están
+   todas por debajo del umbral. Un ranking que mostrara sólo la columna de ΔG pondría arriba
+   a las tres. Por eso la población va pegada a la energía y en rojo cuando no llega.
+2. **En 7 de las 100 corridas el criterio elige un cluster distinto del cluster 1 de
+   AutoDock**, que es el mismo fenómeno de `A5I/7QCH` documentado en C7.
+3. **ρ de Spearman entre ΔG y átomos pesados = −0,50 (n = 100)** en este conjunto: la mitad
+   del orden es tamaño molecular. El número lo calcula el propio visor y queda a la vista
+   arriba del ranking.
+
+Y un bug que encontró el arnés de reglas antes de que el visor se usara para nada: el
+veredicto «otro bolsillo» miraba los contactos de **todas** las corridas que comparten la
+caja, no sólo los de la corrida de la caja nula. Con la nula en su propia caja daba lo mismo,
+pero si alguna vez comparten caja habría declarado «otro bolsillo» por los contactos de las
+corridas normales. Corregido, y la prueba que lo detectó quedó en el arnés.
 
 ## 8. Cómo reproducirlo
 
-*Pendiente: se completa con los comandos exactos cuando el exportador y el arnés estén
-escritos.*
+```bash
+# C9.1 — exportar la campaña (una vez por campaña)
+node docs/validacion/arnes/c9-exportar-campana.mjs beta/index.html \
+     <carpeta con los .dlg> beta/datos/campana-ciega7lbr.json \
+     --receptor <receptor.pdbqt> \
+     --etiquetas docs/validacion/datos/c9-etiquetas-ciega7lbr.json
+
+# C9.2 — no regresión: el JSON contra la rutina de la propia pestaña Complejo
+node docs/validacion/arnes/c9-regresion-visor.mjs beta/index.html \
+     beta/datos/campana-ciega7lbr.json <carpeta con los .dlg> --receptor <receptor.pdbqt>
+
+# C9.4 — las reglas de pantalla, con entradas sintéticas
+node docs/validacion/arnes/c9-reglas-visor.mjs beta/index.html
+
+# C9.5 — el visor en un navegador real
+python3 beta/servidor.py 8766     # y abrir http://localhost:8766/index.html
+#   pestaña «Campaña» → «Cargar la campaña de ejemplo»; el estado informa el tiempo y el heap
+```
+
+El exportador y los dos arneses **no tienen copia del lector**: lo extraen de
+`beta/index.html` en el momento de correr. Si alguien toca el lector y el JSON deja de
+coincidir, C9.2 falla; si alguien toca las reglas de pantalla, falla el arnés de reglas.

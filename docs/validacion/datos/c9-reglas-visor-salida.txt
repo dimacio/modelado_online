@@ -1,0 +1,25 @@
+# C9.4 — las reglas de pantalla del visor, con entradas sintéticas. 2026-12-30T12:58:58-03:00
+# commit f9db21e · node v24.11.1
+# Las entradas son sintéticas y están en el propio arnés: lo que se prueba es la regla,
+# no el dato. Ningún número de acá se publica como resultado.
+
+$ node docs/validacion/arnes/c9-reglas-visor.mjs beta/index.html
+  ok   R1 el ranking no se dibuja sin control declarado
+  ok   R1 el botón de descarga del ranking queda deshabilitado
+  ok   R2 la caja «nula» que hace contactos se nombra «otro bolsillo»
+  ok   R2 nunca se la llama «ningún sitio»
+  ok   R2 el centro de la caja del control queda a la vista
+  ok   R2b sin contactos, la caja nula no se declara otro bolsillo
+  ok   R3 con control declarado, el ranking se dibuja
+  ok   R3 aparece la correlación ΔG × átomos pesados, con su n
+  ok   R3 la población va al lado de cada ΔG
+  ok   R3 un cluster por debajo del umbral se marca
+  ok   R4 sin RMSD al cristal se avisa que no hay control positivo de caja
+  ok   R4 con RMSD al cristal, la columna aparece y no se avisa de su falta
+  ok   R5 Spearman de dos órdenes opuestos da -1 · ρ = -1
+  ok   R5 Spearman de dos órdenes iguales da 1 · ρ = 1
+  ok   R5 Spearman con empates sigue dando 1 · ρ = 1
+  ok   R6 cada fila del ranking muestra su archivo de origen
+  ok   R6 el SHA-256 del archivo viaja en la fila
+
+17/17 reglas → ACEPTA

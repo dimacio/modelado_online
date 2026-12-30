@@ -572,6 +572,19 @@ a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
                   <em>Distancias</em> prende las etiquetas y <em>Encuadrar</em> vuelve a centrar en el ligando.</li>
               <li>La tabla de interacciones se baja como CSV.</li>
             </ol>
+            <h4>Campaña</h4>
+            <ol>
+              <li>Mira una campaña entera —muchos ligandos, muchas cajas, muchos blancos— en vez de
+                  archivos sueltos. Se carga el JSON que exporta <code>c9-exportar-campana.mjs</code>,
+                  o se aprieta «Cargar la campaña de ejemplo».</li>
+              <li>El ΔG que se muestra es el del cluster que elige el criterio del proyecto, y
+                  <b>la población va siempre al lado</b>: en rojo cuando ningún cluster llega al 10 %
+                  de las corridas, porque entonces el mínimo de energía es una pose suelta.</li>
+              <li><b>El ranking no se dibuja si el conjunto no declara su control.</b> Al lado va la
+                  correlación entre ΔG y átomos pesados, para ver cuánto del orden es tamaño.</li>
+              <li>Cada fila dice de qué <code>.dlg</code> salió: ese archivo se abre en «Complejo» y
+                  los números se recalculan ahí.</li>
+            </ol>
             <h4>Terminar el TP de forma remota</h4>
             <ol>
               <li>Elegí la estructura en <em>Estructura de la serie del TP</em> (los diez NNRTI, más T50 de

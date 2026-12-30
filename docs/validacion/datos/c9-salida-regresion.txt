@@ -1,0 +1,6 @@
+# C9.2 — no regresión: el JSON contra la rutina de la propia pestaña Complejo. 2026-12-30T12:58:44-03:00
+# commit f9db21e · node v24.11.1
+
+$ node docs/validacion/arnes/c9-regresion-visor.mjs beta/index.html beta/datos/campana-ciega7lbr.json <ciega_7lbr_dlg> --receptor 7LBR_PLpro_cat_receptor.pdbqt
+comparados 100 archivos (100 con huella de contactos) | tope de poses del mapa 30
+sin diferencias → ACEPTA
