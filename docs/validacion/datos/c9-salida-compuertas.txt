@@ -1,0 +1,45 @@
+
+═══ G1 · los insumos, en el repositorio, regenerando cada número ═══
+  ok   G1: c9-insumos.mjs → ACEPTA: todo número declarado regenerable se regeneró desde el repositorio, y lo que no, está declarado
+
+═══ G2+G5+G6 · expresión obligatoria, horizonte siempre, huecos informados ═══
+  ok   G2+G5+G6: c9-reglas-visor.mjs → 33/33 reglas → ACEPTA
+
+═══ G3 · el commit, inyectado y verificado ═══
+  ok   G3: c9-sello.mjs → ACEPTA: la pantalla y los documentos declaran el commit del código que describen
+
+═══ G4 · tres modos, tres archivos ═══
+  ok   G4: docs/validacion/09-visor-campana.md declara su modo («estado»)
+  ok   G4: docs/validacion/09-visor-campana-registro.md declara su modo («anotar»)
+  ok   G4: docs/validacion/09-visor-campana-bitacora.md declara su modo («agregar con fecha»)
+  ok   G4: docs/validacion/09-visor-campana-registro.md nunca perdió una línea en toda su historia
+  ok   G4: docs/validacion/09-visor-campana-bitacora.md nunca perdió una línea en toda su historia
+
+═══ G7 · no generalizar ═══
+  ok   G7: el documento de estado no usa ninguna forma que generalice sin denominador
+  ok   G7: toda proporción «N de M» del documento lleva su M en números
+   (lo que este lint NO puede ver: si una afirmación verdadera sobre 100 corridas se lee
+    como si valiera para la campaña de 1553. Eso lo tiene que leer una persona.)
+
+═══ G8 · identidad, no existencia ═══
+
+ABORTA: comp99.dlg dice adentro que es el ligando «comp02», y el nombre del archivo dice «comp99». El nombre es una pista, no evidencia: corregí el archivo o el nombre antes de exportar.
+  ok   G8: un .dlg renombrado aborta nombrando el desacuerdo: «ABORTA: comp99.dlg dice adentro que es el ligando «comp02», y el nombre del archivo dice «comp99». E…»
+  ok   G8: al abortar no escribe ningún archivo: no queda una salida a medias
+
+═══ G9 · umbrales pre-declarados ═══
+  ok   G9: RMSTOL = 1 (elegido, declarado 2026-11-11) y el código tiene el mismo valor
+  ok   G9: FRAC_MIN = 0.1 (elegido, declarado 2026-11-11) y el código tiene el mismo valor
+  ok   G9: TOPE_POSES = 30 (elegido, declarado 2026-11-12) y el código tiene el mismo valor
+  ok   G9: TOL_E = 0.01 (elegido, declarado 2026-12-30) y docs/validacion/arnes/c9-regresion-visor.mjs tiene el mismo valor
+  ok   G9: TOL_F = 0.001 (elegido, declarado 2026-12-30) y docs/validacion/arnes/c9-regresion-visor.mjs tiene el mismo valor
+  ok   G9: TOL_R = 0.01 (elegido, declarado 2026-12-30) y docs/validacion/arnes/c9-regresion-visor.mjs tiene el mismo valor
+  ok   G9: la pantalla muestra el archivo de umbrales pre-declarados
+
+═══ G10 · contenido, no metadato ═══
+  ok   G10: las 3 reglas matchean por el ligando que el .dlg declara adentro
+  ok   G10: cada regla exige además el receptor que el .dlg declara adentro
+  ok   G10: el veredicto «otro bolsillo» se calcula sobre los contactos, no sobre la etiqueta
+
+══════════════════════════════════════════════════════════════════════════════
+22 de 22 verificaciones pasaron → ACEPTA

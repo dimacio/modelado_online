@@ -86,10 +86,21 @@ console.log('\n═══ G7 · no generalizar ═══');
   });
   if (encontradas.length) mal('G7', `el documento de estado generaliza sin denominador: ${encontradas.join(' · ')}`);
   else bien('G7', 'el documento de estado no usa ninguna forma que generalice sin denominador');
-  // Y toda cifra «N de M» tiene que tener su M: se busca «de 100», «de 195», etc.
-  const sinM = (t.match(/\b\d+ de (?!\d)/g) || []);
-  if (sinM.length) mal('G7', `hay ${sinM.length} cifra(s) «N de …» sin el denominador en números`);
-  else bien('G7', 'toda cifra «N de M» del documento lleva su M en números');
+  // Y toda proporción «N de M» tiene que traer su M en números: «7 de las 100», no «7 de
+  // las corridas». Se descuentan las fechas («30 de diciembre») y las referencias
+  // estructurales («punto 4 de la P.D. 2», «el cluster 1 de AutoDock»), que no son
+  // proporciones. Que esto sea un lint de forma y no de verdad está dicho más abajo.
+  const MESES = /^(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)/i;
+  const sinM = [];
+  for (const m of t.matchAll(/(?<![\w-])(\d+) de ([^\n]{0,18})/g)) {
+    const cola = m[2];
+    if (MESES.test(cola.trim())) continue;                 // una fecha
+    if (/^(la P\.?D\.?|AutoDock|este|esta|nuestro)/i.test(cola.trim())) continue;  // referencia, no proporción
+    if (/\d/.test(cola)) continue;                          // el denominador está
+    sinM.push(`«${m[1]} de ${cola.trim().slice(0, 24)}…»`);
+  }
+  if (sinM.length) mal('G7', `hay ${sinM.length} proporción(es) «N de …» sin el denominador en números: ${sinM.slice(0, 4).join(' · ')}`);
+  else bien('G7', 'toda proporción «N de M» del documento lleva su M en números');
   // Lo que NO se puede automatizar, dicho:
   console.log('   (lo que este lint NO puede ver: si una afirmación verdadera sobre 100 corridas se lee');
   console.log('    como si valiera para la campaña de 1553. Eso lo tiene que leer una persona.)');
@@ -123,16 +134,44 @@ console.log('\n═══ G8 · identidad, no existencia ═══');
 console.log('\n═══ G9 · umbrales pre-declarados ═══');
 {
   const u = JSON.parse(readFileSync(UMBRALES, 'utf8'));
-  const lista = Object.entries(u.umbrales || {});
+  const lista = u.umbrales || [];
   if (!lista.length) mal('G9', 'c9-umbrales.json no declara ningún umbral');
-  for (const [k, v] of lista) {
-    const faltan = ['valor', 'declarado', 'origen', 'tipo'].filter((c) => v[c] === undefined || v[c] === null || v[c] === '');
+  for (const v of lista) {
+    const k = v.nombre || '(sin nombre)';
+    const faltan = ['nombre', 'valor', 'clase', 'declarado_el', 'origen', 'donde_vive']
+      .filter((c) => v[c] === undefined || v[c] === null || v[c] === '');
     if (faltan.length) { mal('G9', `el umbral ${k} no declara ${faltan.join(', ')}`); continue; }
-    if (!['elegido', 'medido'].includes(v.tipo)) { mal('G9', `el umbral ${k} dice tipo «${v.tipo}»; tiene que ser elegido o medido`); continue; }
-    if (v.tipo === 'medido' && (!v.medido_sobre || !v.sin_ajustar_desde)) {
-      mal('G9', `el umbral ${k} es medido y no declara sobre qué conjunto se midió y que no se ajustó desde entonces`); continue;
+    if (!['elegido', 'medido'].includes(v.clase)) { mal('G9', `el umbral ${k} dice clase «${v.clase}»; tiene que ser elegido o medido`); continue; }
+    // El apunte del peer sobre el punto 9: un umbral MEDIDO no se puede pre-declarar sin
+    // mentir, así que se le exige otra cosa — sobre qué se midió, cuándo, y que no se haya
+    // tocado desde entonces. Y que no se haya ajustado DESPUÉS de ver un resultado.
+    if (v.clase === 'medido') {
+      const f2 = ['medido_el', 'medido_sobre', 'nunca_ajustado_desde'].filter((c) => !v[c]);
+      if (f2.length) { mal('G9', `el umbral ${k} es medido y no declara ${f2.join(', ')}`); continue; }
+    } else if (!v.nunca_ajustado_desde) { mal('G9', `el umbral ${k} no declara desde cuándo no se ajusta`); continue; }
+    // La compuerta de verdad: el valor que está en el código tiene que ser éste. No alcanza
+    // con declararlo: si alguien lo cambia en alfa/index.html, acá falla.
+    const donde = String(v.donde_vive);
+    const m = donde.match(/^alfa\/index\.html,\s*const (\w+)/);
+    if (m) {
+      const html = readFileSync('alfa/index.html', 'utf8');
+      const enCodigo = html.match(new RegExp(`const ${m[1]}\\s*=\\s*([-\\d.]+)`));
+      if (!enCodigo) mal('G9', `${k} dice vivir en «const ${m[1]}» de alfa/index.html y ahí no está`);
+      else if (Math.abs(parseFloat(enCodigo[1]) - v.valor) > 1e-9)
+        mal('G9', `${k} está pre-declarado en ${v.valor} y el código tiene ${enCodigo[1]}: alguien lo cambió sin pasar por la pre-declaración`);
+      else bien('G9', `${k} = ${v.valor} (${v.clase}, declarado ${v.declarado_el}) y el código tiene el mismo valor`);
+      continue;
     }
-    bien('G9', `${k} = ${v.valor} · ${v.tipo} · declarado ${v.declarado} · ${String(v.origen).slice(0, 48)}`);
+    const m2 = donde.match(/^(docs\/validacion\/arnes\/[\w.-]+), const (\w+)/);
+    if (m2 && existsSync(m2[1])) {
+      const enCodigo = readFileSync(m2[1], 'utf8').match(new RegExp(`${m2[2]}\\s*=\\s*([-\\d.e]+)`));
+      if (!enCodigo) mal('G9', `${k} dice vivir en «const ${m2[2]}» de ${m2[1]} y ahí no está`);
+      else if (Math.abs(parseFloat(enCodigo[1]) - v.valor) > 1e-12)
+        mal('G9', `${k} está pre-declarado en ${v.valor} y ${m2[1]} tiene ${enCodigo[1]}`);
+      else bien('G9', `${k} = ${v.valor} (${v.clase}, declarado ${v.declarado_el}) y ${m2[1]} tiene el mismo valor`);
+    } else {
+      mal('G9', `${k} dice vivir en «${donde.slice(0, 50)}», que este arnés no sabe verificar: o se escribe en una forma verificable, o el umbral no está bajo compuerta`);
+    }
   }
   // El exportador tiene que abortar si los umbrales que usa no son los pre-declarados: eso
   // ya se verifica en G1 (regenera con --umbrales y los compara); acá se verifica que el
@@ -148,7 +187,7 @@ console.log('\n═══ G10 · contenido, no metadato ═══');
   const e = JSON.parse(readFileSync(ETIQUETAS, 'utf8'));
   const reglas = e.reglas || [];
   if (!reglas.length) mal('G10', 'el archivo de etiquetas no trae reglas');
-  const porArchivo = reglas.filter((r) => r.archivo !== undefined);
+  const porArchivo = reglas.filter((r) => r.archivo !== undefined || r.ligando === undefined);
   if (porArchivo.length) mal('G10', `${porArchivo.length} regla(s) matchean por nombre de archivo en vez de por el ligando declarado adentro`);
   else bien('G10', `las ${reglas.length} reglas matchean por el ligando que el .dlg declara adentro`);
   const sinExige = reglas.filter((r) => !r.exige || !r.exige.receptor);

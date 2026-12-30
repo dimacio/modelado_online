@@ -26,3 +26,7 @@
 | 11 | 2026-12-30 | `c9-insumos.mjs` sacando `comp05.dlg` de su lugar, a propósito | **RECHAZA** (7 problemas): «falta el insumo …» | [`c9-salida-insumos-acepta.txt`](datos/c9-salida-insumos-acepta.txt) |
 | 12 | 2026-12-30 | `c9-insumos.mjs` con un byte de más en `comp10.dlg`, a propósito | **RECHAZA** (1 problema): el hash no da, dice cuál esperaba | [`c9-salida-insumos-acepta.txt`](datos/c9-salida-insumos-acepta.txt) |
 | 13 | 2026-12-30 | `c9-insumos.mjs` en un **clon nuevo** del repositorio, después de `.gitattributes` | **ACEPTA**: el SHA-256 de los insumos da igual en el clon | [`c9-salida-insumos-clon.txt`](datos/c9-salida-insumos-clon.txt) |
+| 14 | 2026-12-30 | `c9-sellar.mjs` + `c9-sello.mjs` tras commitear el visor en esquema 2 | **ACEPTA**: el encabezado muestra `60facae`, verificado en el navegador | (dentro de la corrida 16) |
+| 15 | 2026-12-30 | `c9-compuertas.mjs` con una frase que generaliza agregada al documento, a propósito | **RECHAZA** (2): nombra «en general», «la mayoría» y la proporción sin denominador | (corrida a mano, ver bitácora) |
+| 16 | 2026-12-30 | `c9-compuertas.mjs`, las diez compuertas de una vez | **22 de 22 → ACEPTA** | [`c9-salida-compuertas.txt`](datos/c9-salida-compuertas.txt) |
+| 17 | 2026-12-30 | `beta/` servido desde la raíz con `alfa/servidor.py` en el 8771, en el navegador | redirige a `/alfa/`, `crossOriginIsolated` **true**, `SharedArrayBuffer` disponible, sello `60facae` a la vista | (verificación en el navegador) |
