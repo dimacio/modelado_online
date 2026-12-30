@@ -1,17 +1,17 @@
 {
  "esquema": "chetool-sello/1",
- "commit": "cd34737",
- "commit_largo": "cd347377c626d8ae07382f73f6030877a113d14a",
+ "commit": "f732ca2",
+ "commit_largo": "f732ca20e6b3b8b32f1a1dc6f0def97b818f052f",
  "rama": "claude/campana-completa",
- "fecha_del_commit": "2026-12-30T19:04:38-03:00",
- "sellado_en": "2026-12-30T22:04:39.100Z",
+ "fecha_del_commit": "2026-12-30T19:07:10-03:00",
+ "sellado_en": "2026-12-30T22:07:10.275Z",
  "arbol_sucio": false,
  "aviso": null,
  "archivos": [
   {
    "archivo": "alfa/index.html",
-   "sha256": "199131c8209f5b314997593c9ac709944c3111d8c03481bd4d309c699f5614b3",
-   "bytes": 163945
+   "sha256": "7a75d20986f3c05009c2094aadd483aa7770612c625b0b401c0518d3322350ca",
+   "bytes": 165163
   }
  ]
 }
