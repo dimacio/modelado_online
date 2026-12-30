@@ -1,6 +1,6 @@
 {
  "meta": {
-  "fecha": "2026-12-30T15:48:19.652541+00:00",
+  "fecha": "2026-12-30T16:25:37.608396+00:00",
   "n_leidos": 4,
   "m_esperados": 4,
   "commit_exportador": null,
@@ -21,7 +21,7 @@
    "motivo": null,
    "n_corridas_declarado": 3,
    "n_poses": 3,
-   "sha256": "86f31df30f088de33722840f5f8807bc485b481bf18bb2aa574e170a17f3e72d"
+   "sha256": "c7630373ef0aab9f477e023e2a72f0fb7895a42d02045b923cb3f0712abd6a62"
   },
   {
    "ruta": "x77_nula.dlg",
@@ -29,7 +29,7 @@
    "motivo": null,
    "n_corridas_declarado": 3,
    "n_poses": 3,
-   "sha256": "750506dc93bce60a45475f6294dc1b668bed90ac1d80a48cc1d0587d9dd9c80e"
+   "sha256": "998ece7e29b7c511538dc410098a5114b34ef1e4ad323847428b7bccedeb783f"
   },
   {
    "ruta": "xt7_enfocada.dlg",
@@ -106,8 +106,8 @@
     "sin_poblacion": false,
     "distinto_del_rank1": false
    },
-   "pose_elegida": "USER    Run = 1\nEstimated Free Energy of Binding = -7.5 kcal/mol\nATOM    1   C1 LIG A   1       0.000   0.000   0.000  1.00  0.00           C\nATOM    2   C2 LIG A   1       1.200   0.000   0.000  1.00  0.00           C\nATOM    3   C3 LIG A   1       0.000   1.200   0.000  1.00  0.00           C\nATOM    4   O4 LIG A   1       0.800   3.450   0.000  1.00  0.00          OA",
-   "n_pesados": 4,
+   "pose_elegida": "USER    Run = 1\nEstimated Free Energy of Binding = -7.5 kcal/mol\nATOM    1   C1 LIG A   1       0.000   0.000   0.000  1.00  0.00           C\nATOM    2   C2 LIG A   1       1.200   0.000   0.000  1.00  0.00           C\nATOM    3   C3 LIG A   1       0.000   1.200   0.000  1.00  0.00           C\nATOM    4   O4 LIG A   1       0.800   3.450   0.000  1.00  0.00          OA\nATOM    5   C5 LIG A   1       2.400   0.000   0.000  1.00  0.00           C",
+   "n_pesados": 5,
    "rmsd_elegida": 0.85,
    "valores": [
     {
@@ -249,8 +249,8 @@
     "sin_poblacion": false,
     "distinto_del_rank1": false
    },
-   "pose_elegida": "USER    Run = 1\nEstimated Free Energy of Binding = -5.2 kcal/mol\nATOM    1   C1 LIG A   1      20.000  20.000  20.000  1.00  0.00           C\nATOM    2   C2 LIG A   1      21.200  20.000  20.000  1.00  0.00           C\nATOM    3   C3 LIG A   1      20.000  21.200  20.000  1.00  0.00           C\nATOM    4   O4 LIG A   1      20.800  23.450  20.000  1.00  0.00          OA",
-   "n_pesados": 4,
+   "pose_elegida": "USER    Run = 1\nEstimated Free Energy of Binding = -5.2 kcal/mol\nATOM    1   C1 LIG A   1      20.000  20.000  20.000  1.00  0.00           C\nATOM    2   C2 LIG A   1      21.200  20.000  20.000  1.00  0.00           C\nATOM    3   C3 LIG A   1      20.000  21.200  20.000  1.00  0.00           C\nATOM    4   O4 LIG A   1      20.800  23.450  20.000  1.00  0.00          OA\nATOM    5   C5 LIG A   1      22.400  20.000  20.000  1.00  0.00           C",
+   "n_pesados": 5,
    "rmsd_elegida": 0.85,
    "valores": [
     {

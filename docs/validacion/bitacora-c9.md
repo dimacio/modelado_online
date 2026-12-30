@@ -58,3 +58,12 @@
      JS; y la comparación contra la pestaña Complejo con `c7-contra-ranking.mjs` como en C7.
   6. C9.4 y C9.5: servir `beta/` con `servidor.py` (8766) + geckodriver (4455) y correr
      `c9-visor-navegador.py` y `c9-rendimiento.py`.
+
+- **2026-12-30 (ronda 5)** — Test funcional SIN navegador del código real de la pestaña
+  (`arnes/c9-logica.mjs`, extrae la sección Campaña de beta/index.html y la ejecuta con
+  stubs): **8/8 OK** — carga del JSON dev, horizonte N de M, compuerta C9.4 en los dos
+  sentidos (con control: energía visible; sin control: oculta con aviso), ρ calculado y
+  mapa honesto. El test encontró un bug real de producto: ρ daba NaN con tamaños todos
+  iguales (varianza cero); ahora el panel dice "sin varianza de tamaño" en vez de NaN, y
+  el fixture dev pasó a darle a X77 un átomo más para ejercitar el camino real. Todo
+  re-verificado: lógica 8/8, diferencial OK, estático OK.

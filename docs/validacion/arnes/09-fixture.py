@@ -17,14 +17,16 @@ def atomo(serial, nombre, res, num, x, y, z, tipo):
             f'{1.0:6.2f}{0.0:6.2f}          {tipo:>2s}')
 
 
-def bloque(run, dg, x, y, z):
+def bloque(run, dg, x, y, z, extra=False):
     lineas = [f'MODEL {run}', f'USER    Run = {run}',
               f'Estimated Free Energy of Binding = {dg} kcal/mol',
               atomo(1, 'C1', 'LIG', 1, x, y, z, C),
               atomo(2, 'C2', 'LIG', 1, x + 1.2, y, z, C),
               atomo(3, 'C3', 'LIG', 1, x, y + 1.2, z, C),
-              atomo(4, 'O4', 'LIG', 1, x + 0.8, y + 3.45, z, 'OA'),
-              'ENDMDL']
+              atomo(4, 'O4', 'LIG', 1, x + 0.8, y + 3.45, z, 'OA')]
+    if extra:
+        lineas.append(atomo(5, 'C5', 'LIG', 1, x + 2.4, y, z, C))   # X77 tiene un átomo más
+    lineas.append('ENDMDL')
     return [f'DOCKED: {l}' for l in lineas]
 
 
@@ -85,12 +87,12 @@ def corpus(dir_salida):
     # XT7 nula: misma molécula, caja espejada (sin contactos con el receptor dev)
     escribir('xt7_nula.dlg', '7LBR_PLpro_nula_receptor', centro_nula, None,
              [(1, -5.90, (20.0, 20.0, 20.0)), (2, -5.80, (20.5, 20.0, 20.0)), (3, -5.70, (29.0, 20.0, 20.0))])
-    # X77 enfocada: tres clusters de una corrida cada uno
+    # X77 enfocada: tres clusters de una corrida cada uno, con un átomo más (5 pesados)
     escribir('x77_enfocada.dlg', '7LBR_PLpro_cat_receptor', centro_enf, None,
-             [(1, -7.50, (0.0, 0.0, 0.0)), (2, -7.10, (5.0, 0.0, 0.0)), (3, -6.90, (9.0, 0.0, 0.0))])
+             [(1, -7.50, (0.0, 0.0, 0.0, True)), (2, -7.10, (5.0, 0.0, 0.0, True)), (3, -6.90, (9.0, 0.0, 0.0, True))])
     # X77 nula
     escribir('x77_nula.dlg', '7LBR_PLpro_nula_receptor', centro_nula, None,
-             [(1, -5.20, (20.0, 20.0, 20.0)), (2, -5.10, (25.0, 20.0, 20.0)), (3, -5.00, (29.0, 20.0, 20.0))])
+             [(1, -5.20, (20.0, 20.0, 20.0, True)), (2, -5.10, (25.0, 20.0, 20.0, True)), (3, -5.00, (29.0, 20.0, 20.0, True))])
 
     with open(os.path.join(dir_salida, 'receptor-dev.pdbqt'), 'w', encoding='utf-8') as f:
         f.write(receptor_dev())

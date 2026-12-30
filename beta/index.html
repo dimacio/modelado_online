@@ -2425,7 +2425,8 @@ const campRho = () => {
   const n = pares.length, mx = pares.reduce((s, p) => s + p[0], 0) / n, my = pares.reduce((s, p) => s + p[1], 0) / n;
   let num = 0, dx = 0, dy = 0;
   for (const [x, y] of pares) { num += (x - mx) * (y - my); dx += (x - mx) ** 2; dy += (y - my) ** 2; }
-  return { rho: num / Math.sqrt(dx * dy), n, pares };
+  if (dx === 0 || dy === 0) return { rho: null, n, pares, degenerado: true };
+  return { rho: num / Math.sqrt(dx * dy), n, pares, degenerado: false };
 };
 async function campReceptor(nombre) {
   const clave = (nombre || '').replace(/^.*[\\/]/, '').replace(/\.(pdbqt|pdb)$/i, '').toLowerCase();
@@ -2501,9 +2502,11 @@ function campPintar() {
   $('campClusters').innerHTML = '<h4>Clusters de la corrida</h4>' + html;
   const rho = campRho();
   html = rho
-    ? `<p class="campNum">ρ(ΔG elegido, átomos pesados) = ${rho.rho.toFixed(3)}</p>
-       <p class="campExpr">Pearson sobre los ${rho.n} ligandos con pose elegida de este JSON; negativo = el score premia a los grandes.</p>
-       <table class="campTabla"><tr><th class="l">ligando</th><th>ΔG</th><th>pesados</th></tr>`
+    ? (rho.degenerado
+        ? '<p class="campAviso">Sin varianza de tamaño en este conjunto: la correlación no existe con todos los ligandos del mismo tamaño.</p>'
+        : `<p class="campNum">ρ(ΔG elegido, átomos pesados) = ${rho.rho.toFixed(3)}</p>
+       <p class="campExpr">Pearson sobre los ${rho.n} ligandos con pose elegida de este JSON; negativo = el score premia a los grandes.</p>`)
+      + `<table class="campTabla"><tr><th class="l">ligando</th><th>ΔG</th><th>pesados</th></tr>`
       + rho.pares.map((p) => `<tr><td class="l">${p[2]}</td><td>${p[0].toFixed(2)}</td><td>${p[1]}</td></tr>`).join('')
       + '</table>'
     : '<p class="campExpr">Hacen falta al menos dos ligandos con pose elegida.</p>';
